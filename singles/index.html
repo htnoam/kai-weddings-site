@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE SINGLES ESCAPE — Cyprus</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="ריטריט לפנויים ופנויות בקפריסין — מסיבות, ים, ארוחות משותפות ואנשים חדשים.">
+<meta name="description" content="קונספט לשותפים: ריטריט לפנויים ופנויות בקפריסין, במיתוג הקהילה שלכם ובהפקה שלנו.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="THE SINGLES ESCAPE — Cyprus">
-<meta property="og:description" content="ריטריט לפנויים ופנויות בקפריסין — מסיבות, ים, ארוחות משותפות ואנשים חדשים.">
-<meta property="og:image" content="https://events.kaiwedd.com/singles/og.jpg">
+<meta property="og:description" content="קונספט לשותפים: ריטריט לפנויים ופנויות בקפריסין, במיתוג הקהילה שלכם ובהפקה שלנו.">
+<meta property="og:image" content="https://events.kaiwedd.com/singles/og-social.jpg">
 <meta property="og:url" content="https://events.kaiwedd.com/singles/">
 <meta property="og:locale" content="he_IL">
 <link rel="canonical" href="https://events.kaiwedd.com/singles/">
@@ -44,14 +44,14 @@ p{margin:0}
 .en{direction:ltr;unicode-bidi:isolate}
 h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
 .lead{font-size:clamp(17px,1.4vw,18px);max-width:36em;margin-inline:auto;margin-block-start:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:400 15px/1 var(--sans);letter-spacing:.06em;text-decoration:none;border-radius:40px;cursor:pointer;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 28px;max-width:100%;border:1px solid var(--acc);background:var(--acc);color:#fff;font:400 15px/1.4 var(--sans);letter-spacing:.06em;text-decoration:none;border-radius:40px;cursor:pointer;transition:background .2s}
 .btn:hover{background:var(--acc-d);border-color:var(--acc-d)}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.8)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 :focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--head);color:#fff;padding:10px 14px;z-index:100}.skip:focus{top:12px}
 
-/* Photo slot — placeholder until photos are supplied */
+/* Photography illustrating the retreat concept */
 .ph{position:relative;overflow:hidden;border-radius:8px;background:#ebe4d6;color:rgba(184,149,95,.55);margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r34{aspect-ratio:3/4}
@@ -81,7 +81,7 @@ h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
 /* Hero — full-bleed photo, centred text, two pill buttons */
 .hero{position:relative;min-height:min(84svh,720px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:var(--dark)}
 .hero .ph{display:block;position:absolute;inset:0;border-radius:0;background:var(--dark);color:rgba(206,174,125,.38)}
-.hero .ph img{object-position:center 60%}
+.hero .ph img{object-position:center 46%}
 .hero .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
 .hero .ph figcaption{z-index:2;color:rgba(255,255,255,.55)}
 .hero .in{position:relative;z-index:2;padding:80px var(--pad)}
@@ -142,22 +142,9 @@ details[open]>summary .pm::after{transform:rotate(0)}
 @media(max-width:760px){.two-col{grid-template-columns:1fr}}
 @media(max-width:420px){.inc{columns:1}}
 
-/* Registration */
-.form{max-width:560px;margin:clamp(28px,4vw,40px) auto 0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
-.f{margin-block-end:14px}
-.f label{display:block;font-size:14px;font-weight:400;color:var(--head);margin:0 14px 6px}
-.f input,.f select{width:100%;height:48px;border:1px solid var(--line);border-radius:24px;background:#fff;padding:0 18px;font:300 16px var(--sans);color:var(--text)}
-.f input:focus,.f select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.f input[aria-invalid=true]{border-color:#a5533c}
-.err{display:block;font-size:13px;color:#a5533c;margin:5px 14px 0}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;margin:6px 4px 10px;cursor:pointer;text-align:start}
-.chk input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--acc-d)}
-.form .btn{width:100%;margin-top:10px;min-height:50px;font-size:16px}
-.form .btn[disabled]{opacity:.6;cursor:default}
-.done{display:none}.done h3{font-size:30px;margin-block-end:8px}
-.sent form{display:none}.sent .done{display:block}
+/* Partner contact */
+.contact-copy{max-width:38em;margin:18px auto 0}
+.contact-note{max-width:40em;margin:22px auto 0;font-size:14px}
 .note{font-size:13px;margin-block-start:12px;opacity:.85}
 
 /* Footer */
@@ -207,20 +194,21 @@ details[open]>summary .pm::after{transform:rotate(0)}
         <li><a href="#included">מה כלול</a></li>
         <li><a href="#partners">לשותפים</a></li>
       </ul>
-      <a class="btn" href="#register">רשימת המתנה</a>
+      <a class="btn" href="#contact">בואו נדבר</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
-  <picture class="ph"><source media="(max-width:700px)" srcset="img/party-m.webp"><img src="img/party-d.webp" alt="חבורה רוקדת ושמחה במסיבת ערב" fetchpriority="high" width="1800" height="1200"></picture>
+  <picture class="ph"><source media="(max-width:700px)" srcset="img/social-hero-m.webp"><img src="img/social-hero-d.webp" alt="חברים צוחקים ומשוחחים סביב שולחן באוויר הפתוח" fetchpriority="high" width="1800" height="1100"></picture>
   <div class="in">
     <span class="co">בשיתוף · המותג שלכם</span>
     <h1 id="h1"><span class="h1l">ארבעה ימים. אנשים חדשים.</span><span class="h1l">קיץ אחד בקפריסין.</span></h1>
     <p class="sub">ריטריט לפנויים ופנויות — מסיבות, ים, ארוחות משותפות ואנשים שבאו בשביל אותו הדבר.</p>
     <p class="meta">קפריסין · 4 ימים · 3 לילות</p>
-    <div class="ctas"><a class="btn" href="#register">הצטרפו לרשימת ההמתנה</a><a class="btn ghost" href="#experience">לגלות עוד</a></div>
+    <p class="note">הצעת קונספט לשותפים · התוכנית והמיתוג ייבנו יחד</p>
+    <div class="ctas"><a class="btn" href="#contact">בואו נבנה ריטריט לקהילה שלכם</a><a class="btn ghost" href="#experience">לגלות עוד</a></div>
   </div>
 </section>
 
@@ -242,8 +230,8 @@ details[open]>summary .pm::after{transform:rotate(0)}
     <div class="cards">
       <article class="card"><figure class="ph r45"><img src="img/escape.webp" alt="בריכה ומרפסת שמש" loading="lazy" width="588" height="508"></figure><h3 lang="en">Pool Days</h3><p>בריכה, ים, מוזיקה ושעות של כלום.</p></article>
       <article class="card"><figure class="ph r45"><img src="img/dinner.webp" alt="ארוחת ערב סביב שולחן ארוך מואר בנברשות" loading="lazy" width="717" height="1204"></figure><h3 lang="en">The Long Table</h3><p>ארוחות ערב מופקות, כולם סביב שולחן אחד.</p></article>
-      <article class="card"><figure class="ph r45"><img src="img/local.webp" alt="נוף כפרי בקפריסין, כרמים וים" loading="lazy" width="800" height="522"></figure><h3 lang="en">Together</h3><p>חוויות בקבוצות קטנות ששוברות את הקרח.</p></article>
-      <article class="card"><figure class="ph r45"><img src="img/fireworks.webp" alt="זיקוקים בשמי הלילה" loading="lazy" width="800" height="800"></figure><h3 lang="en">Nights</h3><p>מסיבות עם DJ עד השעות הקטנות.</p></article>
+      <article class="card"><figure class="ph r45"><img src="../food/img/friends-at-table.webp" alt="חברים צוחקים ומשוחחים בארוחה משותפת" loading="lazy" width="800" height="1000"></figure><h3 lang="en">Together</h3><p>חוויות בקבוצות קטנות ששוברות את הקרח.</p></article>
+      <article class="card"><figure class="ph r45"><img src="img/party-m.webp" alt="חבורה רוקדת יחד במסיבת ערב" loading="lazy" width="800" height="1067"></figure><h3 lang="en">Nights</h3><p>מסיבות עם DJ עד השעות הקטנות.</p></article>
     </div>
   </div>
 </section>
@@ -294,27 +282,13 @@ details[open]>summary .pm::after{transform:rotate(0)}
   </div>
 </section>
 
-<section class="sec alt" id="register" aria-labelledby="h-reg">
+<section class="sec alt" id="contact" aria-labelledby="h-contact">
   <div class="wrap c">
-    <span class="eb en" lang="en">SEE YOU IN CYPRUS</span>
-    <h2 id="h-reg">רוצים להיות שם?</h2>
-    <p class="lead">הצטרפו לרשימת ההמתנה וקבלו את כל הפרטים עם פתיחת ההרשמה.</p>
-    <div class="form" id="box" aria-live="polite">
-      <form id="form" novalidate style="text-align:start">
-        <div class="f"><label for="name">שם מלא</label><input id="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-        <div class="row">
-          <div class="f"><label for="phone">טלפון</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
-          <div class="f"><label for="email">אימייל</label><input id="email" type="email" autocomplete="email" dir="ltr" style="text-align:right" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-        </div>
-        <div class="f"><label for="ppl">מגיעים</label><select id="ppl"><option selected>לבד</option><option>עם חבר/ה</option><option>עם קבוצת חברים</option></select></div>
-        <label class="chk"><input type="checkbox" id="c1" required aria-describedby="e-c1"><span>אני מסכים/ה לשמירת הפרטים לצורך טיפול בפנייה, בהתאם ל<a href="privacy.html">מדיניות הפרטיות</a>.</span></label>
-        <span class="err" id="e-c1"></span>
-        <label class="chk"><input type="checkbox" id="c2"><span>אשמח לקבל עדכונים על ריטריטים עתידיים (לא חובה).</span></label>
-        <button class="btn" type="submit" id="sub">הצטרפו לרשימת ההמתנה</button>
-        <p class="note" style="text-align:center">הפרטים יישלחו אלינו בהודעת וואטסאפ.</p>
-      </form>
-      <div class="done" tabindex="-1" id="done"><h3>תודה, נתראה בקפריסין.</h3><p>נפתחה הודעת וואטסאפ עם הפרטים — שלחו אותה ונחזור אליכם עם פתיחת ההרשמה.</p><p class="note">אם הוואטסאפ לא נפתח, <a id="walink" href="#">לחצו כאן</a>.</p></div>
-    </div>
+    <span class="eb en" lang="en">LET’S CREATE IT TOGETHER</span>
+    <h2 id="h-contact">איך ייראה הריטריט של הקהילה שלכם?</h2>
+    <p class="contact-copy">בואו נדבר על הקהל שלכם ועל החוויה שתרצו ליצור. יחד נגדיר את טווח הגילאים, גודל הקבוצה, המועד והתקציב — ונבנה ריטריט במיתוג שלכם.</p>
+    <div class="ctas"><a class="btn" href="https://wa.me/972528344374?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%95%D7%A2%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%A0%D7%95%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98%20%D7%A9%D7%9C%20THE%20SINGLES%20ESCAPE%20%D7%95%D7%A0%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A8%D7%99%D7%98%D7%A8%D7%99%D7%98%20%D7%9C%D7%A7%D7%94%D7%99%D7%9C%D7%94%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">לתיאום שיחת שיתוף פעולה</a></div>
+    <p class="contact-note">זהו דמו להמחשת הקונספט לשותפים פוטנציאליים. התוכנית, התכולה והתמונות נועדו להמחשה; הפרטים הסופיים ייקבעו יחד.</p>
   </div>
 </section>
 </main>
@@ -335,8 +309,8 @@ const R={
         ['יום 3','הלילה הגדול','יום חופשי בבריכה, ארוחת ערב חגיגית ומסיבת סיום.'],
         ['יום 4','עד הפעם הבאה','בראנץ׳ פרידה ויציאה לשדה התעופה.']],
   inc:['לינה','ארוחות','מסיבות ו־DJ','פעילויות וחוויות','ארוחות ערב מופקות','העברות משדה התעופה'],
-  faq:[['מגיעים לבד?','רוב המשתתפים מגיעים לבד — וזה בדיוק הרעיון.'],
-       ['לאילו גילאים?','כל ריטריט מיועד לטווח גילאים מוגדר, שיפורסם מראש.'],
+  faq:[['למי מיועד הריטריט?','לקהילות של פנויים ופנויות. אפשר להגיע לבד או עם חברים; את אופי הקבוצה נגדיר יחד עם השותף.'],
+       ['איך נקבעים הגילאים וגודל הקבוצה?','נגדיר אותם יחד לפי הקהילה שלכם, אופי החוויה והמתחם שנבחר.'],
        ['זה ערב הכרויות עם התאמות?','לא. ההיכרויות קורות באופן טבעי, דרך חוויות משותפות ואווירה טובה.'],
        ['האם הטיסות כלולות?','לא. העברות משדה התעופה כלולות.']]
 };
@@ -352,19 +326,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',String(nav.class
 nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
-const rules={name:v=>v.trim().length>=2||'נא למלא שם מלא',phone:v=>/^[+\d][\d\s-]{7,}$/.test(v.trim())||'נא למלא מספר טלפון תקין',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'נא למלא כתובת אימייל תקינה'};
-const setErr=(k,m)=>{$(k).setAttribute('aria-invalid',m?'true':'false');$('e-'+k).textContent=m||''};
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();let first=null;
-  for(const k in rules){const r=rules[k]($(k).value);setErr(k,r===true?'':r);if(r!==true&&!first)first=k}
-  $('e-c1').textContent=$('c1').checked?'':'נדרש אישור כדי שנוכל לחזור אליכם';
-  if(!$('c1').checked&&!first)first='c1';
-  if(first){$(first).focus();return}
-  const msg=['היי, אשמח להצטרף לרשימת ההמתנה של THE SINGLES ESCAPE.','שם: '+$('name').value.trim(),'טלפון: '+$('phone').value.trim(),'אימייל: '+$('email').value.trim(),$('ppl').labels[0].textContent+': '+$('ppl').value,'דיוור שיווקי: '+($('c2').checked?'כן':'לא')].join('\n');
-  const url='https://wa.me/972528344374?text='+encodeURIComponent(msg);$('walink').href=url;
-  window.open(url,'_blank','noopener');
-  $('box').classList.add('sent');$('done').focus();
-});
+
 }
 </script>
 </body>

@@ -1,0 +1,14 @@
+{
+  "purpose": "Partner concept demo; stock photography illustrates social connection, not a past retreat or participant relationship status.",
+  "photo": {
+    "photographer": "Helena Lopes",
+    "source": "https://www.pexels.com/photo/friends-enjoying-outdoor-meal-together-27177294/",
+    "license": "https://www.pexels.com/license/",
+    "assets": [
+      "img/social-hero-d.webp",
+      "img/social-hero-m.webp",
+      "og-social.jpg",
+      "../food/img/friends-at-table.webp"
+    ]
+  }
+}
