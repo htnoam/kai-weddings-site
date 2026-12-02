@@ -4248,7 +4248,9 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (menu) out.push({ t: menu.label, rows: cnt(C, function (g) { return cellVal(g, menu.k) || '(not chosen)'; }) });
     allg.forEach(function (c) {
       var r = cnt(C, function (g) { var v = cellVal(g, c.k); return v && !/^(none|no|לא|אין|-)$/i.test(v) ? v : ''; });
-      out.push({ t: c.label, rows: r.length ? r : [['None', '']], who: C.filter(function (g) { var v = cellVal(g, c.k); return v && !/^(none|no|לא|אין|-)$/i.test(v); }).map(function (g) { return g.first + ' ' + g.last + ': ' + cellVal(g, c.k); }) });
+      var whoG = C.filter(function (g) { var v = cellVal(g, c.k); return v && !/^(none|no|לא|אין|-)$/i.test(v); }), by = {};
+      whoG.forEach(function (g) { var v = cellVal(g, c.k); (by[v] = by[v] || []).push(g.first + ' ' + g.last); });
+      out.push({ t: c.label, rows: r.length ? r : [['None', '']], who: whoG.map(function (g) { return g.first + ' ' + g.last + ': ' + cellVal(g, c.k); }), whoBy: by });
     });
     var arr = cnt(C, function (g) { return cellVal(g, 'arrDate'); }).sort(function (a, b) { return dateKey(a[0]) < dateKey(b[0]) ? -1 : 1; });
     var noArr = C.filter(function (g) { return !cellVal(g, 'arrDate'); }).length;
@@ -4267,9 +4269,33 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
         return '<section><h3>' + esc(b.t) + '</h3>' + b.rows.map(function (r) { return '<div class="sv-r"><span dir="auto">' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') +
           (b.who && b.who.length ? '<ul>' + b.who.map(function (w) { return '<li dir="auto">' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</section>';
       }).join('') + '<p class="sv-f">Counts only guests who confirmed. Updates by itself.</p></div></div>';
+    if (document.body.classList.contains('km-app') && window.matchMedia && window.matchMedia('(max-width: 759px)').matches) d.innerHTML = sumPhone(D);   // phone: tiles, section buttons, names open under their line
     d.hidden = false;
     d.querySelector('[data-sv="copy"]').onclick = function () { var b = this; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = kl("Copied","guests"); }).catch(function () {}); };
   }
+  // Phone summary (02/12/2026): the same numbers and names – the main numbers as tiles, a button per section, each section in a card;
+  // a line with names shows › and opens its names right under it. Copy still copies everything.
+  function sumPhone(D) {
+    var first = D[0], rest = D.slice(1), id = function (i) { return 'sv-s' + i; };
+    var h = '<div class="sv-in sv-m"><div class="sv-mh"><button type="button" class="sv-tx" data-sv="close">' + kl('Close', 'guests') + '</button><div class="sv-mt"><b>' + kl('Summary', 'guests') + '</b><small>' + esc($('couple').textContent) + ' · ' + kl('confirmed guests only', 'guests') + '</small></div><button type="button" class="sv-tx" data-sv="copy">' + kl('Copy', 'guests') + '</button></div>';
+    h += '<div class="sv-b"><div class="sv-tiles" id="sv-s0">' + first.rows.map(function (r) { return '<div><b>' + esc(r[1]) + '</b><span>' + esc(kl(r[0], 'guests')) + '</span></div>'; }).join('') + '</div>';
+    if (rest.length) h += '<div class="sv-chips"><button type="button" class="on" data-svgo="sv-s0">' + kl('Guests', 'guests') + '</button>' + rest.map(function (b, i) { return '<button type="button" data-svgo="' + id(i + 1) + '" dir="auto">' + esc(b.t) + '</button>'; }).join('') + '</div>';
+    h += rest.map(function (b, i) {
+      return '<section class="sv-card" id="' + id(i + 1) + '"><h3 dir="auto">' + esc(b.t) + '</h3>' + b.rows.map(function (r) {
+        var nm = b.whoBy && b.whoBy[r[0]];
+        return nm && nm.length ? '<button type="button" class="sv-r sv-op" data-svop><span dir="auto">' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b><i aria-hidden="true">›</i></button><div class="sv-nm" hidden>' + nm.map(function (n) { return '<div dir="auto">' + esc(n) + '</div>'; }).join('') + '</div>'
+          : '<div class="sv-r"><span dir="auto">' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b><i></i></div>';
+      }).join('') + '</section>';
+    }).join('');
+    return h + '<p class="sv-f">' + kl('Counts only guests who confirmed. Updates by itself.', 'guests') + '</p></div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var op = e.target.closest('#sumv [data-svop]');
+    if (op) { var nm = op.nextElementSibling, open = nm.hidden; nm.hidden = !open; op.classList.toggle('open', open); return; }
+    var go = e.target.closest('#sumv [data-svgo]');
+    if (go) { var box = go.closest('.sv-b'), t = document.getElementById(go.dataset.svgo); go.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === go); });
+      if (box && t) box.scrollTo({ top: t.id === 'sv-s0' ? 0 : t.offsetTop - go.parentNode.offsetHeight - 14, behavior: 'smooth' }); }
+  });
   // Phones: the avatar is hidden, so ⋯ › 🔔 Notifications opens the same box in a small sheet.
   function openPushSheet() {
     var sh = document.getElementById('pushsheet');

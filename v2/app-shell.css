@@ -144,6 +144,29 @@
   body.km-app #sumv:not([hidden]) .sv-in, body.km-app #br-allv:not([hidden]) .ba-in, body.km-app .menu.sheet:not([hidden]) { animation: kmup .3s cubic-bezier(.2,.7,.3,1); }
   body.km-app #sumv.km-closing, body.km-app #br-allv.km-closing, body.km-app .scrim.km-closing, body.km-app .xscrim.km-closing { animation: kmfadeout .28s ease forwards; }
   body.km-app #sumv.km-closing .sv-in, body.km-app #br-allv.km-closing .ba-in, body.km-app .menu.sheet.km-closing { animation: kmdown .28s cubic-bezier(.4,0,.8,.6) forwards; }
+  /* Guest summary on the phone (02/12/2026): Close · Summary · Copy, tiles, section buttons, cards, names under their line */
+  body.km-app #sumv .sv-m { background: #F4F2EE; }
+  body.km-app #sumv .sv-mh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: #FFFFFF; border-bottom: 1px solid #E9E5DD; }
+  body.km-app #sumv .sv-tx { border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: #2F3E55; padding: 6px 2px; min-width: 52px; text-align: left; }
+  body.km-app #sumv .sv-tx[data-sv="copy"] { text-align: right; }
+  body.km-app #sumv .sv-mt { text-align: center; min-width: 0; } body.km-app #sumv .sv-mt b { display: block; font-size: 17px; }
+  body.km-app #sumv .sv-mt small { display: block; font-size: 12.5px; color: #8A8A91; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.km-app #sumv .sv-m .sv-b { display: block; padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  body.km-app #sumv .sv-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+  body.km-app #sumv .sv-tiles div { background: #FFFFFF; border-radius: 12px; padding: 10px 4px; text-align: center; }
+  body.km-app #sumv .sv-tiles b { display: block; font-size: 22px; color: #2F3E55; font-variant-numeric: tabular-nums; } body.km-app #sumv .sv-tiles span { font-size: 12px; color: #66666D; }
+  body.km-app #sumv .sv-chips { position: sticky; top: -12px; z-index: 2; display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 12px 14px; background: #F4F2EE; scrollbar-width: none; }
+  body.km-app #sumv .sv-chips::-webkit-scrollbar { display: none; }
+  body.km-app #sumv .sv-chips button { flex: none; background: #FFFFFF; border: 1px solid #E9E5DD; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13.5px; font-weight: 600; color: #3F3F45; }
+  body.km-app #sumv .sv-chips button.on { background: #2F3E55; border-color: #2F3E55; color: #FFFFFF; }
+  body.km-app #sumv .sv-card { background: #FFFFFF; border-radius: 12px; padding: 2px 14px 4px; margin-bottom: 10px; }
+  body.km-app #sumv .sv-card h3 { margin: 10px 0 2px; font-size: 12.5px; }
+  body.km-app #sumv .sv-m .sv-r { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 0; font: inherit; font-size: 16px; color: inherit; background: none; border: 0; border-bottom: 1px solid #E9E5DD; text-align: start; }
+  body.km-app #sumv .sv-m .sv-r span { flex: 1; } body.km-app #sumv .sv-m .sv-r i { width: 14px; font-style: normal; color: #A6A6AD; text-align: center; transition: transform .2s; }
+  body.km-app #sumv .sv-m .sv-op.open span { font-weight: 600; } body.km-app #sumv .sv-m .sv-op.open i { transform: rotate(90deg); }
+  body.km-app #sumv .sv-nm { background: #F4F2EE; border-radius: 8px; padding: 8px 12px; margin: 2px 0 8px; font-size: 14.5px; line-height: 1.7; color: #3F3F45; }
+  body.km-app #sumv .sv-m .sv-f { margin: 6px 2px 0; }
+  body.km-app #sumv .sv-card > .sv-r:last-child, body.km-app #sumv .sv-card > .sv-op:nth-last-child(2):has(+ .sv-nm[hidden]) { border-bottom: 0; }
   /* opening screen (only when opened from the home-screen icon) */
   body.km-app .km-splash { position: fixed; inset: 0; z-index: 400; background: #F4F2EE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; transition: opacity .4s ease; }
   body.km-app .km-splash.out { opacity: 0; pointer-events: none; }
