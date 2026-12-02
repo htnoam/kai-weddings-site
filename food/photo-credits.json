@@ -1,0 +1,48 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "purpose": "Illustrative culinary stock photography. These images do not depict this retreat, its hosts or the Cyprus venue.",
+  "photos": [
+    {
+      "file": "img/culinary-hero-d.webp",
+      "pexels_id": 6223088,
+      "photographer": "Antonius Ferret",
+      "source": "https://www.pexels.com/photo/photo-of-people-making-pasta-6223088/"
+    },
+    {
+      "file": "img/culinary-hero-m.webp",
+      "pexels_id": 6223088,
+      "photographer": "Antonius Ferret",
+      "source": "https://www.pexels.com/photo/photo-of-people-making-pasta-6223088/"
+    },
+    {
+      "file": "img/cooking-together.webp",
+      "pexels_id": 5908175,
+      "photographer": "Katerina Holmes",
+      "source": "https://www.pexels.com/photo/smiling-asian-woman-making-pasta-with-unrecognizable-cook-5908175/"
+    },
+    {
+      "file": "img/pasta-workshop.webp",
+      "pexels_id": 5907892,
+      "photographer": "Katerina Holmes",
+      "source": "https://www.pexels.com/photo/women-cooking-pasta-on-kitchen-together-5907892/"
+    },
+    {
+      "file": "img/market-tomatoes.webp",
+      "pexels_id": 8420364,
+      "photographer": "Raquel Del Castillo García",
+      "source": "https://www.pexels.com/photo/red-tomatoes-on-brown-wooden-crate-8420364/"
+    },
+    {
+      "file": "img/friends-at-table.webp",
+      "pexels_id": 27177294,
+      "photographer": "Helena Lopes",
+      "source": "https://www.pexels.com/photo/friends-enjoying-outdoor-meal-together-27177294/"
+    },
+    {
+      "file": "img/shared-dinner.webp",
+      "pexels_id": 29625409,
+      "photographer": "Nadin Sh",
+      "source": "https://www.pexels.com/photo/rustic-lunch-with-friends-and-wine-cheers-29625409/"
+    }
+  ]
+}
