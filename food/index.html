@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="THE FOOD ESCAPE — Cyprus Edition">
 <meta property="og:description" content="חופשה קולינרית בקפריסין — בישול משותף, טעמים מקומיים, ארוחות ערב מופקות וזמן חופשי.">
-<meta property="og:image" content="https://events.kaiwedd.com/food/og.jpg">
+<meta property="og:image" content="https://events.kaiwedd.com/food/og-culinary.jpg">
 <meta property="og:url" content="https://events.kaiwedd.com/food/">
 <meta property="og:locale" content="he_IL">
 <link rel="canonical" href="https://events.kaiwedd.com/food/">
@@ -51,7 +51,7 @@ h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
 :focus-visible{outline:2px solid var(--acc-d);outline-offset:3px}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--head);color:#fff;padding:10px 14px;z-index:100}.skip:focus{top:12px}
 
-/* Photo slot — placeholder until photos are supplied */
+/* Responsive culinary photography */
 .ph{position:relative;overflow:hidden;border-radius:8px;background:#ebe4d6;color:rgba(184,149,95,.55);margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r34{aspect-ratio:3/4}
@@ -81,7 +81,7 @@ h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
 /* Hero — full-bleed photo, centred text, two pill buttons */
 .hero{position:relative;min-height:min(84svh,720px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:var(--dark)}
 .hero .ph{display:block;position:absolute;inset:0;border-radius:0;background:var(--dark);color:rgba(206,174,125,.38)}
-.hero .ph img{object-position:center 60%}
+.hero .ph img{object-position:center 52%}
 .hero .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
 .hero .ph figcaption{z-index:2;color:rgba(255,255,255,.55)}
 .hero .in{position:relative;z-index:2;padding:80px var(--pad)}
@@ -223,7 +223,7 @@ details[open]>summary .pm::after{transform:rotate(0)}
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
-  <picture class="ph"><source media="(max-width:700px)" srcset="img/hero-m.webp"><img src="img/hero-d.webp" alt="שולחן ארוך ערוך לארוחת ערב מול הים, עם נברשות ופרחים לבנים" fetchpriority="high" width="1431" height="949"></picture>
+  <picture class="ph"><source media="(max-width:700px)" srcset="img/culinary-hero-m.webp"><img src="img/culinary-hero-d.webp" alt="מכינים פסטה טרייה יחד סביב שולחן עבודה מעץ" fetchpriority="high" width="1800" height="1040"></picture>
   <div class="in">
     <span class="eb en" lang="en">COOK · EAT · ESCAPE</span>
     <h1 id="h1">כמה ימים. מטבח אחד. אינספור טעמים.</h1>
@@ -235,7 +235,7 @@ details[open]>summary .pm::after{transform:rotate(0)}
 
 <section class="sec" id="experience" aria-labelledby="h-intro">
   <div class="wrap intro">
-    <figure class="ph r45"><img src="img/intro.webp" alt="שולחן ארוך בגן מול הים" loading="lazy" width="1000" height="1334"></figure>
+    <figure class="ph r45"><img src="img/cooking-together.webp" alt="שתי נשים מכינות יחד פסטה טרייה במטבח" loading="lazy" width="960" height="1200"></figure>
     <div class="txt">
       <span class="eb en" lang="en">CYPRUS EDITION</span>
       <h2 id="h-intro">יש משהו מיוחד באנשים שנפגשים סביב אוכל.</h2>
@@ -250,9 +250,9 @@ details[open]>summary .pm::after{transform:rotate(0)}
     <span class="eb en" lang="en">THE EXPERIENCE</span>
     <h2 id="h-exp">חופשה, עם מטבח טוב במרכזה</h2>
     <div class="cards">
-      <article class="card"><figure class="ph r45"><img src="img/cook.webp" alt="עריכת שולחן — צלחת, ענף זית ופרחים" loading="lazy" width="800" height="1019"></figure><h3 lang="en">Cook Together</h3><p>סדנאות בישול מעשיות בהובלת מנחה הריטריט.</p></article>
-      <article class="card"><figure class="ph r45"><img src="img/local.webp" alt="נוף כפרי בקפריסין, כרמים וים" loading="lazy" width="800" height="522"></figure><h3 lang="en">Local Flavours</h3><p>שף מקומי, שווקים וחומרי הגלם של האי.</p></article>
-      <article class="card"><figure class="ph r45"><img src="img/table.webp" alt="שולחן ארוך תחת חופה של אורות" loading="lazy" width="787" height="1100"></figure><h3 lang="en">The Long Table</h3><p>ארוחות ערב מופקות סביב שולחן אחד ארוך.</p></article>
+      <article class="card"><figure class="ph r45"><img src="img/pasta-workshop.webp" alt="הכנת פסטה בידיים עם קמח, ביצים ועשבי תיבול" loading="lazy" width="800" height="1000"></figure><h3 lang="en">Cook Together</h3><p>סדנאות בישול מעשיות בהובלת מנחה הריטריט.</p></article>
+      <article class="card"><figure class="ph r45"><img src="img/market-tomatoes.webp" alt="עגבניות טריות בארגזי עץ בשוק" loading="lazy" width="800" height="1000"></figure><h3 lang="en">Local Flavours</h3><p>שף מקומי, שווקים וחומרי הגלם של האי.</p></article>
+      <article class="card"><figure class="ph r45"><img src="img/friends-at-table.webp" alt="חברים נהנים מארוחה משותפת באוויר הפתוח" loading="lazy" width="800" height="1000"></figure><h3 lang="en">The Long Table</h3><p>ארוחות ערב מופקות סביב שולחן אחד ארוך.</p></article>
       <article class="card"><figure class="ph r45"><img src="img/escape.webp" alt="בריכה ומרפסת שמש" loading="lazy" width="588" height="508"></figure><h3 lang="en">Time to Escape</h3><p>בריכה, ים, שמש וזמן חופשי אמיתי.</p></article>
     </div>
   </div>
@@ -260,7 +260,7 @@ details[open]>summary .pm::after{transform:rotate(0)}
 
 <section class="sec lt" aria-labelledby="h-lt">
   <div class="wrap">
-    <figure class="ph r34"><img src="img/hero-m.webp" alt="אורחים סביב שולחן ארוך מואר בנברשות בשעת ערב" loading="lazy" width="717" height="1204"></figure>
+    <figure class="ph r34"><img src="img/shared-dinner.webp" alt="מנות לשיתוף וכוסות יין סביב שולחן ארוחה" loading="lazy" width="960" height="1280"></figure>
     <div class="txt">
       <span class="eb en" lang="en">THE LONG TABLE</span>
       <h2 id="h-lt">מהמטבח אל השולחן</h2>
@@ -324,6 +324,7 @@ details[open]>summary .pm::after{transform:rotate(0)}
   <div class="wrap">
     <a class="logo" href="#top">THE FOOD ESCAPE</a>
     <nav aria-label="קישורי תחתית"><a href="https://wa.me/972528344374?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20THE%20FOOD%20ESCAPE" target="_blank" rel="noopener">יצירת קשר</a><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav>
+    <p class="note">צילומי האוכל והבישול להמחשת האווירה.</p>
     <small>© 2026 THE FOOD ESCAPE · Cook. Eat. Escape.</small>
   </div>
 </footer>
