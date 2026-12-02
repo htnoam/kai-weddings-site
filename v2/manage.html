@@ -331,7 +331,8 @@ td .c { display: block; padding: 0 8px; min-height: 0; height: 29px; line-height
 td.num .c { text-align: right; padding-right: 10px; }
 td[data-k="first"] b { font-weight: 600; }
 :where(#grid tbody tr:nth-child(even of [data-no])) td, :where(#bx tbody tr:nth-child(even of [data-bxl])) td { background: #F7F6F2; }
-tbody tr[data-no]:hover td, #bx tbody tr[data-bxl]:hover td { background: #F8F7F3; }
+#bx tbody tr[data-bxl]:hover td { background: #F8F7F3; }
+@media (max-width: 759px) { tbody tr[data-no]:hover td { background: #F8F7F3; } }   /* computer: the row under the mouse keeps its own colour and lifts instead (02/12/2026) */
 td.ed:hover { background: #EFEEE8 !important; }
 tr.sel-row td { background: #EEF0FA; }
 tr.open-row td { background: var(--ink-soft); }
