@@ -4295,7 +4295,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var go = e.target.closest('#sumv [data-svgo]');
     if (go) { var box = go.closest('.sv-b'), t = document.getElementById(go.dataset.svgo); go.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === go); });
       if (box && t) box.scrollTo({ top: t.id === 'sv-s0' ? 0 : t.offsetTop - go.parentNode.offsetHeight - 14, behavior: 'smooth' }); }
-  });
+  }, true);   // capture: the summary window stops clicks from bubbling, so listen on the way down (03/12/2026 fix – taps did nothing)
   // Phones: the avatar is hidden, so ⋯ › 🔔 Notifications opens the same box in a small sheet.
   function openPushSheet() {
     var sh = document.getElementById('pushsheet');
