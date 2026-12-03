@@ -1534,9 +1534,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   .top .stat-grp .stat.sub:hover .k { text-decoration: underline; }
   .top .stat-grp .stat.sub.cur .k { font-weight: 700; text-decoration: underline; }
   /* 02/12/2026: the row under the mouse lifts a little, like Gmail (guest list and budget services) */
-  #tbody tr:hover, .bv-t tbody tr[data-bvo]:hover { position: relative; z-index: 1; box-shadow: 0 1px 3px 0 rgba(60,64,67,.32), 0 2px 6px 2px rgba(60,64,67,.16); }
+  /* 03/12/2026 trial: no highlight at all on the row under the mouse (the Gmail-style lift is off) */
   /* 03/12/2026: the lift also shows under the frozen columns (#, first name, last name): the row under the mouse sits above them; the headers stay on top */
-  #tbody tr:hover { z-index: 2; }
   #grid thead th { z-index: 3; } #grid thead tr th:nth-child(-n+3) { z-index: 4; }
   /* 03/12/2026 – option A: the selected cell has a thin straight navy line and a very light tint; editing = the same line on white,
      one frame only (no box inside), and the text stays where it was */
