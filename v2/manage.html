@@ -7476,8 +7476,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     };
   }
 
-  // Demo-only pilot: other event portals do not load or initialize Tasks.
-  if (EVENT === 'demo-wedding') {
+  // Tasks on every event (03/12/2026; the server allows it unless an event is set to 'off').
+  if (EVENT) {
     window.KaiTaskHost = { slug: EVENT, showSection: showSect,
       isReady: function () { return $('gate').hidden && !$('app').hidden; } };
     var taskScript = document.createElement('script');
