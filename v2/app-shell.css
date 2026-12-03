@@ -63,9 +63,10 @@
   body.km-app .vt.on { box-shadow: 0 1px 2px rgba(0,0,0,.08); color: var(--text); }
   body.km-app #sched .sc-phone-days { position: sticky; top: 52px; z-index: 20; box-shadow: 0 0 0 8px var(--bg); }
   body.km-app #kai-tasks .kt-views { position: sticky; top: 52px; z-index: 20; box-shadow: 0 0 0 8px var(--bg); }
+  body.km-app #kai-tasks .kt-tabs { position: sticky; top: 52px; z-index: 20; box-shadow: 0 0 0 8px var(--bg); }
 
   /* the section's own add buttons and Refresh buttons: the top bar and pull-to-refresh do these now */
-  body.km-app #sched .sc-addrow, body.km-app #budget .bv-pay, body.km-app #kai-tasks .kt-header .btn.primary, body.km-app #kai-tasks .kt-toolbar > .btn { display: none !important; }
+  body.km-app #sched .sc-addrow, body.km-app #budget .bv-pay, body.km-app #kai-tasks .kt-header .btn.primary, body.km-app #kai-tasks .kt-toolbar > .btn:not(.kt-staronly) { display: none !important; }
   body.km-app #budget .bv-top .bv-gs { flex-basis: 100%; }
 
   /* home and more */

@@ -11,6 +11,7 @@
   var tasks = [], active = false, loading = false, writing = false, draft = null;
   var statusNames = { open: 'פתוח', progress: 'בטיפול', done: 'הושלם' };
   var ownerNames = { '': 'ללא אחראי', planner: 'נועם', couple: 'הזוג' };
+  var stTab = 'active', tabButtons = [], periodFilter, starOnly = false, starButton;   // 03/12/2026: status tabs (Open first), When / Who filters, ★ only
   var root, list, error, search, ownerFilter, statusFilter, editor, lastFocus, leaveDialog, pendingExit, saveEditor;
   var deleteDialog, askDelete = function () { return Promise.resolve(window.confirm('Delete this task?')); };
   function L(t) { return window.kl ? kl(t, 'tasks') : t; }
@@ -60,38 +61,32 @@
     check.setAttribute('aria-label', (check.checked ? 'פתיחה מחדש של ' : 'סימון כהושלמה: ') + task.title);
     check.addEventListener('change', function () { saveStatus(task, check.checked ? 'done' : 'open'); });
     var title = button(task.title, 'kt-title', function () { openEditor(task); }); title.disabled = writing;
-    var details = element('div','kt-info'); details.append(title,element('span','kt-meta',(window.kl ? kl(ownerNames[task.owner],'tasks') : ownerNames[task.owner]) + (task.status === 'progress' ? ' · ' + (window.kl ? kl('בטיפול','tasks') : 'בטיפול') : '')));
+    var details = element('div','kt-info'); details.append(title,element('span','kt-meta',(window.kl ? kl(ownerNames[task.owner],'tasks') : ownerNames[task.owner]) + ' · ' + L(periods[task.period] || '') + (task.status === 'progress' ? ' · ' + (window.kl ? kl('בטיפול','tasks') : 'בטיפול') : '')));
     var star = button(task.starred ? '★' : '☆', 'kt-star' + (task.starred ? ' kt-starred' : ''), function () { mutate(task,{starred:!task.starred}); });
     star.setAttribute('aria-label','סימון כחשובה: '+task.title); star.setAttribute('aria-pressed',String(!!task.starred)); star.disabled=writing;
-    // computer only (tasks.css): first line of the description, who is responsible and the status, in columns
-    var desc = String(task.description || '').split('\n')[0].trim(); if (desc) details.append(element('span','kt-desc',desc));
+    // computer only (tasks.css): when, who is responsible and the status, in columns (the description opens with the task, on the side)
+    var whenCol = element('span','kt-col-when' + (task.period === currentPeriod() ? ' kt-now' : ''), L(periods[task.period] || ''));
     var ownerCol = element('span','kt-col-owner',window.kl ? kl(ownerNames[task.owner] || ownerNames[''],'tasks') : (ownerNames[task.owner] || ownerNames['']));
     var statusCol = element('span','kt-col-status kt-st-' + task.status,window.kl ? kl(statusNames[task.status] || '','tasks') : (statusNames[task.status] || ''));
-    row.append(check,details,ownerCol,statusCol,star); return row;
+    row.append(check,details,whenCol,ownerCol,statusCol,star); return row;
   }
   function render() {
     list.replaceChildren();
     var done = tasks.filter(function(t){return t.status==='done';}).length;
     progressText.textContent=window.KaiLocale && KaiLocale.enabled && KaiLocale.lang('tasks')==='en' ? done+' of '+tasks.length+' completed' : done+' מתוך '+tasks.length+' הושלמו'; progressBar.value=done; progressBar.max=tasks.length || 1;
-    var query=search.value.trim().toLocaleLowerCase(), current=currentPeriod();
-    viewButtons.forEach(function(b){b.classList.toggle('on',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view));});
-    var shown=tasks.filter(function(t){return (!query || (t.title+' '+t.description).toLocaleLowerCase().includes(query)) &&
-      (!ownerFilter.value || t.owner===ownerFilter.value) && (view!=='mine' || t.owner===myOwner) && (view!=='starred' || t.starred) &&
-      (statusFilter.value==='all' || statusFilter.value==='active' && t.status!=='done' || t.status===statusFilter.value);});
+    var query=search.value.trim().toLocaleLowerCase(), order=Object.keys(periods), who=ownerFilter.value;
+    // 03/12/2026: one list sorted by time (the period is in each row – no boxes to open); tabs by status, "Open" first
+    var base=tasks.filter(function(t){return (!query || (t.title+' '+t.description).toLocaleLowerCase().includes(query)) &&
+      (!who || (who==='mine' ? t.owner===myOwner : t.owner===who)) && (!periodFilter.value || t.period===periodFilter.value) && (!starOnly || t.starred);});
+    var inTab=function(t,k){return k==='all' || (k==='active' ? t.status!=='done' : t.status===k);};
+    tabButtons.forEach(function(b){var on=b.dataset.st===stTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+      b.querySelector('b').textContent=base.filter(function(t){return inTab(t,b.dataset.st);}).length;});
+    starButton.classList.toggle('on',starOnly); starButton.setAttribute('aria-pressed',String(starOnly));
+    var shown=base.map(function(t,i){return {t:t,i:i};}).filter(function(x){return inTab(x.t,stTab);})
+      .sort(function(x,y){return (order.indexOf(x.t.period)-order.indexOf(y.t.period)) || (x.i-y.i);}).map(function(x){return x.t;});
     if(!shown.length){list.appendChild(element('p','kt-empty',tasks.length?(window.kl ? kl("אין משימות שמתאימות לסינון.","tasks") : "אין משימות שמתאימות לסינון."):(window.kl ? kl("עדיין אין משימות. אפשר להוסיף את המשימה הראשונה.","tasks") : "עדיין אין משימות. אפשר להוסיף את המשימה הראשונה.")));return;}
-    Object.keys(periods).forEach(function(key){
-      var all=tasks.filter(function(t){return t.period===key;}), items=shown.filter(function(t){return t.period===key;});
-      if(!items.length)return;
-      var group=element('details','kt-group'); group.dataset.period=key;
-      group.open=query || view!=='all' || ownerFilter.value || statusFilter.value!=='all' ? true : (key in opened ? opened[key] : key===current);
-      var summary=element('summary','kt-period');summary.appendChild(element('span','kt-period-name',window.kl ? kl(periods[key],'tasks') : periods[key]));
-      if(key===current)summary.appendChild(element('span','kt-current',window.kl ? kl('התקופה הנוכחית','tasks') : (window.kl ? kl("התקופה הנוכחית","tasks") : "התקופה הנוכחית")));
-      summary.appendChild(element('span','kt-count',all.filter(function(t){return t.status==='done';}).length+'/'+all.length));
-      var body=element('div','kt-period-rows');
-      var head=element('div','kt-colhead');head.append(element('span'),element('span','',window.kl ? kl('משימה','tasks') : 'משימה'),element('span','',window.kl ? kl('אחראי','tasks') : 'אחראי'),element('span','',window.kl ? kl('סטטוס','tasks') : 'סטטוס'),element('span'));body.appendChild(head);
-      items.forEach(function(t){body.appendChild(taskRow(t));});group.append(summary,body);
-      group.addEventListener('toggle',function(){if(group.isConnected)opened[key]=group.open;});list.appendChild(group);
-    });
+    var head=element('div','kt-colhead');head.append(element('span'),element('span','',L('משימה')),element('span','',L('מתי')),element('span','',L('אחראי')),element('span','',L('סטטוס')),element('span'));list.appendChild(head);
+    shown.forEach(function(t){list.appendChild(taskRow(t));});
   }
   async function reload(silent) {
     if (loading || writing) return;
@@ -230,20 +225,27 @@
     root = element('section', 'kt-root'); root.id = 'kai-tasks'; root.lang = window.KaiLocale && KaiLocale.enabled ? KaiLocale.lang('tasks') : 'he'; root.dir = root.lang === 'he' ? 'rtl' : 'ltr'; root.hidden = true;
     if (window.KaiLocale && KaiLocale.enabled) nav.querySelector('span').textContent = kl('Tasks','tasks');   // the menu button speaks the module's language
     root.setAttribute('aria-label', (window.kl ? kl("משימות","tasks") : "משימות"));
-    var header = element('div', 'kt-header'); header.append(element('h1', '', window.kl ? kl('משימות','tasks') : (window.kl ? kl("משימות","tasks") : "משימות")), button('+ הוספת משימה', 'btn primary', function () { openEditor(); }));
+    var header = element('div', 'kt-header');
     var progress=element('div','kt-progress-summary'); progressText=element('span');progressBar=element('progress');progressBar.setAttribute('aria-label',(window.kl ? kl("התקדמות המשימות","tasks") : "התקדמות המשימות"));progress.append(progressText,progressBar);
-    var views=element('div','kt-views');viewButtons=[];[['all','הכול'],['mine','שלי'],['starred','חשובות']].forEach(function(v){var b=button(v[1],'',function(){view=v[0];render();});b.dataset.view=v[0];viewButtons.push(b);views.appendChild(b);});
+    // tabs by status: Open (everything not done yet) · In progress · Done · All – each with its count
+    var tabs=element('div','kt-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',L('סינון לפי סטטוס'));
+    [['active','פתוחות'],['progress','בטיפול'],['done','הושלמו'],['all','הכול']].forEach(function(v){var b=button(v[1],'kt-tab',function(){stTab=v[0];render();});b.dataset.st=v[0];b.appendChild(element('b'));tabButtons.push(b);tabs.appendChild(b);});
+    header.append(element('h1', '', window.kl ? kl('משימות','tasks') : (window.kl ? kl("משימות","tasks") : "משימות")), tabs, progress, button('+ הוספת משימה', 'btn primary kt-add-top', function () { openEditor(); }));
+    viewButtons=[];
     var toolbar = element('div', 'kt-toolbar');
     search = element('input'); search.type = 'search'; search.placeholder = window.kl ? kl('חיפוש משימה','tasks') : 'חיפוש משימה'; search.setAttribute('aria-label', (window.kl ? kl("חיפוש משימה","tasks") : "חיפוש משימה"));
-    ownerFilter = select({ '': 'אחראי: הכול', planner: 'נועם', couple: 'הזוג' }, 'סינון לפי אחראי');
-    statusFilter = select({ all: 'כל הסטטוסים', active: 'סטטוס: פתוחות', open: 'פתוח', progress: 'בטיפול', done: 'הושלם' }, 'סינון לפי סטטוס');
-    toolbar.append(search, ownerFilter, statusFilter, button('רענון', 'btn', function () { reload(); }));
-    search.addEventListener('input', render); ownerFilter.addEventListener('change', render); statusFilter.addEventListener('change', render);
+    ownerFilter = select({ '': 'אחראי: הכול', planner: 'נועם', couple: 'הזוג', mine: 'שלי' }, 'סינון לפי אחראי');
+    var pOpts = { '': 'תקופה: הכול' }; Object.keys(periods).forEach(function (k) { pOpts[k] = periods[k]; });
+    periodFilter = select(pOpts, 'סינון לפי תקופה');
+    starButton = button('★ חשובות', 'btn kt-staronly', function () { starOnly = !starOnly; render(); });
+    toolbar.append(search, periodFilter, ownerFilter, starButton, button('רענון', 'btn', function () { reload(); }));
+    search.addEventListener('input', render); ownerFilter.addEventListener('change', render); periodFilter.addEventListener('change', render);
     error = element('p', 'kt-error'); error.setAttribute('role', 'alert');
     var layout = element('div', 'kt-layout'); var table = element('div', 'kt-table');
     list = element('div', 'kt-list'); table.appendChild(list);
+    table.appendChild(button('+ הוספת משימה', 'kt-addrow', function () { openEditor(); }));   // computer: add a task from the end of the list
     editor = element('aside', 'kt-editor'); editor.hidden = true; editor.setAttribute('aria-label', (window.kl ? kl("עריכת משימה","tasks") : "עריכת משימה"));
-    layout.append(table, editor); root.append(header, progress, views, toolbar, error, layout); document.querySelector('main.wrap').appendChild(root);
+    layout.append(table, editor); root.append(header, toolbar, error, layout); document.querySelector('main.wrap').appendChild(root);
     leaveDialog = element('dialog', 'kt-leave');
     leaveDialog.setAttribute('aria-label', (window.kl ? kl("Unsaved changes","tasks") : "Unsaved changes"));
     leaveDialog.append(element('h2', '', (window.kl ? kl("Unsaved changes","tasks") : "Unsaved changes")), element('p', '', (window.kl ? kl("Save your task changes before leaving?","tasks") : "Save your task changes before leaving?")),

@@ -119,3 +119,41 @@
   #kai-tasks .kt-col-status.kt-st-done { background:#E6F2E9; color:#2F7D45; }
   #kai-tasks .kt-star { justify-self:center; }
 }
+
+/* 03/12/2026 – one list, one line per task: tabs by status (Open first), When / Who / ★ filters, no period boxes */
+#kai-tasks .kt-header { flex-wrap:wrap; }
+#kai-tasks .kt-tabs { display:flex; gap:4px; }
+#kai-tasks .kt-tab { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border:0; border-radius:7px; background:transparent; color:var(--muted,#5A606B); font:inherit; font-size:15px; cursor:pointer; }
+#kai-tasks .kt-tab b { color:var(--text,#1F2A3C); font-weight:700; }
+#kai-tasks .kt-tab.on { background:var(--surface); color:var(--text,#1F2A3C); font-weight:600; box-shadow:0 0 0 1px var(--line); }
+#kai-tasks .kt-staronly.on { background:#FBF3DC; border-color:#E0B64A; color:#8A6410; }
+#kai-tasks .kt-col-when { display:none; }
+#kai-tasks .kt-addrow { display:none; }
+#kai-tasks .kt-list { background:var(--surface); border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+#kai-tasks .kt-row.kt-done { background:#FBFAF7; }
+@media (max-width:759px) {
+  #kai-tasks .kt-header h1 { flex:1; }
+  #kai-tasks .kt-tabs { order:3; flex-basis:100%; background:#E9E5DD; border-radius:9px; padding:3px; gap:0; }
+  #kai-tasks .kt-tab { flex:1; justify-content:center; padding:6px 4px; font-size:14px; }
+  #kai-tasks .kt-tab.on { box-shadow:none; }
+  #kai-tasks .kt-progress-summary { order:4; flex-basis:100%; margin:2px 0 0; }
+  #kai-tasks .kt-row { min-height:52px; padding:6px 10px; }
+  #kai-tasks .kt-meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (min-width:760px) {
+  #kai-tasks .kt-header { gap:18px; margin-bottom:10px; }
+  #kai-tasks .kt-progress-summary { flex-direction:row; align-items:center; gap:10px; margin:0 0 0 auto; margin-inline-start:auto; margin-inline-end:0; white-space:nowrap; }
+  #kai-tasks .kt-progress-summary progress { width:120px; }
+  #kai-tasks .kt-add-top { display:none; }
+  #kai-tasks .kt-toolbar input { flex:0 1 260px; }
+  #kai-tasks .kt-row, #kai-tasks .kt-colhead { grid-template-columns:22px minmax(0,1fr) 220px 110px 120px 36px; column-gap:14px; }
+  #kai-tasks .kt-row { min-height:0; height:42px; padding:0 12px; }
+  #kai-tasks .kt-colhead { background:var(--soft-surface,#F3F0EA); padding:9px 12px; }
+  #kai-tasks .kt-title { font-size:15px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #kai-tasks .kt-row input { width:17px; height:17px; }
+  #kai-tasks .kt-star { font-size:20px; width:30px; height:30px; }
+  #kai-tasks .kt-col-when { display:block; font-size:14px; color:var(--muted,#5A606B); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #kai-tasks .kt-col-when.kt-now { color:var(--text,#1F2A3C); font-weight:600; }
+  #kai-tasks .kt-addrow { display:block; width:100%; text-align:start; border:0; border-top:0; background:transparent; color:#8A8F98; font:inherit; font-size:14px; padding:10px 46px; cursor:pointer; }
+  #kai-tasks .kt-addrow:hover { color:var(--text,#1F2A3C); }
+}

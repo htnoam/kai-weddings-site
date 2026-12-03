@@ -707,7 +707,7 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 .bv-strip { display: flex; align-items: stretch; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,30,50,.04), 0 8px 24px -14px rgba(20,30,50,.14); }
 .bv-k { flex: 1 1 0; padding: 14px 22px; border-left: 1px solid #EEF1F6; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
 .bv-k:first-child { border-left: 0; }
-.bv-k > b { font-size: 24px; font-weight: 700; white-space: nowrap; }
+.bv-k > b { font-size: 22px; font-weight: 700; white-space: nowrap; line-height: 1.2; }
 .bv-k small { color: #7A8499; font-size: 12.5px; }
 .bv-k.ok > b { color: #1F8A4C; } .bv-k.acc > b { color: #B0672F; }
 .bv-kr { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; flex: 1.1 1 0; }
@@ -1556,7 +1556,42 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   #app .toolbar.stuck #add { font-size: 0; gap: 0; padding: 0 9px; }
   #app .toolbar.stuck #add svg { margin: 0; }
   #app .toolbar.stuck .search { max-width: 280px; }
+  /* 03/12/2026 – option B: top line = the event only; counts are tabs after "Guests"; "Review" is the one dark button;
+     "Add guest" lives in ⋯ and at the end of the list */
+  #app .toolbar > #stats { display: flex; align-items: stretch; gap: 20px; margin: 0 6px 0 2px; align-self: stretch; }
+  #app .toolbar > #stats .stat, #app .toolbar > #stats .stat-grp { background: transparent !important; border: 0; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; filter: none !important; }
+  #app .toolbar > #stats .stat-grp { display: flex; gap: 20px; align-items: stretch; }
+  #app .toolbar > #stats .stat { display: flex; flex-direction: row; align-items: center; gap: 6px; border-bottom: 2px solid transparent !important; color: #5A606B; cursor: pointer; font: inherit; }
+  #app .toolbar > #stats .stat::before { display: none; }
+  #app .toolbar > #stats .stat .k { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #5A606B !important; border: 0 !important; }
+  #app .toolbar > #stats .stat .v { order: 1; font-size: 15px; font-weight: 700; line-height: 1; color: #1F2A3C; }
+  #app .toolbar > #stats .stat[data-fs="Confirmed"]:not(.sub)::before, #app .toolbar > #stats .stat[data-fs="Maybe"]::before, #app .toolbar > #stats .stat[data-fs="Declined"]::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; order: -1; }
+  #app .toolbar > #stats .stat[data-fs="Confirmed"]:not(.sub)::before { background: var(--ok); }
+  #app .toolbar > #stats .stat[data-fs="Maybe"]::before { background: var(--warn); }
+  #app .toolbar > #stats .stat[data-fs="Declined"]::before { background: var(--bad); }
+  #app .toolbar > #stats .stat:hover .k { color: #1F2A3C !important; }
+  #app .toolbar > #stats .stat.cur { border-bottom-color: #1F2A3C !important; }
+  #app .toolbar > #stats .stat.cur .k { color: #1F2A3C !important; font-weight: 600; }
+  #app .toolbar > #stats .stat.cur .v { color: #1F2A3C !important; }
+  /* adults / children / babies: shown next to "Confirmed" once Confirmed (or one of them) is chosen */
+  #app .toolbar > #stats .stat-grp .stat.sub { display: none; gap: 4px; }
+  #app .toolbar > #stats .stat-grp:has(.cur) .stat.sub { display: flex; }
+  #app .toolbar > #stats .stat.sub .v { order: -1; font-size: 13px; color: var(--ok); }
+  #app .toolbar > #stats .stat.sub .k { font-size: 13px; text-transform: lowercase; color: var(--ok) !important; }
+  #app .toolbar > #stats .stat-grp .stat.sub:first-of-type { margin-left: -6px; }
+  #app .toolbar #q { margin-left: auto; }
+  #app .toolbar #more { margin-inline-start: 0 !important; }
+  #app .toolbar #add { display: none !important; }
+  #app .toolbar .chgbtn { background: #1F2A3C; border-color: #1F2A3C; color: #FFFFFF; }
+  #app .toolbar .chgbtn i { background: #FFFFFF; color: #1F2A3C; }
+  #app .toolbar .chgbtn.on { background: #C2410C; border-color: #C2410C; }
+  #app .toolbar .chgbtn.on i { color: #C2410C; }
+  .top .dot-on { background: transparent; padding: 0; color: var(--muted); font-weight: 400; font-size: 13px; }
+  .addrow { display: block; position: sticky; left: 0; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--row-line, #EFEBE4); background: #FFFFFF; color: #8A8F98; font: inherit; font-size: 14px; padding: 10px 16px; cursor: pointer; }
+  .addrow:hover { color: #1F2A3C; background: #FAF8F4; }
+  .addrow[hidden] { display: none; }
 }
+@media (max-width: 759px) { .addrow { display: none !important; } }
 </style>
 <style id="freeze"></style>
 <link rel="stylesheet" href="/v2/mobile-refinement.css">
@@ -1640,6 +1675,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
           <tbody id="tbody"></tbody>
         </table>
         <div class="empty" id="empty" hidden>No guests match these filters.</div>
+        <button type="button" class="addrow" id="addrow" hidden>+ Add guest</button>
         <div class="selbar" id="selbar" hidden></div>
       </div>
       <div class="cards" id="cards"></div>
@@ -2239,7 +2275,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     $('groups').innerHTML = groups.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
 
     var del = S.guests.filter(function (g) { return g.deleted; }).length;
-    S.delCount = del; $('trash').hidden = !S.trash; $('more').hidden = S.trash;
+    S.delCount = del; $('trash').hidden = !S.trash; $('more').hidden = S.trash; $('addrow').hidden = S.trash;
     var nf = (S.age ? 1 : 0) + (S.group ? 1 : 0) + Object.keys(S.filters).length;
     $('mfbadge').hidden = !nf; $('mfbadge').textContent = nf;
     var nr = remindList().length; $('remind').hidden = S.trash || !nr; $('remind').textContent = kl('WhatsApp reminders','guests') + ' (' + nr + ')';
@@ -3051,6 +3087,10 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (!t) return;
     var put = function () { var bar = document.querySelector('#app .toolbar'); if (mq.matches && bar) { if (t.parentNode !== bar) bar.prepend(t); } else if (t.parentNode !== home) home.insertBefore(t, next && next.parentNode === home ? next : home.firstChild); };
     put(); if (mq.addEventListener) mq.addEventListener('change', put);
+    // 03/12/2026: the counts become tabs right after "Guests" on the computer (each one still filters the list); on the phone they stay in the top bar.
+    var st = $('stats'), sHome = st && st.parentNode, sNext = st && st.nextSibling;
+    var putS = function () { var bar = document.querySelector('#app .toolbar'); if (!st) return; if (mq.matches && bar) { if (st.parentNode !== bar) t.parentNode === bar ? t.after(st) : bar.prepend(st); } else if (st.parentNode !== sHome) sHome.insertBefore(st, sNext); };
+    putS(); if (mq.addEventListener) mq.addEventListener('change', putS);
   })();
   // Computers: the guest list scrolls with the page. Keeps the header on top and a sideways scrollbar at the bottom of the screen.
   var gPage = (function () {
@@ -3569,6 +3609,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   $('a-another').addEventListener('click', function () { submitAdd(true); });
   $('a-cancel').addEventListener('click', function () { $('dlg').hidden = true; });
   $('add').addEventListener('click', function () { openAdd(null); });
+  $('addrow').addEventListener('click', function () { openAdd(null); });
   $('fab').addEventListener('click', function () { openAdd(null); });
 
   // ---------- columns ----------
@@ -4979,7 +5020,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     // computers: one small card per currency
     // computers: one strip across the page – how much is paid, then the numbers side by side (shekels under the euros)
     var P = T.e ? pc(T.ep, T.e) : pc(T.ip, T.i), nV = V.filter(function (v) { return v.name !== 'Not booked yet'; }).length;
-    var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab,'budget') + '</span><b>' + (T.e ? M(e, '') : M(i, '₪')) + '</b>' + (T.e && T.i ? '<small>+ ' + M(i, '₪') + '</small>' : '') + '</div>'; };
+    var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab,'budget') + '</span><b>' + (T.e ? M(e, '') : M(i, '₪')) + '</b>' + (T.e && T.i ? '<b>' + M(i, '₪') + '</b>' : '') + '</div>'; };   // 03/12/2026: shekels the same size as euros
     h += '<div class="bv-strip"><div class="bv-k bv-kr"><div class="bv-rw">' + bvRing(P, 64, 7, '#EEF1F6', T.e ? E : IL) + '<b>' + P + ("%</b></div><div><span class=\"bv-lab\">"+""+kl("Paid so far","budget")+""+"</span><small>") + kl(T.e ? 'of the euro budget' : 'of the budget', 'budget') + '</small></div></div>' +
       kpi('Total', T.e, T.i) + kpi('Paid', T.ep, T.ip, 'ok') + kpi('Left to pay', T.e - T.ep, T.i - T.ip, 'acc') +
       ("<div class=\"bv-k\"><span class=\"bv-lab\">"+""+kl("Services","budget")+""+"</span><b>") + L.length + '</b><small>' + nV + ' ' + kl(nV === 1 ? 'vendor' : 'vendors', 'budget') + '</small></div></div>';
