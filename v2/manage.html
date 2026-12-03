@@ -119,7 +119,7 @@ button:disabled { cursor: default; opacity: .55; }
 .btn.dashed { border-style: dashed; background: transparent; color: var(--muted); }
 .btn.danger { color: var(--bad); border-color: #E4C8C8; }
 .search { flex: 1 1 220px; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: 0 12px; background: var(--surface); }
-.sel { height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; background: var(--surface); max-width: 100%; }
+.sel:not(td) { height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; background: var(--surface); max-width: 100%; }
 @media (max-width: 759px) { .toolbar .desk { display: none; } .toolbar .sel { flex: 1 1 30%; min-width: 0; } }
 
 .subbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 40px; font-size: 14px; color: var(--muted); }
@@ -303,7 +303,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); marg
 .toolbar { gap: 6px; }
 .btn { height: 30px; padding: 0 10px; font-size: 13.5px; border-radius: 4px; }
 .search { flex: 0 1 260px; height: 30px; border-radius: 4px; padding: 0 10px; font-size: 13.5px; }
-.sel { height: 30px; border-radius: 4px; font-size: 13.5px; padding: 0 4px; }
+.sel:not(td) { height: 30px; border-radius: 4px; font-size: 13.5px; padding: 0 4px; }
 .subbar { min-height: 28px; font-size: 13px; }
 .bulk { padding: 2px 4px 2px 10px; font-size: 13px; }
 .bulk button { height: 24px; font-size: 13px; padding: 0 10px; }
