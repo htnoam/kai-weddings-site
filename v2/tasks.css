@@ -144,7 +144,6 @@
   #kai-tasks .kt-header { gap:18px; margin-bottom:10px; }
   #kai-tasks .kt-progress-summary { flex-direction:row; align-items:center; gap:10px; margin:0 0 0 auto; margin-inline-start:auto; margin-inline-end:0; white-space:nowrap; }
   #kai-tasks .kt-progress-summary progress { width:120px; }
-  #kai-tasks .kt-add-top { display:none; }
   #kai-tasks .kt-toolbar input { flex:0 1 260px; }
   #kai-tasks .kt-row, #kai-tasks .kt-colhead { grid-template-columns:22px minmax(0,1fr) 220px 110px 120px 36px; column-gap:14px; }
   #kai-tasks .kt-row { min-height:0; height:42px; padding:0 12px; }
