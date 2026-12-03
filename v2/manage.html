@@ -1549,7 +1549,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   .gov.box { border-radius: 0; }
   .gov .fh, .gov .bfh { width: 6px; height: 6px; right: -4px; bottom: -4px; }
   /* 03/12/2026: "Guests" in the toolbar row; the toolbar stays at the top while scrolling – slim, with + instead of "Add Guest" */
-  #app .toolbar > #km-guests-title { margin: 0 10px 0 0; align-self: center; }
+  #app .toolbar > #km-guests-title { margin: 0 10px 0 0; align-self: center; line-height: 30px; }   /* same height stuck or not, so nothing shifts */
   #app .toolbar { position: sticky; top: 0; z-index: 8; }
   #app .toolbar.stuck { background: var(--bg); box-shadow: 0 1px 0 var(--line); margin-left: -4px; margin-right: -4px; padding: 0 4px; }
   #app .toolbar.stuck > #km-guests-title { font-size: 17px !important; }
@@ -3082,8 +3082,9 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       // 03/12/2026: the toolbar stays at the top while scrolling (slim); the heading sits right under it
       var bar0 = document.querySelector('#app .toolbar'), T = ok && bar0 ? bar0.offsetHeight : 0;
       if (bar0) bar0.classList.toggle('stuck', !!ok && window.scrollY > 0 && bar0.getBoundingClientRect().top <= 0.5);
-      $('grid').style.setProperty('--hy', (ok ? Math.max(0, Math.min(T - r.top, r.height - th.offsetHeight - 60)) : 0) + 'px');
-      var showFh = ok && r.top < T && T - r.top < r.height - th.offsetHeight - 60;
+      var R = ok ? r.top + w.clientTop : 0;   // where the heading row really starts (inside the table's 1px border) – the copy and the real one line up exactly
+      $('grid').style.setProperty('--hy', (ok ? Math.max(0, Math.min(T - R, r.height - th.offsetHeight - 60)) : 0) + 'px');
+      var showFh = ok && R < T && T - R < r.height - th.offsetHeight - 60;
       fh.style.top = T + 'px';
       if (showFh) { if (fhDirty || fhW !== $('grid').offsetWidth) fhBuild(); fh.style.left = (r.left + w.clientLeft) + 'px'; fh.style.width = w.clientWidth + 'px'; fhIn.scrollLeft = w.scrollLeft; }
       fh.hidden = !showFh;
