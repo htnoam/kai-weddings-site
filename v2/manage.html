@@ -1548,6 +1548,14 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   #grid td.al-c input.cell, #bx td.al-c input.cell { text-align: center; } #grid td.al-r input.cell, #bx td.al-r input.cell { text-align: right; } #grid td.al-l input.cell, #bx td.al-l input.cell { text-align: left; }
   .gov.box { border-radius: 0; }
   .gov .fh, .gov .bfh { width: 6px; height: 6px; right: -4px; bottom: -4px; }
+  /* 03/12/2026: "Guests" in the toolbar row; the toolbar stays at the top while scrolling – slim, with + instead of "Add Guest" */
+  #app .toolbar > #km-guests-title { margin: 0 10px 0 0; align-self: center; }
+  #app .toolbar { position: sticky; top: 0; z-index: 8; }
+  #app .toolbar.stuck { background: var(--bg); box-shadow: 0 1px 0 var(--line); margin-left: -4px; margin-right: -4px; padding: 0 4px; }
+  #app .toolbar.stuck > #km-guests-title { font-size: 17px !important; }
+  #app .toolbar.stuck #add { font-size: 0; gap: 0; padding: 0 9px; }
+  #app .toolbar.stuck #add svg { margin: 0; }
+  #app .toolbar.stuck .search { max-width: 280px; }
 }
 </style>
 <style id="freeze"></style>
@@ -3037,6 +3045,13 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var hb = th.getBoundingClientRect().bottom, lim = window.innerHeight - gPage.under() - 10;
     if (r.top < Math.max(0, hb)) window.scrollBy(0, r.top - Math.max(0, hb)); else if (r.bottom > lim) window.scrollBy(0, r.bottom - lim);
   }
+  // 03/12/2026: on the computer the "Guests" title sits in the toolbar row (saves a whole row); on the phone it goes back to its own place.
+  (function () {
+    var t = $('km-guests-title'), home = t && t.parentNode, next = t && t.nextSibling, mq = window.matchMedia('(min-width: 760px)');
+    if (!t) return;
+    var put = function () { var bar = document.querySelector('#app .toolbar'); if (mq.matches && bar) { if (t.parentNode !== bar) bar.prepend(t); } else if (t.parentNode !== home) home.insertBefore(t, next && next.parentNode === home ? next : home.firstChild); };
+    put(); if (mq.addEventListener) mq.addEventListener('change', put);
+  })();
   // Computers: the guest list scrolls with the page. Keeps the header on top and a sideways scrollbar at the bottom of the screen.
   var gPage = (function () {
     var bar = document.createElement('div'); bar.className = 'hbar'; bar.hidden = true; bar.innerHTML = '<div></div>'; document.body.appendChild(bar);
@@ -3064,8 +3079,12 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (window.MutationObserver) new MutationObserver(function () { fhDirty = true; later(); }).observe($('thead'), { subtree: true, childList: true, attributes: true, characterData: true });
     var place = function () {
       var w = wrap(), ok = on(), r = ok && w.getBoundingClientRect(), th = $('thead'), tb = tab();
-      $('grid').style.setProperty('--hy', (ok ? Math.max(0, Math.min(-r.top, r.height - th.offsetHeight - 60)) : 0) + 'px');
-      var showFh = ok && r.top < 0 && -r.top < r.height - th.offsetHeight - 60;
+      // 03/12/2026: the toolbar stays at the top while scrolling (slim); the heading sits right under it
+      var bar0 = document.querySelector('#app .toolbar'), T = ok && bar0 ? bar0.offsetHeight : 0;
+      if (bar0) bar0.classList.toggle('stuck', !!ok && window.scrollY > 0 && bar0.getBoundingClientRect().top <= 0.5);
+      $('grid').style.setProperty('--hy', (ok ? Math.max(0, Math.min(T - r.top, r.height - th.offsetHeight - 60)) : 0) + 'px');
+      var showFh = ok && r.top < T && T - r.top < r.height - th.offsetHeight - 60;
+      fh.style.top = T + 'px';
       if (showFh) { if (fhDirty || fhW !== $('grid').offsetWidth) fhBuild(); fh.style.left = (r.left + w.clientLeft) + 'px'; fh.style.width = w.clientWidth + 'px'; fhIn.scrollLeft = w.scrollLeft; }
       fh.hidden = !showFh;
       var need = ok && w.scrollWidth > w.clientWidth + 1 && r.bottom > window.innerHeight - tb && r.top < window.innerHeight - tb - 80;
