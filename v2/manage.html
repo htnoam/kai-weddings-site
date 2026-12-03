@@ -3089,7 +3089,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       fh.hidden = !showFh;
       var need = ok && w.scrollWidth > w.clientWidth + 1 && r.bottom > window.innerHeight - tb && r.top < window.innerHeight - tb - 80;
       bar.hidden = !need;
-      if (need) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.bottom = tb + 'px'; bar.firstChild.style.width = w.scrollWidth + 'px'; if (Math.abs(bar.scrollLeft - w.scrollLeft) > 1) bar.scrollLeft = w.scrollLeft; }
+      if (need) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.bottom = tb + 'px'; bar.firstChild.style.width = w.scrollWidth + 'px'; if (Math.abs(bar.scrollLeft - w.scrollLeft) > 1) setBar(w.scrollLeft); }
       var sb = $('selbar');
       if (sb) {   // the count / sum bar under the table: also kept at the bottom of the screen (its place in the table stays, so nothing jumps)
         var fix = ok && !sb.hidden && r.bottom > window.innerHeight - tb, sh = sb.offsetHeight;
@@ -3098,8 +3098,16 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       }
     };
     var q = false, later = function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; place(); }); };
-    bar.addEventListener('scroll', function () { var w = wrap(); if (w && Math.abs(w.scrollLeft - bar.scrollLeft) > 1) w.scrollLeft = bar.scrollLeft; });
-    document.addEventListener('scroll', function (e) { var w = wrap(); if (e.target === w) { if (!fh.hidden) fhIn.scrollLeft = w.scrollLeft; if (!bar.hidden && Math.abs(bar.scrollLeft - w.scrollLeft) > 1) bar.scrollLeft = w.scrollLeft; } else if (e.target === document) later(); }, true);
+    // 03/12/2026: smooth sideways scrolling. The table and the bottom scrollbar follow each other, but each one ignores the "echo" of a move
+    // the other one just made – before, the echo arrived a moment late and pulled the table back a little (the jumps).
+    var setBarTo = null, setWTo = null;
+    var setBar = function (x) { setBarTo = x; bar.scrollLeft = x; };
+    bar.addEventListener('scroll', function () { var w = wrap(); if (!w) return;
+      if (setBarTo !== null && Math.abs(bar.scrollLeft - setBarTo) <= 1) { setBarTo = null; return; } setBarTo = null;
+      if (Math.abs(w.scrollLeft - bar.scrollLeft) > 1) { setWTo = bar.scrollLeft; w.scrollLeft = bar.scrollLeft; } });
+    document.addEventListener('scroll', function (e) { var w = wrap(); if (e.target === w) { if (!fh.hidden) fhIn.scrollLeft = w.scrollLeft;
+      if (setWTo !== null && Math.abs(w.scrollLeft - setWTo) <= 1) { setWTo = null; return; } setWTo = null;
+      if (!bar.hidden && Math.abs(bar.scrollLeft - w.scrollLeft) > 1) setBar(w.scrollLeft); } else if (e.target === document) later(); }, true);
     window.addEventListener('resize', later);
     if (window.ResizeObserver) { var ro = new ResizeObserver(later); var w0 = wrap(); if (w0) { ro.observe(w0); ro.observe($('grid')); } }
     if (window.MutationObserver) { new MutationObserver(later).observe($('app'), { attributes: true, attributeFilter: ['hidden'] }); new MutationObserver(later).observe($('selbar'), { attributes: true, attributeFilter: ['hidden'] }); }
