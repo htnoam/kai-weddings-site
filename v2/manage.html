@@ -343,7 +343,7 @@ input[type=checkbox] { width: 15px; height: 15px; vertical-align: middle; }
 .pill { background: none !important; padding: 0; font-weight: 600; font-size: inherit; }
 .pill::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
 td .wa { width: 22px; height: 22px; vertical-align: middle; margin-left: 4px; visibility: hidden; }
-tbody tr:hover td .wa, td .wa:focus-visible { visibility: visible; }
+tbody tr td:hover .wa, td .wa:focus-visible { visibility: visible; }   /* only when the mouse is on the phone cell itself (03/12/2026) */
 .more { width: 26px; height: 26px; font-size: 15px; vertical-align: middle; }
 td .btn[data-restore] { height: 24px !important; margin: 0 !important; padding: 0 6px; font-size: 12px; }
 .empty { padding: 20px; }
@@ -453,6 +453,9 @@ tbody tr.flash td { animation: rowflash 2.6s ease-out; }
   #app .tabrow { position: sticky; bottom: 0; z-index: 6; }
 }
 #grid thead th { transform: translateY(var(--hy, 0px)); }
+.fhead { position: fixed; top: 0; z-index: 6; pointer-events: none; }   /* the still heading copy (see gPage) */
+.fhead[hidden] { display: none; }
+.fhead .fh-in { overflow: hidden; } .fhead table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .hbar { position: fixed; z-index: 7; height: 14px; overflow-x: scroll; overflow-y: hidden; background: #FAF9F7; border-top: 1px solid var(--line); }
 .hbar[hidden] { display: none; }
 .hbar > div { height: 1px; }
@@ -3040,9 +3043,31 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var wrap = function () { return document.querySelector('#app .tablewrap'); };
     var tab = function () { var t = document.querySelector('#app .tabrow'); return t && t.offsetParent ? t.getBoundingClientRect().height : 0; };
     var on = function () { var w = wrap(); return window.innerWidth >= 760 && !$('app').hidden && w && w.offsetParent; };
+    // 03/12/2026: a still copy of the heading row, fixed to the top of the screen while the list scrolls under it, so the heading never
+    // flickers. The real heading still follows underneath (one frame later) and takes every click: the copy lets clicks pass through.
+    var fh = document.createElement('div'); fh.className = 'fhead'; fh.hidden = true; fh.setAttribute('aria-hidden', 'true');
+    fh.innerHTML = '<div class="fh-in"><table><thead><tr></tr></thead></table></div>'; document.body.appendChild(fh);
+    var fhIn = fh.firstChild, fhTr = fh.querySelector('tr'), fhTable = fh.querySelector('table'), fhDirty = true, fhW = 0;
+    var fhBuild = function () {
+      var th = $('thead'); fhTr.replaceChildren();
+      Array.prototype.forEach.call(th.children, function (c) {
+        var k = c.cloneNode(true), cs = getComputedStyle(c);
+        k.removeAttribute('id'); k.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+        k.style.width = k.style.minWidth = k.style.maxWidth = c.offsetWidth + 'px'; k.style.height = c.offsetHeight + 'px';
+        k.style.position = 'sticky'; k.style.top = 'auto'; k.style.left = cs.position === 'sticky' && cs.left !== 'auto' ? cs.left : 'auto';
+        k.style.zIndex = cs.left !== 'auto' ? '2' : '1'; k.style.transform = 'none';
+        k.style.background = cs.backgroundColor; k.style.color = cs.color; k.style.boxShadow = cs.boxShadow;
+        fhTr.appendChild(k);
+      });
+      fhW = $('grid').offsetWidth; fhTable.style.width = fhW + 'px'; fhDirty = false;
+    };
+    if (window.MutationObserver) new MutationObserver(function () { fhDirty = true; later(); }).observe($('thead'), { subtree: true, childList: true, attributes: true, characterData: true });
     var place = function () {
       var w = wrap(), ok = on(), r = ok && w.getBoundingClientRect(), th = $('thead'), tb = tab();
       $('grid').style.setProperty('--hy', (ok ? Math.max(0, Math.min(-r.top, r.height - th.offsetHeight - 60)) : 0) + 'px');
+      var showFh = ok && r.top < 0 && -r.top < r.height - th.offsetHeight - 60;
+      if (showFh) { if (fhDirty || fhW !== $('grid').offsetWidth) fhBuild(); fh.style.left = (r.left + w.clientLeft) + 'px'; fh.style.width = w.clientWidth + 'px'; fhIn.scrollLeft = w.scrollLeft; }
+      fh.hidden = !showFh;
       var need = ok && w.scrollWidth > w.clientWidth + 1 && r.bottom > window.innerHeight - tb && r.top < window.innerHeight - tb - 80;
       bar.hidden = !need;
       if (need) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.bottom = tb + 'px'; bar.firstChild.style.width = w.scrollWidth + 'px'; if (Math.abs(bar.scrollLeft - w.scrollLeft) > 1) bar.scrollLeft = w.scrollLeft; }
@@ -3055,7 +3080,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     };
     var q = false, later = function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; place(); }); };
     bar.addEventListener('scroll', function () { var w = wrap(); if (w && Math.abs(w.scrollLeft - bar.scrollLeft) > 1) w.scrollLeft = bar.scrollLeft; });
-    document.addEventListener('scroll', function (e) { var w = wrap(); if (e.target === w) { if (!bar.hidden && Math.abs(bar.scrollLeft - w.scrollLeft) > 1) bar.scrollLeft = w.scrollLeft; } else if (e.target === document) later(); }, true);
+    document.addEventListener('scroll', function (e) { var w = wrap(); if (e.target === w) { if (!fh.hidden) fhIn.scrollLeft = w.scrollLeft; if (!bar.hidden && Math.abs(bar.scrollLeft - w.scrollLeft) > 1) bar.scrollLeft = w.scrollLeft; } else if (e.target === document) later(); }, true);
     window.addEventListener('resize', later);
     if (window.ResizeObserver) { var ro = new ResizeObserver(later); var w0 = wrap(); if (w0) { ro.observe(w0); ro.observe($('grid')); } }
     if (window.MutationObserver) { new MutationObserver(later).observe($('app'), { attributes: true, attributeFilter: ['hidden'] }); new MutationObserver(later).observe($('selbar'), { attributes: true, attributeFilter: ['hidden'] }); }
