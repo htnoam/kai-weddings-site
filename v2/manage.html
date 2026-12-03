@@ -3089,7 +3089,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       fh.hidden = !showFh;
       var need = ok && w.scrollWidth > w.clientWidth + 1 && r.bottom > window.innerHeight - tb && r.top < window.innerHeight - tb - 80;
       bar.hidden = !need;
-      if (need) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.bottom = tb + 'px'; bar.firstChild.style.width = w.scrollWidth + 'px'; if (Math.abs(bar.scrollLeft - w.scrollLeft) > 1) setBar(w.scrollLeft); }
+      if (need) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; bar.style.bottom = tb + 'px'; bar.firstChild.style.width = (w.scrollWidth - w.clientWidth + bar.clientWidth) + 'px';   /* same scroll range as the table, so the two never disagree at the ends */ if (Math.abs(bar.scrollLeft - w.scrollLeft) > 1) setBar(w.scrollLeft); }
       var sb = $('selbar');
       if (sb) {   // the count / sum bar under the table: also kept at the bottom of the screen (its place in the table stays, so nothing jumps)
         var fix = ok && !sb.hidden && r.bottom > window.innerHeight - tb, sh = sb.offsetHeight;
