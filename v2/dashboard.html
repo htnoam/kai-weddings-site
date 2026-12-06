@@ -198,7 +198,17 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .at-m { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .at-st { border: 0; background: none; font-size: 22px; color: #C9C4BA; width: 40px; height: 40px; flex: none; }
 .at-st.on { color: #E0A526; }
-@media (max-width: 759px) { .at-desk { display: none; } .at-sum { margin-left: 0; flex-basis: 100%; } .at-fl input, .at-fl select { flex: 1 1 45%; } }
+@media (max-width: 759px) {
+  .at-desk { display: none; } .at-sum { margin-left: 0; flex-basis: 100%; }
+  .at-tabs { flex-basis: 100%; background: #E9E5DD; border-radius: 9px; padding: 3px; gap: 0; overflow-x: auto; }
+  .at-tab { flex: 1 1 auto; white-space: nowrap; font-size: 14px; padding: 6px 6px; }
+  .at-tab.on { box-shadow: none; }
+  .at-fl { display: grid; grid-template-columns: 1fr 1fr; }
+  .at-fl input { grid-column: 1 / -1; }
+  .at-fl > * { min-width: 0; width: 100%; }
+  .at-fl .btn { justify-content: center; text-align: center; }
+  .at-t { text-align: left; }
+}
 @media (min-width: 760px) {
   .evhead { display: block; margin: 4px 0 12px; } .evhead h1 { margin: 0; font: 700 26px/1.2 var(--sans, 'Assistant', system-ui); color: #2F3E55; } .evhead p { margin: 2px 0 0; font-size: 14px; color: var(--soft); }
   .tact #signout { order: 99; }

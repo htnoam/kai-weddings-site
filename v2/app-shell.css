@@ -53,8 +53,11 @@
   body.km-app .km-pin .tabrow { margin: 0; }
   body.km-app .km-pin > * { min-width: 0; max-width: 100%; }
   /* menus and sheets of the portal open above the tab bar (it sits at z-index 50) */
-  body.km-app .mscrim, body.km-app .scrim, body.km-app .fscrim, body.km-app .xscrim { z-index: 63; }
-  body.km-app .msheet, body.km-app .menu, body.km-app .fpop, body.km-app .exmenu { z-index: 64; }
+  body.km-app .mscrim, body.km-app .scrim { z-index: 63; }
+  body.km-app .msheet { z-index: 64; }
+  /* 06/12/2026: a column's filter or a menu opened from inside the Filter sheet goes above the sheet (it used to open hidden behind it) */
+  body.km-app .fscrim, body.km-app .xscrim { z-index: 65; }
+  body.km-app .menu, body.km-app .fpop, body.km-app .exmenu { z-index: 66; }
   body.km-app .km-pin .vtabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   body.km-app .km-pin .vtabs::-webkit-scrollbar { display: none; }
   html:has(body.km-app), body.km-app { overflow-x: clip; }

@@ -196,6 +196,7 @@ html[dir=ltr] input[type=tel] { text-align: left; }
 .already b { font: 600 15px var(--sans); }
 .already span span { font-size: 13.5px; color: var(--soft); }
 .already i { font-style: normal; font-size: 18px; color: var(--ink); }
+html[dir=ltr] .already i { display: inline-block; transform: scaleX(-1); }   /* 06/12/2026: in English the arrow points forward (→) */
 .known { margin: -10px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); background: #FBF1DE; border-radius: 2px; padding: 9px 12px; }
 .known a { color: var(--ink); font-weight: 600; }
 .same { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
