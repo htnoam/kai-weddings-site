@@ -474,9 +474,9 @@ html .t-sage .hero.mag .caps.where { order: 6; margin-top: 8px; font: 500 14px '
     if (typed && !two) return typed;
     if (two) { a = p(two[1]); b = p(two[2]); } else { a = p(start); b = p(end); }
     if (!a || !b) return typed || '';
-    if (a.y === b.y && a.m === b.m) return a.d === b.d ? a.d + ' . ' + a.m + ' . ' + a.y : a.d + ' – ' + b.d + ' . ' + a.m + ' . ' + a.y;
-    if (a.y === b.y) return a.d + ' . ' + a.m + ' – ' + b.d + ' . ' + b.m + ' . ' + a.y;
-    return a.d + ' . ' + a.m + ' . ' + a.y + ' – ' + b.d + ' . ' + b.m + ' . ' + b.y;
+    if (a.y === b.y && a.m === b.m) return a.d === b.d ? a.d + '/' + a.m + '/' + a.y : a.d + ' – ' + b.d + '/' + a.m + '/' + a.y;   // 06/12/2026: dd/mm/yyyy
+    if (a.y === b.y) return a.d + '/' + a.m + ' – ' + b.d + '/' + b.m + '/' + a.y;
+    return a.d + '/' + a.m + '/' + a.y + ' – ' + b.d + '/' + b.m + '/' + b.y;
   }
 
   function apply() {
@@ -488,7 +488,7 @@ html .t-sage .hero.mag .caps.where { order: 6; margin-top: 8px; font: 500 14px '
     $('h-title').innerHTML = t.title;
     if (CFG) {
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CFG.date || ''), d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
-      $('h-when').textContent = datesLine(CFG['Dates Line'], CFG.start, CFG.end) || (m ? m[3] + ' . ' + m[2] + ' . ' + m[1] : '');
+      $('h-when').textContent = datesLine(CFG['Dates Line'], CFG.start, CFG.end) || (m ? m[3] + '/' + m[2] + '/' + m[1] : '');
       $('h-day').textContent = d ? t.weddingDay + ' · ' + d.toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
       $('h-where').textContent = CFG.place || '';
       $('h-script').textContent = txt('Script', t.script);

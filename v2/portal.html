@@ -498,7 +498,7 @@ input.num::placeholder{color:#9A9AA1;text-transform:none}
     if (INFO) {
       $('couple').textContent = INFO.couple || '';
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(INFO.date || '');
-      $('when').textContent = m ? m[3] + ' . ' + m[2] + ' . ' + m[1] : '';
+      $('when').textContent = m ? m[3] + '/' + m[2] + '/' + m[1] : '';   // 06/12/2026: dd/mm/yyyy
       // Countdown, and the venue as a map link.
       var days = m ? Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - new Date(new Date().toDateString())) / 864e5) : -1;
       var cd = days > 1 ? (L === 'he' ? 'עוד ' + days + ' ימים' : days + ' days to go') : days === 1 ? (L === 'he' ? 'מחר!' : 'Tomorrow!') : days === 0 ? (L === 'he' ? 'היום!' : 'Today!') : '';

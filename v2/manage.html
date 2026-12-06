@@ -2405,7 +2405,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function dhLabel(k, v) {
     if (!v) { var c = colOf(k); return k === 'arrDate' ? 'No arrival flight yet' : k === 'depDate' ? 'No departure flight yet' : 'No ' + (c ? c.label : 'date'); }
     var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
-    return m ? DAYS[new Date(+m[3], +m[2] - 1, +m[1]).getDay()] + ' ' + m[1] + '/' + m[2] : v;
+    return m ? DAYS[new Date(+m[3], +m[2] - 1, +m[1]).getDay()] + ' ' + m[1] + '/' + m[2] + '/' + m[3] : v;   // 06/12/2026: always dd/mm/yyyy
   }
   function nGuests(n) { return n + (n === 1 ? ' guest' : ' guests'); }
 
