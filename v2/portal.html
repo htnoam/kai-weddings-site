@@ -423,7 +423,7 @@ input.num::placeholder{color:#9A9AA1;text-transform:none}
     en: {
       area: 'Your guest area', areaSub: 'Update your family’s RSVP here, and later more details ahead of the event.',
       phoneLbl: 'The phone number you RSVP’d with', enter: 'Enter', stuck: 'Can’t get in? Message us on Instagram and we’ll sort it out.',
-      loading: 'Loading…', logout: 'Log out', hello: 'Hi, ', helloFam: 'Hi, ',
+      loading: 'Loading…', logout: 'Log out', hello: 'Hi, ', helloFam: 'Hi, ', helloFamEnd: ' family',
       rsvpT: 'RSVP', rsvpSub: 'Each choice saves right away.', yes: 'Coming', no: 'Not coming', maybe: 'Maybe',
       ages: { Adult: 'Adult', Child: 'Child · up to 10', Baby: 'Baby · up to 2' }, groupNames: { Adult: 'Adult', Teen: 'Teen', Child: 'Child', Baby: 'Baby' },
       addMember: '+ Add a family member', newMember: 'New family member', first: 'First name', last: 'Last name', namesHint: 'Please write the names in English letters',
@@ -517,7 +517,7 @@ input.num::placeholder{color:#9A9AA1;text-transform:none}
   function renderFamily() {
     var t = T[L], fam = P.family;
     var last = fam[0] ? fam[0].last : '', sameLast = fam.every(function (g) { return g.last.toLowerCase() === last.toLowerCase(); });
-    $('hello').textContent = fam.length > 1 && sameLast ? t.helloFam + last : t.hello + (fam[0] ? fam[0].first : '');
+    $('hello').textContent = fam.length > 1 && sameLast ? t.helloFam + last + (t.helloFamEnd || '') : t.hello + (fam[0] ? fam[0].first : '');   // 06/12/2026: English reads “Hi, Levi family” (it said “Hi, Levi”)
     $('who-phone').textContent = pretty(PHONE);
     // Stay and info appear once there's something in them (they can be turned on early).
     var hasStay = fam.some(function (g) { return g.room || g.table || g.checkIn || g.checkOut; });
