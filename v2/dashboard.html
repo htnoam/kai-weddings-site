@@ -157,6 +157,48 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .ecards { display: none; }
 /* Computer, 22/11/2026: the table fits a laptop (location under the date, long lines wrap), the ⋯ menu stays on the right edge, a title with a count */
 .evhead { display: none; }
+/* 06/12/2026: Events / All tasks */
+.vt { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 0 0 12px; }
+.vt button { border: 0; background: none; padding: 10px 0; font: inherit; font-size: 16px; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; }
+.vt button.on { color: var(--ink); font-weight: 600; border-color: var(--ink); }
+.vt b { color: var(--ink); margin-left: 3px; }
+.at-hide { display: none !important; }
+#alltasks .at-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 10px; }
+#alltasks h1 { margin: 0; font: 700 26px/1.2 var(--sans, 'Assistant', system-ui); color: #2F3E55; }
+.at-tabs { display: flex; gap: 4px; }
+.at-tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 15px; padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+.at-tab b { color: var(--ink); margin-left: 3px; }
+.at-tab.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.at-sum { margin-left: auto; color: var(--muted); font-size: 14px; }
+.at-fl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.at-fl input, .at-fl select { height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 10px; font: inherit; font-size: 15px; }
+.at-fl input { flex: 0 1 240px; }
+.at-fl .btn { height: 38px; }
+#at-star.on { background: #FBF3DC; border-color: #E0B64A; color: #8A6410; }
+.at-err { color: var(--bad, #B23A3A); font-size: 14px; margin: 0 0 8px; min-height: 0; }
+.at-err:empty { display: none; }
+.at-empty { padding: 30px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+#atg td[data-k="title"] .c, #atg td[data-k="description"] .c { unicode-bidi: plaintext; }
+#atg td[data-k="description"] .c, #atg td[data-k="owner"] .c, #atg td[data-k="period"] .c { color: var(--muted); }
+#atg td.at-now .c { font-weight: 600; color: var(--ink); }
+#atg td.at-late .c { font-weight: 600; color: #B23B3B; }
+#atg tr.at-done td .c { color: #9A9EA6; } #atg tr.at-done td[data-k="title"] .c { text-decoration: line-through; }
+.at-ev { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.at-ev:hover { text-decoration: underline; }
+.at-ev i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.at-ed { color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+.at-pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 18px; padding: 0 9px; border-radius: 99px; background: #EFEDE8; color: #5C5C63; vertical-align: middle; }
+.at-pill.at-progress { background: #FBF0DC; color: #8A5A12; } .at-pill.at-done { background: #E9F3EC; color: #2E7D4F; }
+.at-row { display: flex; align-items: center; gap: 10px; background: var(--surface); border-bottom: 1px solid var(--hair); padding: 8px 10px; }
+.at-row:first-child { border-radius: 8px 8px 0 0; } .at-row:last-child { border-radius: 0 0 8px 8px; border-bottom: 0; }
+.at-cb { width: 24px; height: 24px; flex: none; border: 1.5px solid #B9B3A8; border-radius: 5px; background: #fff; }
+.at-cb.on { background: #2F7D45; border-color: #2F7D45; } .at-cb.on::after { content: '✓'; color: #fff; font-weight: 700; }
+.at-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.at-t { unicode-bidi: plaintext; font-weight: 600; } .at-row.done .at-t { text-decoration: line-through; color: #9A9EA6; }
+.at-m { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at-st { border: 0; background: none; font-size: 22px; color: #C9C4BA; width: 40px; height: 40px; flex: none; }
+.at-st.on { color: #E0A526; }
+@media (max-width: 759px) { .at-desk { display: none; } .at-sum { margin-left: 0; flex-basis: 100%; } .at-fl input, .at-fl select { flex: 1 1 45%; } }
 @media (min-width: 760px) {
   .evhead { display: block; margin: 4px 0 12px; } .evhead h1 { margin: 0; font: 700 26px/1.2 var(--sans, 'Assistant', system-ui); color: #2F3E55; } .evhead p { margin: 2px 0 0; font-size: 14px; color: var(--soft); }
   .tact #signout { order: 99; }
@@ -242,6 +284,7 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/v2/kai.js"></script>
+<link rel="stylesheet" href="/v2/kai-grid.css">
 <link rel="stylesheet" href="/v2/portal-language-settings.css">
 </head>
 <body>
@@ -267,10 +310,11 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
     <input id="gh-key" type="password" placeholder="Paste the GitHub key (github_pat_…)" autocomplete="off">
     <button type="button" class="btn sm primary" id="gh-save">Save key</button>
   </div>
-  <div class="evhead"><h1>Events</h1><p id="evcount"></p></div>
-  <div class="evsearch" id="evsearch" hidden><input type="search" id="evq" placeholder="Search events (names, place, date)" autocomplete="off" aria-label="Search events"></div>
-  <div class="gate" id="gate">Loading events…</div>
-  <div class="tablewrap" id="list" hidden>
+  <nav class="vt" id="vt" aria-label="View"><button type="button" data-v="events" class="on">Events</button><button type="button" data-v="tasks">All tasks <b id="vt-tk"></b></button></nav>
+  <div class="evhead" data-evview><h1>Events</h1><p id="evcount"></p></div>
+  <div class="evsearch" data-evview id="evsearch" hidden><input type="search" id="evq" placeholder="Search events (names, place, date)" autocomplete="off" aria-label="Search events"></div>
+  <div class="gate" data-evview id="gate">Loading events…</div>
+  <div class="tablewrap" data-evview id="list" hidden>
     <table>
       <thead><tr>
         <th>Event</th><th>Date · Location</th>
@@ -282,7 +326,25 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
     </table>
     <div class="empty" id="empty" hidden>No events yet. Click “+ New Event” to open the first one.</div>
   </div>
-  <div class="ecards" id="ecards"></div>
+  <div class="ecards" data-evview id="ecards"></div>
+  <!-- 06/12/2026: All tasks – every event's tasks in one place (all-tasks.js, on the shared table engine) -->
+  <section id="alltasks" hidden>
+    <div class="at-bar"><h1>All tasks</h1>
+      <div class="at-tabs" role="group" aria-label="Status"><button type="button" class="at-tab on" data-t="open">Open <b></b></button><button type="button" class="at-tab" data-t="progress">In progress <b></b></button><button type="button" class="at-tab" data-t="done">Completed <b></b></button><button type="button" class="at-tab" data-t="all">All <b></b></button></div>
+      <span class="at-sum" id="at-sum"></span>
+    </div>
+    <div class="at-fl">
+      <input type="search" id="at-q" placeholder="Search tasks or events" aria-label="Search tasks">
+      <select id="at-ev" aria-label="Event"><option value="">Event: all</option></select>
+      <select id="at-own" aria-label="Owner"><option value="planner">Owner: Noam</option><option value="couple">Owner: couples</option><option value="">Owner: all</option></select>
+      <select id="at-when" aria-label="When"><option value="">When: all</option><option value="now">Now (current period and late)</option><option value="late">Late only</option></select>
+      <button type="button" class="btn" id="at-star">★ Important</button>
+      <button type="button" class="btn at-desk" id="at-cols">Columns</button>
+      <button type="button" class="btn" id="at-refresh">Refresh</button>
+    </div>
+    <p class="at-err" id="at-err" role="alert"></p>
+    <div id="at-list"></div>
+  </section>
 </main>
 
 <div class="overlay" id="dlg" hidden>
@@ -595,6 +657,7 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
     })
       .catch(function (e) { $('gate').textContent = e.server ? e.message : 'Couldn’t load the events. Check your connection and click Refresh.'; });
   }
+  document.addEventListener('kai-alltasks-counts', function () { if (EVENTS.length) render(); });
   function render() {
     $('gate').hidden = true; $('list').hidden = false;
     $('empty').hidden = EVENTS.length > 0;
@@ -618,6 +681,8 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
         bits.push(d > 0 ? 'In ' + d + ' days' : d === 0 ? 'Today' : d + ' days ago');
       }
       if (c.total) bits.push(Math.round(100 * ((c.Confirmed || 0) + (c.Declined || 0)) / c.total) + '% answered');
+      var tc = window.KAT_COUNTS && window.KAT_COUNTS[ev.slug];   // from All tasks (06/12/2026): Noam's open tasks here
+      if (tc && tc.open && ev.status !== 'Ended') bits.push(tc.open + (tc.open === 1 ? ' open task' : ' open tasks') + (tc.late ? ' (' + tc.late + ' late)' : ''));
       var miss = [];
       if (!ev.date) miss.push('date'); if (!ev.sunset) miss.push('sunset'); if (!ev.email) miss.push('client email');
       if (ev.email && !ev.welcome) miss.push('welcome email'); if (ev.qOpen) miss.push(ev.qOpen + ' ceremony questions open');
@@ -1217,3 +1282,5 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
 
 <script src="/v2/portal-locale.js"></script>
 <script src="/v2/portal-language-settings.js"></script>
+<script src="/v2/kai-grid.js"></script>
+<script src="/v2/all-tasks.js"></script>
