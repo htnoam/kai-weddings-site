@@ -189,7 +189,7 @@
           var a = o.sortVal ? o.sortVal(x, s.k) : raw(x, s.k), b = o.sortVal ? o.sortVal(y, s.k) : raw(y, s.k);
           if (typeof a === 'number' && typeof b === 'number') d = a - b;
           else if (typeof a === 'boolean' || typeof b === 'boolean') d = (a ? 1 : 0) - (b ? 1 : 0);
-          else d = String(o.sortVal ? a : text(x, s.k)).localeCompare(String(o.sortVal ? b : text(y, s.k)), (o.dirEl || host).closest('[lang]') ? (o.dirEl || host).closest('[lang]').lang : undefined);
+          else d = String(o.sortVal ? a : text(x, s.k)).localeCompare(String(o.sortVal ? b : text(y, s.k)), (o.dirEl || host).closest('[lang]') ? (o.dirEl || host).closest('[lang]').lang : undefined, { numeric: true });
           d *= s.dir;
         }
         return d || (o.order ? o.order(x, y) : 0) || (pos[id(x)] - pos[id(y)]);

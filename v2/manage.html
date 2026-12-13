@@ -2229,6 +2229,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       if (x === y && pair) { x = sortVal(a, pair); y = sortVal(b, pair); }
       if (x === y) return a.no - b.no;
       if (!x) return 1; if (!y) return -1;
+      // 13/12/2026: numbers inside text sort as numbers (room 2 before 19, 20 after 19)
+      if (typeof x === 'string' && typeof y === 'string') { var c = x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' }); if (c) return c * d; return a.no - b.no; }
       return (x < y ? -1 : 1) * d;
     });
     if (S.groupBy && !S.trash) {
