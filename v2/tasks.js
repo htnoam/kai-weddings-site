@@ -102,6 +102,9 @@
     var cur = function () { return currentPeriod(); };
     grid = KaiGrid.create({
       host: list, dirEl: root, tableId: 'ktg', store: 'kai-tasks',
+      words: root.dir === 'rtl' ? { sortAZ: 'מיון א → ת', sortZA: 'מיון ת → א', filter: 'סינון…', search: 'חיפוש…', selectAll: 'בחירת הכול', clear: 'ניקוי', apply: 'החלה', cancel: 'ביטול',
+        freeze: 'הקפאה עד העמודה הזו', unfreeze: 'ביטול הקפאה', hide: 'הסתרת העמודה', all: 'הכול', newView: '+ תצוגה חדשה', viewName: 'שם התצוגה', save: 'שמירה',
+        deleteView: 'מחיקת התצוגה', updateView: 'שמירת השינויים בתצוגה', empty: '(ריק)', only: 'רק זה' } : undefined,
       cols: [
         { k: 'done', t: '✓', w: 44, type: 'check', menuLabel: L('הושלם') },
         { k: 'title', t: L('משימה'), w: 300, type: 'text', required: true, maxLen: 200, requiredMsg: L('יש למלא שם משימה.'), fixed: true },
