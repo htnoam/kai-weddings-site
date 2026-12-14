@@ -3,7 +3,7 @@
    double-click, Enter or just type to edit, arrows / Tab / Enter to move, Delete to clear, Ctrl+C / Ctrl+V, Ctrl+Z / Ctrl+Y,
    a menu on right-click, click a heading to sort, drag a heading's edge to resize, a "Columns" menu to show or hide.
    Each change is applied at once and saved in the background, one save after another per row.
-   A screen only describes its columns and how a row saves: KaiGrid.create({ ... }) – see the options below. */
+   A screen only describes its columns and how a row saves: KaiTable.create({ ... }) – see the options below. */
 (function () {
   'use strict';
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -133,7 +133,7 @@
       var wr = td.closest('.kg-wrap'), r = td.getBoundingClientRect(), w = wr.getBoundingClientRect(), th = table().querySelector('thead').offsetHeight, fz = frozenWidth();
       if (r.top < w.top + th) wr.scrollTop -= (w.top + th - r.top); else if (r.bottom > w.bottom - 12) wr.scrollTop += r.bottom - w.bottom + 12;
       if (!rtl() && td.cellIndex > G.freeze) { if (r.left < w.left + fz) wr.scrollLeft -= (w.left + fz - r.left); else if (r.right > w.right - 12) wr.scrollLeft += r.right - w.right + 12; }
-      var p = td.getBoundingClientRect(); if (p.top < 0) window.scrollBy(0, p.top - 80); else if (p.bottom > innerHeight) window.scrollBy(0, p.bottom - innerHeight + 20);
+      var p = td.getBoundingClientRect(), hh = table().querySelector('thead').offsetHeight + 8; if (p.top < hh) window.scrollBy(0, p.top - hh); else if (p.bottom > innerHeight - 8) window.scrollBy(0, p.bottom - innerHeight + 8);
     }
     function go(r, c, extend) {
       r = Math.max(0, Math.min(G.rows.length - 1, r)); c = Math.max(0, Math.min(G.cols.length - 1, c));
@@ -466,5 +466,5 @@
       copy: function () { var t = copyText(); try { navigator.clipboard.writeText(t); } catch (e) {} }
     };
   }
-  window.KaiGrid = { create: create };
+  window.KaiTable = { create: create };   // 14/12/2026: not “KaiGrid” – that name belongs to the older budget grid in /app/grid
 })();

@@ -704,6 +704,48 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 .bv-sub { color: #7A8499; font-size: 13px; }
 .bv-gs { font-size: 13px; font-weight: 600; color: #2E3A9E; text-decoration: none; border: 1px solid #DCE0EA; border-radius: 8px; padding: 6px 12px; background: #FFFFFF; }
 .bv-cards { display: flex; gap: 16px; }
+/* Budget (new), 14/12/2026 */
+.b2 { padding: 4px 0 40px; }
+.b2-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.b2-top h1 { margin: 0; font-size: 26px; }
+.b2-new { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #FFF1D6; color: #8A5A12; border-radius: 6px; padding: 2px 8px; vertical-align: middle; }
+.b2-sub { color: var(--muted); font-size: 13.5px; }
+.b2-strip { display: grid; grid-template-columns: repeat(3, 1fr) 140px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; }
+.b2-strip > div { padding: 12px 18px; border-left: 1px solid #EFEBE4; }
+.b2-strip > div:first-child { border-left: 0; }
+[dir=rtl] .b2-strip > div { border-left: 0; border-right: 1px solid #EFEBE4; } [dir=rtl] .b2-strip > div:first-child { border-right: 0; }
+.b2-strip span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.b2-strip b { display: block; font-size: 21px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.b2-strip .ok b { color: #2F7D45; } .b2-strip .acc b { color: #A0612A; }
+.b2-box { margin-top: 14px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.b2-bar-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.b2-tabs { display: flex; gap: 4px; }
+.b2-tabs button { border: 0; background: none; font: inherit; font-size: 16px; padding: 6px 12px; border-radius: 7px; color: var(--muted); cursor: pointer; }
+.b2-tabs button b { color: var(--ink); margin-inline-start: 4px; font-weight: 600; }
+.b2-tabs button.on { background: #F1EFEA; color: var(--ink); font-weight: 700; }
+.b2-q { height: 34px; border: 1px solid var(--line); border-radius: 7px; padding: 0 10px; font: inherit; font-size: 14px; width: 220px; }
+.b2-btn { height: 34px; border: 1px solid var(--line); border-radius: 7px; background: #FFFFFF; padding: 0 12px; font: inherit; font-size: 14px; cursor: pointer; }
+#budget2 table.kg td[data-k=unit] .c, #budget2 table.kg td[data-k=qty] .c, #budget2 table.kg td[data-k=total] .c, #budget2 table.kg td[data-k=paid] .c, #budget2 table.kg td[data-k=left] .c, #budget2 table.kg td[data-k=amount] .c { text-align: right; font-variant-numeric: tabular-nums; }
+[dir=rtl] #budget2 table.kg td[data-k] .c { text-align: inherit; }
+#budget2 table.kg td[data-k=cat] .c { color: var(--muted); }
+#budget2 .b2-mut { color: #B4AFA6; }
+#budget2 .b2-left { font-weight: 700; color: #A0612A; }
+#budget2 .b2-link { text-decoration: underline dotted #9A9EA6; text-underline-offset: 3px; cursor: pointer; }
+.b2-pill { display: inline-block; font-size: 12px; font-weight: 600; line-height: 18px; padding: 0 9px; border-radius: 99px; vertical-align: middle; }
+.b2-pill.ok { background: #E9F3EC; color: #2F7D45; } .b2-pill.part { background: #FBF0DC; color: #8A5A12; } .b2-pill.no { background: #EFEDE8; color: #5C5C63; }
+.b2-bar { display: block; height: 6px; margin-top: 11px; border-radius: 9px; background: #EEE9DF; overflow: hidden; } .b2-bar i { display: block; height: 100%; background: #C9A25E; }
+.b2-tot { display: flex; align-items: flex-start; gap: 24px; background: #F1EFEA; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 4px 4px; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+.b2-tot > b { flex: 1; }
+.b2-tot span { text-align: right; font-weight: 700; line-height: 1.35; } .b2-tot span small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.b2-tot .acc { color: #A0612A; }
+.b2-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); background: #FFFFFF; border-left: 1px solid var(--line); box-shadow: -18px 0 40px -24px rgba(0,0,0,.35); padding: 20px 22px; overflow: auto; z-index: 40; }
+.b2-drawer h3 { margin: 0 30px 4px 0; font-size: 20px; }
+.b2-x { position: absolute; top: 12px; right: 14px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer; }
+.b2-dsum { color: var(--muted); font-size: 14px; margin: 0 0 12px; } .b2-dsum .ok { color: #2F7D45; } .b2-dsum .acc { color: #A0612A; }
+.b2-pl > div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EFEBE4; font-size: 14px; }
+.b2-pl small { display: block; color: var(--muted); font-size: 12.5px; } .b2-pl span:last-child { text-align: right; } .b2-pl a { display: block; font-size: 12.5px; }
+.b2-drawer .b2-mut { font-size: 13px; color: var(--muted); }
+@media (max-width: 759px) { #s-budget2 { display: none !important; } }
 .bv-plus { font-style: normal; font-weight: 600; color: #8A8F98; margin-right: 6px; }
 [dir=rtl] .bv-plus { margin-right: 0; margin-left: 6px; }
 .bv-both { margin: 12px 0 0; padding: 10px 14px; background: #FFF8E8; border: 1px solid #EAD9AE; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #3A3F48; }
@@ -1610,6 +1652,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       <button type="button" id="s-sched"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg>Schedule</button>
       <button type="button" id="s-brief" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="M8 11h8M8 15h5"/></svg>Questions <span class="bn" id="s-brief-n" hidden></span></button>
       <button type="button" id="s-budget" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Budget</button>
+      <button type="button" id="s-budget2" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Budget (new)</button>
       <a class="sect-ev" id="sect-ev" hidden>‹ All events</a>
     </nav>
     <div class="sect-scrim" id="sect-scrim"></div>
@@ -1688,6 +1731,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   <div class="sc" id="sched" hidden></div>
   <div class="br" id="brief" hidden dir="rtl"></div>
   <div class="bg" id="budget" hidden></div>
+  <div class="b2" id="budget2" hidden></div>
 </main>
 
 <button type="button" class="fab" id="fab" aria-label="Add Guest"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Add Guest</span></button>
@@ -4558,12 +4602,13 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (SECT === 'budget' && name !== 'budget') bgFlush();
     SECT = name; if (window.KaiLocale) KaiLocale.section(name);
     document.body.classList.toggle('in-sched', name !== 'guests');
-    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget';
+    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget'; $('budget2').hidden = name !== 'budget2';
     ['home', 'more'].forEach(function (k) { var el = $('km-' + k); if (el) el.hidden = name !== k; });   // Demo phone app only
-    ['guests', 'sched', 'brief', 'budget'].forEach(function (k) { $('s-' + k).classList.toggle('on', name === k); });
-    try { history.replaceState(null, '', name === 'sched' ? '#schedule' : name === 'brief' ? '#questions' : name === 'budget' ? '#budget' : location.pathname + location.search); } catch (e) {}
+    ['guests', 'sched', 'brief', 'budget', 'budget2'].forEach(function (k) { $('s-' + k).classList.toggle('on', name === k); });
+    try { history.replaceState(null, '', name === 'sched' ? '#schedule' : name === 'brief' ? '#questions' : name === 'budget' ? '#budget' : name === 'budget2' ? '#budget-new' : location.pathname + location.search); } catch (e) {}
     if (window.KaiTasks) KaiTasks.setSection(name);
     if (name === 'budget') bgRender();
+    if (name === 'budget2') b2Render();
     if (name === 'sched') { schedRender(); try { localStorage.setItem('kai-onb-sched-' + EVENT, '1'); } catch (e) {} }
     if (name === 'brief') { BR.edit = false; briefRender(); }
     if (window.KaiApp) KaiApp.onSect(name);
@@ -4581,6 +4626,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   $('s-sched').addEventListener('click', function () { showSect('sched'); });
   $('s-brief').addEventListener('click', function () { showSect('brief'); });
   $('s-budget').addEventListener('click', function () { showSect('budget'); });
+  $('s-budget2').addEventListener('click', function () { showSect('budget2'); });
   // ---------- Budget (only for events where Noam turned it on) ----------
   // Noam edits; the couple sees it read-only, without his notes. Quantities can follow the confirmed guests.
   var BG = { on: false, data: null, open: {}, timer: null, dirty: false, saving: false };
@@ -4645,6 +4691,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   }
   function bgLoad(b, sheet) {
     BG.on = !!b && typeof b === 'object'; $('s-budget').hidden = !BG.on; BG.sheet = sheet || '';
+    $('s-budget2').hidden = !(BG.on && S.admin && b.source === 'sheet');   // 14/12/2026: Budget (new) – Noam only, a preview next to the regular Budget
+    setTimeout(function () { if (SECT === 'budget2') b2Render(); }, 0);
     if (!BG.on) { if (SECT === 'budget') showSect('guests'); return; }
     if (BG.dirty || BG.saving || $('budget').contains(document.activeElement) && /INPUT|SELECT|TEXTAREA|IFRAME/.test(document.activeElement.tagName)) return;   // don't wipe what Noam is typing
     // The sheet is open inside the page: never redraw it (that would reload it under Noam's hands) – only refresh the status.
@@ -4660,6 +4708,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     }
     BG.data = b.source === 'sheet' ? b : bgNorm(b);
     if (location.hash === '#budget' && SECT === 'guests') showSect('budget');
+    if (location.hash === '#budget-new' && SECT === 'guests' && !$('s-budget2').hidden) showSect('budget2');
     else if (SECT === 'budget') bgRender();
   }
   function bgCards(K) {
@@ -4925,6 +4974,152 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     K.left = K.total - K.paid; K.guests = bgNum(D.guests); return K;
   }
   // Budget page in Hebrew (when the event's language setting says so): the "updated" time
+
+  // ----- Budget (new), 14/12/2026: the same budget data, on the shared table (kai-grid.js) – Services, Payments, Vendors.
+  // A preview for Noam only, view only: amounts and payments are still changed in Budget or in the Google Sheet. -----
+  var B2 = { tab: 'svc', g: {}, loading: null, rows: [], pays: [], vend: [] };
+  function b2Assets() {
+    if (window.KaiTable) return Promise.resolve();
+    if (B2.loading) return B2.loading;
+    B2.loading = new Promise(function (ok) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v2/kai-grid.css'; document.head.appendChild(l);
+      var sc = document.createElement('script'); sc.src = '/v2/kai-grid.js'; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    return B2.loading;
+  }
+  function b2Data() {   // exactly the rows the regular Budget shows
+    var D = BG.data || {};
+    B2.rows = (D.lines || []).filter(function (l) { return l.item && bgNum(l.total); }).map(function (l, i) {
+      var t = bgNum(l.total), pd = bgNum(l.paid), v = String(l.vendor || '').trim();
+      return { id: 'l' + i, item: l.item, vendor: /^(na|n\/a|-)$/i.test(v) ? '' : v, cat: l.category ? String(l.category).toLowerCase().replace(/(^|\s|&\s)\S/g, function (x) { return x.toUpperCase(); }) : '',
+        cur: l.cur === '₪' ? '₪' : '', total: t, paid: pd, left: t - pd, unit: bgNum(l.unit), qty: bgNum(l.qty) };
+    });
+    B2.pays = (D.payments || []).map(function (x, i) {
+      var l = B2.rows.filter(function (r) { return x.service && x.service === r.item && (!x.vendor || !r.vendor || x.vendor === r.vendor); })[0];
+      return { id: 'p' + i, date: x.date || '', service: x.service || '', vendor: x.vendor || (l ? l.vendor : ''), amount: bgNum(x.amount), cur: x.cur || (l ? l.cur : ''), method: x.method || '', by: x.by || '', receipt: x.receipt || '', hasReceipt: !!x.hasReceipt, line: l ? l.id : '' };
+    });
+    var vm = {}, order = [];
+    B2.rows.forEach(function (r) { var k = r.vendor || ''; if (!vm[k]) { vm[k] = []; order.push(k); } vm[k].push(r); });
+    B2.vend = order.map(function (k) { return { id: 'v:' + k, name: k, list: vm[k] }; });
+  }
+  function b2Sum(list, cur, f) { return list.reduce(function (a, r) { return a + (r.cur === cur ? f(r) : 0); }, 0); }
+  function b2Both(list, f) { var e = b2Sum(list, '', f), i = b2Sum(list, '₪', f), out = []; if (e || !i) out.push(bgMoney(e, '')); if (i) out.push(bgMoney(i, '₪')); return out.join(' + '); }
+  function b2DateKey(d) { var m = String(d || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? m[3] + ('0' + m[2]).slice(-2) + ('0' + m[1]).slice(-2) : String(d || ''); }
+  function b2St(r) { return !r.paid ? 'Not paid' : r.left > 0.005 ? 'Partly paid' : 'Paid'; }
+  function b2Words() {
+    return bvHe() ? { sortAZ: 'מיון א → ת', sortZA: 'מיון ת → א', filter: 'סינון…', search: 'חיפוש…', selectAll: 'בחירת הכול', clear: 'ניקוי', apply: 'החלה', cancel: 'ביטול', freeze: 'הקפאה עד העמודה הזו', unfreeze: 'ביטול הקפאה', hide: 'הסתרת העמודה', all: 'הכול', newView: '+ תצוגה חדשה', viewName: 'שם התצוגה', save: 'שמירה', deleteView: 'מחיקת התצוגה', updateView: 'שמירת השינויים בתצוגה', empty: '(ריק)', only: 'רק זה' } : undefined;
+  }
+  function b2Grids() {
+    if (B2.g.svc || !window.KaiTable) return;
+    var K = function (t) { return kl(t, 'budget'); }, host = $('budget2'), common = { dirEl: host, words: b2Words(), save: function () { return Promise.resolve(); }, redraw: b2Draw };
+    var money = function (k) { return function (r, td, box) { var v = r[k]; box.textContent = v ? bgMoney(v, r.cur) : '—'; if (!v) box.classList.add('b2-mut'); }; };
+    B2.g.svc = KaiTable.create(Object.assign({}, common, {
+      host: $('b2-svc'), tableId: 'b2s', store: 'kai-b2-svc',
+      cols: [
+        { k: 'item', t: K('Service'), type: 'view', fixed: true },
+        { k: 'cat', t: K('Category'), w: 130, type: 'view' },
+        { k: 'vendor', t: K('Vendor'), w: 150, type: 'view', cell: function (r, td, box) { box.textContent = r.vendor || '—'; if (!r.vendor) box.classList.add('b2-mut'); } },
+        { k: 'cur', t: '€ / ₪', w: 70, type: 'view', text: function (r) { return r.cur || '€'; } },
+        { k: 'unit', t: K('Unit cost'), w: 105, type: 'view', cell: money('unit'), text: function (r) { return r.unit ? bgMoney(r.unit, r.cur) : ''; } },
+        { k: 'qty', t: K('Quantity'), w: 80, type: 'view', text: function (r) { return r.qty ? String(r.qty) : ''; } },
+        { k: 'total', t: K('Total price'), w: 115, type: 'view', cell: money('total'), text: function (r) { return bgMoney(r.total, r.cur); } },
+        { k: 'paid', t: K('Paid'), w: 105, type: 'view', cell: function (r, td, box) { box.textContent = r.paid ? bgMoney(r.paid, r.cur) : '—'; box.classList.add(r.paid ? 'b2-link' : 'b2-mut'); }, text: function (r) { return bgMoney(r.paid, r.cur); } },
+        { k: 'left', t: K('Left'), w: 110, type: 'view', cell: function (r, td, box) { box.textContent = r.left > 0.005 ? bgMoney(r.left, r.cur) : '—'; box.classList.add(r.left > 0.005 ? 'b2-left' : 'b2-mut'); }, text: function (r) { return bgMoney(r.left, r.cur); } },
+        { k: 'status', t: K('Status'), w: 115, type: 'view', cell: function (r, td, box) { var x = b2St(r); var sp = document.createElement('span'); sp.className = 'b2-pill ' + (x === 'Paid' ? 'ok' : x === 'Partly paid' ? 'part' : 'no'); sp.textContent = K(x); box.appendChild(sp); }, text: function (r) { return K(b2St(r)); } }
+      ],
+      rows: function () { return B2.rows; },
+      sortVal: function (r, k) { return ['unit', 'qty', 'total', 'paid', 'left'].indexOf(k) >= 0 ? r[k] : undefined; },
+      active: function () { return SECT === 'budget2' && B2.tab === 'svc' && $('b2-drawer').hidden; },
+      open: function (r) { b2Open(r.id); },
+      menu: function (ids, r) { return [{ t: K('Payments'), run: function () { if (r) b2Open(r.id); } }, '-', { t: K('Copy'), run: function () { B2.g.svc.copy(); } }]; }
+    }));
+    B2.g.pay = KaiTable.create(Object.assign({}, common, {
+      host: $('b2-pay'), tableId: 'b2p', store: 'kai-b2-pay',
+      cols: [
+        { k: 'date', t: K('Date'), w: 115, type: 'view' },
+        { k: 'service', t: K('Service'), type: 'view', fixed: true },
+        { k: 'vendor', t: K('Vendor'), w: 150, type: 'view' },
+        { k: 'amount', t: K('Amount'), w: 120, type: 'view', cell: function (p, td, box) { box.textContent = bgMoney(p.amount, p.cur); }, text: function (p) { return bgMoney(p.amount, p.cur); } },
+        { k: 'method', t: K('Method'), w: 140, type: 'view' },
+        { k: 'by', t: K('By'), w: 110, type: 'view' },
+        { k: 'receipt', t: K('Receipt'), w: 120, type: 'view', text: function (p) { return p.receipt || p.hasReceipt ? '✓' : ''; },
+          cell: function (p, td, box) { if (p.receipt) { var a = document.createElement('a'); a.href = p.receipt; a.target = '_blank'; a.rel = 'noopener'; a.textContent = K('Receipt ↗'); box.appendChild(a); } else box.textContent = p.hasReceipt ? '✓' : '—'; } }
+      ],
+      rows: function () { return B2.pays; },
+      sortVal: function (p, k) { return k === 'date' ? b2DateKey(p.date) : k === 'amount' ? p.amount : undefined; },
+      order: function (a, b) { return b2DateKey(b.date).localeCompare(b2DateKey(a.date)); },
+      active: function () { return SECT === 'budget2' && B2.tab === 'pay'; },
+      menu: function () { return [{ t: K('Copy'), run: function () { B2.g.pay.copy(); } }]; }
+    }));
+    B2.g.ven = KaiTable.create(Object.assign({}, common, {
+      host: $('b2-ven'), tableId: 'b2v', store: 'kai-b2-ven', views: false,
+      cols: [
+        { k: 'name', t: K('Vendor'), type: 'view', fixed: true, text: function (v) { return v.name || K('Not booked yet'); } },
+        { k: 'n', t: K('Services'), w: 100, type: 'view', text: function (v) { return String(v.list.length); } },
+        { k: 'tot', t: K('Total'), w: 170, type: 'view', text: function (v) { return b2Both(v.list, function (r) { return r.total; }); } },
+        { k: 'pd', t: K('Paid'), w: 170, type: 'view', text: function (v) { return b2Both(v.list, function (r) { return r.paid; }); } },
+        { k: 'lf', t: K('Left'), w: 170, type: 'view', text: function (v) { return b2Both(v.list, function (r) { return Math.max(r.left, 0); }); } },
+        { k: 'bar', t: '', w: 150, type: 'view', text: function () { return ''; }, cell: function (v, td, box) { var t = v.list.reduce(function (a, r) { return a + r.total; }, 0), p = v.list.reduce(function (a, r) { return a + r.paid; }, 0); box.innerHTML = '<span class="b2-bar"><i style="width:' + (t ? Math.min(100, Math.round(100 * p / t)) : 0) + '%"></i></span>'; } }
+      ],
+      rows: function () { return B2.vend; },
+      sortVal: function (v, k) { return k === 'n' ? v.list.length : undefined; },
+      order: function (a, b) { return (a.name === '') - (b.name === '') || String(a.name).localeCompare(String(b.name)); },
+      active: function () { return SECT === 'budget2' && B2.tab === 'ven'; },
+      menu: function () { return [{ t: K('Copy'), run: function () { B2.g.ven.copy(); } }]; }
+    }));
+  }
+  function b2Render() {
+    var host = $('budget2'); if (!host) return;
+    if (!BG.data || !BG.data.lines) { host.innerHTML = '<p class="b2-note">' + esc(kl('Loading…', 'budget')) + '</p>'; return; }
+    b2Assets().then(function () { if (!window.KaiTable) return; b2Data(); b2Shell(); b2Grids(); b2Head(); b2Draw(); });
+  }
+  function b2Shell() {   // built once; the three tables keep their containers
+    var host = $('budget2'), K = function (t) { return kl(t, 'budget'); };
+    if ($('b2-svc')) return;
+    host.innerHTML = '<div id="b2-head"></div><div class="b2-box"><div class="b2-bar-h"><nav class="b2-tabs" id="b2-tabs" role="tablist"></nav><span class="grow"></span>' +
+      '<input type="search" class="b2-q" id="b2-q" placeholder="' + esc(K('Search')) + '" aria-label="' + esc(K('Search')) + '"><button type="button" class="b2-btn" id="b2-cols">' + esc(K('Columns')) + '</button></div>' +
+      '<div id="b2-svc"></div><div id="b2-pay" hidden></div><div id="b2-ven" hidden></div></div><aside class="b2-drawer" id="b2-drawer" hidden></aside>';
+    $('b2-tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-b2t]'); if (!b) return; B2.tab = b.dataset.b2t; [].forEach.call(document.querySelectorAll('[data-b2t]'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      ['svc', 'pay', 'ven'].forEach(function (k) { $('b2-' + k).hidden = k !== B2.tab; }); });
+    $('b2-q').addEventListener('input', b2Draw);
+    $('b2-cols').addEventListener('click', function (e) { e.stopPropagation(); B2.g[B2.tab].columnsMenu($('b2-cols')); });
+    $('b2-svc').addEventListener('click', function (e) { var td = e.target.closest('td[data-k=paid]'); if (td && td.querySelector('.b2-link')) b2Open(td.parentNode.dataset.id); });
+  }
+  function b2Head() {   // the totals, the two-currencies note and the tab counts – from the latest data
+    var K = function (t) { return kl(t, 'budget'); }, url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(BG.sheet) + '/edit';
+    $('budget2').dir = bvHe() ? 'rtl' : 'ltr';
+    var T = { e: b2Sum(B2.rows, '', function (r) { return r.total; }), ep: b2Sum(B2.rows, '', function (r) { return r.paid; }), i: b2Sum(B2.rows, '₪', function (r) { return r.total; }), ip: b2Sum(B2.rows, '₪', function (r) { return r.paid; }) };
+    var two = function (e, i) { return '<b>' + (T.e || !T.i ? bgMoney(e, '') : bgMoney(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + bgMoney(i, '₪') + '</b>' : ''); };
+    var h = '<div class="b2-top"><h1>' + esc(K('Budget')) + ' <span class="b2-new">' + esc(K('new')) + '</span></h1><span class="b2-sub">' + esc(K('Preview – view only. The same data as Budget; amounts and payments are still changed there or in the Google Sheet.')) + '</span><span class="grow"></span>' +
+      (BG.sheet ? '<a class="bv-gs" href="' + url + '" target="_blank" rel="noopener">' + esc(K('Edit in Google Sheets ↗')) + '</a>' : '') + '</div>';
+    h += '<div class="b2-strip"><div><span>' + esc(K('Total')) + '</span>' + two(T.e, T.i) + '</div><div class="ok"><span>' + esc(K('Paid')) + '</span>' + two(T.ep, T.ip) + '</div><div class="acc"><span>' + esc(K('Left to pay')) + '</span>' + two(T.e - T.ep, T.i - T.ip) + '</div><div><span>' + esc(K('Services')) + '</span><b>' + B2.rows.length + '</b></div></div>';
+    if (T.e && T.i) h += '<p class="bv-both"><b>' + esc(K('Two currencies, both to be paid.')) + '</b> ' + esc(K('Some services are priced in euros and some in shekels.')) + ' ' + esc(K('Left to pay:')) + ' <b>' + bgMoney(T.e - T.ep, '') + ' ' + esc(K('and also')) + ' ' + bgMoney(T.i - T.ip, '₪') + '</b>. ' + esc(K('They are added together, not one or the other, and never converted.')) + '</p>';
+    $('b2-head').innerHTML = h;
+    $('b2-tabs').innerHTML = [['svc', 'Services', B2.rows.length], ['pay', 'Payments', B2.pays.length], ['ven', 'Vendors', B2.vend.filter(function (v) { return v.name; }).length]].map(function (x) {
+      return '<button type="button" role="tab" data-b2t="' + x[0] + '" aria-selected="' + (B2.tab === x[0]) + '"' + (B2.tab === x[0] ? ' class="on"' : '') + '>' + esc(K(x[1])) + ' <b>' + x[2] + '</b></button>'; }).join('');
+  }
+  function b2Draw() {
+    if (!$('b2-svc') || !B2.g.svc) return;
+    var q = ($('b2-q') ? $('b2-q').value : '').trim().toLowerCase(), has = function (t) { return !q || String(t).toLowerCase().indexOf(q) >= 0; };
+    [['svc', B2.rows.filter(function (r) { return has(r.item + ' ' + r.vendor + ' ' + r.cat); })], ['pay', B2.pays.filter(function (p) { return has(p.date + ' ' + p.service + ' ' + p.vendor + ' ' + p.method + ' ' + p.by); })], ['ven', B2.vend.filter(function (v) { return has(v.name || kl('Not booked yet', 'budget')); })]].forEach(function (x) {
+      var el = $('b2-' + x[0]); el.replaceChildren(); B2.g[x[0]].draw(x[1]);
+    });
+    // totals under the services (what the filters show)
+    var vis = [].map.call(document.querySelectorAll('#b2s tbody tr'), function (tr) { for (var i = 0; i < B2.rows.length; i++) if (B2.rows[i].id === tr.dataset.id) return B2.rows[i]; }).filter(Boolean);
+    var K = function (t) { return kl(t, 'budget'); }, cell = function (f) { return b2Both(vis, f).replace(' + ', '<br>+ '); };
+    var tot = document.createElement('div'); tot.className = 'b2-tot';
+    tot.innerHTML = '<b>' + vis.length + ' ' + esc(K('Services')) + '</b><span><small>' + esc(K('Total')) + '</small>' + cell(function (r) { return r.total; }) + '</span><span><small>' + esc(K('Paid')) + '</small>' + cell(function (r) { return r.paid; }) + '</span><span class="acc"><small>' + esc(K('Left')) + '</small>' + cell(function (r) { return Math.max(r.left, 0); }) + '</span>';
+    var w = $('b2-svc').querySelector('.kg-wrap'); if (w) w.after(tot);
+  }
+  function b2Open(id) {
+    var r = B2.rows.filter(function (x) { return x.id === id; })[0], d = $('b2-drawer'); if (!r || !d) return;
+    var K = function (t) { return kl(t, 'budget'); }, ps = B2.pays.filter(function (p) { return p.line === id; }).sort(function (a, b) { return b2DateKey(b.date).localeCompare(b2DateKey(a.date)); });
+    d.innerHTML = '<button type="button" class="b2-x" aria-label="' + esc(K('Close')) + '">×</button><h3>' + esc(r.item) + '</h3><p class="b2-dsum">' + esc(r.vendor || K('Not booked yet')) + ' · ' + bgMoney(r.total, r.cur) + ' · <b class="ok">' + bgMoney(r.paid, r.cur) + ' ' + esc(K('Paid')) + '</b> · <b class="acc">' + bgMoney(Math.max(r.left, 0), r.cur) + ' ' + esc(K('Left')) + '</b></p>' +
+      '<div class="b2-pl">' + (ps.length ? ps.map(function (p) { return '<div><span>' + esc(p.date || '—') + '<small>' + esc([p.method, p.by].filter(Boolean).join(' · ')) + '</small></span><span><b>' + bgMoney(p.amount, p.cur) + '</b>' + (p.receipt ? '<a href="' + esc(p.receipt) + '" target="_blank" rel="noopener">' + esc(K('Receipt ↗')) + '</a>' : p.hasReceipt ? '<small>' + esc(K('Receipt ✓')) + '</small>' : '') + '</span></div>'; }).join('')
+        : '<p class="b2-mut">' + esc(K('No payments recorded in the app for this service.')) + '</p>') + '</div>' +
+      (r.paid && Math.abs(ps.reduce(function (a, p) { return a + p.amount; }, 0) - r.paid) > 0.5 ? '<p class="b2-mut">' + esc(K('Part of the paid amount comes straight from the Google Sheet.')) + '</p>' : '') +
+      '<p class="b2-mut">' + esc(K('To record a payment, use + Payment in Budget.')) + '</p>';
+    d.hidden = false; d.querySelector('.b2-x').addEventListener('click', function () { d.hidden = true; });
+  }
+  document.addEventListener('keydown', function (e) { var d = $('b2-drawer'); if (e.key === 'Escape' && d && !d.hidden) d.hidden = true; });
   function bvHe() { return !!(window.KaiLocale && KaiLocale.enabled && KaiLocale.lang('budget') === 'he'); }
   function bvAgoHe(iso) {
     var t = Date.parse(iso || ''); if (!t) return 'עוד לא';
@@ -7544,6 +7739,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       }
       // The Budget button in the side menu speaks the budget's language (Tasks does the same in tasks.js)
       var sb = $('s-budget'), sbt = sb && sb.lastChild; if (sbt && sbt.nodeType === 3) sbt.nodeValue = kl('Budget', 'budget');
+      var sb2 = $('s-budget2'), sbt2 = sb2 && sb2.lastChild; if (sbt2 && sbt2.nodeType === 3) sbt2.nodeValue = kl('Budget (new)', 'budget');
       // No KaiLocale.static() here: the page may already show the couple's own content, which must never be translated.
       if (!$('app').hidden) { render(); if (SECT === 'budget') bgRender(); else if (SECT === 'sched') schedRender(); else if (SECT === 'brief') briefRender(); }
     }).catch(function () {});

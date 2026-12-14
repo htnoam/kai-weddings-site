@@ -98,9 +98,9 @@
   function gById(id) { for (var i = 0; i < tasks.length; i++) if (String(tasks[i].id) === String(id)) return tasks[i]; return null; }
   function gOpts(o) { return function () { var r = {}; Object.keys(o).forEach(function (k) { r[k] = L(o[k]); }); return r; }; }
   function gMake() {
-    if (grid || !window.KaiGrid) return grid;
+    if (grid || !window.KaiTable) return grid;
     var cur = function () { return currentPeriod(); };
-    grid = KaiGrid.create({
+    grid = KaiTable.create({
       host: list, dirEl: root, tableId: 'ktg', store: 'kai-tasks',
       words: root.dir === 'rtl' ? { sortAZ: 'מיון א → ת', sortZA: 'מיון ת → א', filter: 'סינון…', search: 'חיפוש…', selectAll: 'בחירת הכול', clear: 'ניקוי', apply: 'החלה', cancel: 'ביטול',
         freeze: 'הקפאה עד העמודה הזו', unfreeze: 'ביטול הקפאה', hide: 'הסתרת העמודה', all: 'הכול', newView: '+ תצוגה חדשה', viewName: 'שם התצוגה', save: 'שמירה',
@@ -396,7 +396,7 @@
     observer.disconnect();
     try {
       // the shared table engine (computer) – loaded once, before the first draw
-      if (!window.KaiGrid) await new Promise(function (res) { var g = document.createElement('link'); g.rel = 'stylesheet'; g.href = '/v2/kai-grid.css'; document.head.appendChild(g);
+      if (!window.KaiTable) await new Promise(function (res) { var g = document.createElement('link'); g.rel = 'stylesheet'; g.href = '/v2/kai-grid.css'; document.head.appendChild(g);
         var sc = document.createElement('script'); sc.src = '/v2/kai-grid.js'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
       var result = await api('list'); setData(result); mount();
     }

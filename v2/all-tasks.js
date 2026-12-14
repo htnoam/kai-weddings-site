@@ -67,8 +67,8 @@
     return urg(x) - urg(y) || PK.indexOf(x.period) - PK.indexOf(y.period) || String(ex.date || '').localeCompare(String(ey.date || ''));
   }
   function makeGrid() {
-    if (S.grid || !window.KaiGrid) return;
-    S.grid = KaiGrid.create({
+    if (S.grid || !window.KaiTable) return;
+    S.grid = KaiTable.create({
       host: $('at-list'), dirEl: $('alltasks'), tableId: 'atg', store: 'kai-alltasks',
       cols: [
         { k: 'done', t: '✓', w: 44, type: 'check', menuLabel: 'Done' },

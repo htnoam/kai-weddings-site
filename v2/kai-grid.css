@@ -1,5 +1,5 @@
 /* KAI shared table engine (06/12/2026) – the look of the guest list's table, for every table built with kai-grid.js */
-.kg-wrap { position: relative; background: var(--surface, #FFFFFF); border: 1px solid var(--line, #E6E1D8); border-radius: 4px; overflow: auto; max-height: calc(100vh - 150px); overscroll-behavior: contain; }
+.kg-wrap { position: relative; background: var(--surface, #FFFFFF); border: 1px solid var(--line, #E6E1D8); border-radius: 4px; }   /* 14/12/2026: no scrollbar inside the table – the page scrolls, the heading sticks to the top */
 table.kg { width: 100%; min-width: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13.5px; color: var(--text, #1F2A3C); }
 table.kg th { position: sticky; top: 0; z-index: 3; background: #F1EFEA; color: var(--muted, #6A707B); font-size: 12.5px; font-weight: 600; text-align: left; padding: 0; white-space: nowrap; border-bottom: 1px solid var(--line, #E6E1D8); border-right: 1px solid var(--hair, #EFEBE4); }
 table.kg th button { width: 100%; text-align: inherit; border: none; background: none; padding: 6px 8px; font: inherit; font-weight: 600; color: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
