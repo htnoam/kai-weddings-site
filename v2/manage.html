@@ -7742,7 +7742,9 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       var sb = $('s-budget'), sbt = sb && sb.lastChild; if (sbt && sbt.nodeType === 3) sbt.nodeValue = kl('Budget', 'budget');
       var sb2 = $('s-budget2'), sbt2 = sb2 && sb2.lastChild; if (sbt2 && sbt2.nodeType === 3) sbt2.nodeValue = kl('Budget (new)', 'budget');
       // No KaiLocale.static() here: the page may already show the couple's own content, which must never be translated.
-      if (!$('app').hidden) { render(); if (SECT === 'budget') bgRender(); else if (SECT === 'sched') schedRender(); else if (SECT === 'brief') briefRender(); }
+      // Budget (new): rebuild in the budget's language (its tables take their headings and menus when they are made)
+      if (B2.g.svc) { B2.g = {}; $('budget2').innerHTML = ''; }
+      if (!$('app').hidden) { render(); if (SECT === 'budget') bgRender(); else if (SECT === 'budget2') b2Render(); else if (SECT === 'sched') schedRender(); else if (SECT === 'brief') briefRender(); }
     }).catch(function () {});
   }
 })();
