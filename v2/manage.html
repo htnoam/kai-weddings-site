@@ -704,6 +704,9 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 .bv-sub { color: #7A8499; font-size: 13px; }
 .bv-gs { font-size: 13px; font-weight: 600; color: #2E3A9E; text-decoration: none; border: 1px solid #DCE0EA; border-radius: 8px; padding: 6px 12px; background: #FFFFFF; }
 .bv-cards { display: flex; gap: 16px; }
+.bv-plus { font-style: normal; font-weight: 600; color: #8A8F98; margin-right: 6px; }
+[dir=rtl] .bv-plus { margin-right: 0; margin-left: 6px; }
+.bv-both { margin: 12px 0 0; padding: 10px 14px; background: #FFF8E8; border: 1px solid #EAD9AE; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #3A3F48; }
 .bv-strip { display: flex; align-items: stretch; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,30,50,.04), 0 8px 24px -14px rgba(20,30,50,.14); }
 .bv-k { flex: 1 1 0; padding: 14px 22px; border-left: 1px solid #EEF1F6; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
 .bv-k:first-child { border-left: 0; }
@@ -5022,10 +5025,12 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     // computers: one small card per currency
     // computers: one strip across the page – how much is paid, then the numbers side by side (shekels under the euros)
     var P = T.e ? pc(T.ep, T.e) : pc(T.ip, T.i), nV = V.filter(function (v) { return v.name !== 'Not booked yet'; }).length;
-    var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab,'budget') + '</span><b>' + (T.e ? M(e, '') : M(i, '₪')) + '</b>' + (T.e && T.i ? '<b>' + M(i, '₪') + '</b>' : '') + '</div>'; };   // 03/12/2026: shekels the same size as euros
+    var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab,'budget') + '</span><b>' + (T.e ? M(e, '') : M(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + M(i, '₪') + '</b>' : '') + '</div>'; };   // 03/12/2026: shekels the same size as euros · 14/12/2026: a “+” so no one reads it as euros or shekels
     h += '<div class="bv-strip"><div class="bv-k bv-kr"><div class="bv-rw">' + bvRing(P, 64, 7, '#EEF1F6', T.e ? E : IL) + '<b>' + P + ("%</b></div><div><span class=\"bv-lab\">"+""+kl("Paid so far","budget")+""+"</span><small>") + kl(T.e ? 'of the euro budget' : 'of the budget', 'budget') + '</small></div></div>' +
       kpi('Total', T.e, T.i) + kpi('Paid', T.ep, T.ip, 'ok') + kpi('Left to pay', T.e - T.ep, T.i - T.ip, 'acc') +
       ("<div class=\"bv-k\"><span class=\"bv-lab\">"+""+kl("Services","budget")+""+"</span><b>") + L.length + '</b><small>' + nV + ' ' + kl(nV === 1 ? 'vendor' : 'vendors', 'budget') + '</small></div></div>';
+    // 14/12/2026: with two currencies, say plainly that both are paid (a couple read it as euros OR shekels)
+    if (T.e && T.i) h += '<p class="bv-both"><b>' + kl('Two currencies, both to be paid.', 'budget') + '</b> ' + kl('Some services are priced in euros and some in shekels.', 'budget') + ' ' + kl('Left to pay:', 'budget') + ' <b>' + M(T.e - T.ep, '') + ' ' + kl('and also', 'budget') + ' ' + M(T.i - T.ip, '₪') + '</b>. ' + kl('They are added together, not one or the other, and never converted.', 'budget') + '</p>';
     var vend = ("<section class=\"bv-box bv-vend\"><h3>"+""+kl("Vendors","budget")+""+"</h3>") + V.map(function (v) {
       var lf = both(v.e - v.ep, v.i - v.ip);
       return '<div class="bv-v"><div class="bv-vt"><b>' + esc(v.name === 'Not booked yet' ? kl('Not booked yet', 'budget') : v.name) + '</b><span>' + esc(both(v.e, v.i)) + '</span></div><small>' + (lf ? esc(lf) + ' ' + kl('Left','budget') : kl('Paid in full ✓', 'budget')) + bvContract(v.name, admin, ' · ') + '</small>' +

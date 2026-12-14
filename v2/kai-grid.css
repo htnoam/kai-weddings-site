@@ -41,9 +41,9 @@ table.kg .kg-star.on { color: #E0A526; }
 
 /* 13/12/2026 – filters per column, moving / freezing columns, drag-to-fill, saved views */
 table.kg th { cursor: grab; }
-table.kg th:has(.kg-f) button:not(.kg-f) { width: calc(100% - 22px); }
-table.kg th .kg-f { position: absolute; top: 50%; transform: translateY(-50%); right: 6px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #B4AFA6; cursor: pointer; display: grid; place-items: center; opacity: 0; }
-[dir=rtl] table.kg th .kg-f { right: auto; left: 6px; }
+table.kg th:has(.kg-f.on) button:not(.kg-f) { width: calc(100% - 22px); }   /* room for the funnel only while a filter is on; on hover it sits over the end of the heading */
+table.kg th .kg-f { position: absolute; top: 50%; transform: translateY(-50%); right: 4px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; background: #F1EFEA; box-shadow: -6px 0 6px #F1EFEA; color: #B4AFA6; cursor: pointer; display: grid; place-items: center; opacity: 0; }
+[dir=rtl] table.kg th .kg-f { right: auto; left: 4px; box-shadow: 6px 0 6px #F1EFEA; }
 table.kg th:hover .kg-f, table.kg th .kg-f.on, table.kg th .kg-f:focus-visible { opacity: 1; }
 table.kg th .kg-f:hover { background: #E7E3DB; color: var(--ink, #1F2A3C); }
 table.kg th .kg-f.on { color: #FFFFFF; background: var(--ink, #1F2A3C); }

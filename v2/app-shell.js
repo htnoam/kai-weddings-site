@@ -124,7 +124,7 @@
       var b = d.budget, cs = [];
       if (b.e > 0.005) cs.push({ c: '', name: 'Euros', left: Math.max(b.e - b.ep, 0), tot: b.e, paid: b.ep });
       if (b.i > 0.005) cs.push({ c: '₪', name: 'Shekels', left: Math.max(b.i - b.ip, 0), tot: b.i, paid: b.ip });
-      var inner = cs.length > 1 ? cs.map(function (x) { return '<span class="km-m"><i>' + esc(t(x.name)) + '</i><b>' + esc(b.money(x.left, x.c)) + '</b></span>'; }).join('')
+      var inner = cs.length > 1 ? cs.map(function (x, n) { return '<span class="km-m"><i>' + (n ? '+ ' : '') + esc(t(x.name)) + '</i><b>' + esc(b.money(x.left, x.c)) + '</b></span>'; }).join('')
         : cs.length ? '<span class="km-hn"><b>' + esc(b.money(cs[0].left, cs[0].c)) + '</b></span><span class="km-of">' + esc(t('of')) + ' ' + esc(b.money(cs[0].tot, cs[0].c)) + '</span>' +
           '<span class="km-pb"><i style="width:' + Math.min(100, Math.round(cs[0].paid / cs[0].tot * 100)) + '%"></i></span><span class="km-of">' + Math.round(cs[0].paid / cs[0].tot * 100) + '% ' + esc(t('paid')) + '</span>'
         : '<span class="km-of">' + esc(t('Nothing yet')) + '</span>';
