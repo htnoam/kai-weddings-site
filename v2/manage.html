@@ -4714,6 +4714,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       '<section class="s2-pvp"><p class="s2-h">What the couple sees <span id="s2-count"></span></p><div class="s2-pv" id="s2-pv"></div></section></div>';
     var ed = $('s2-ed'), bar = $('s2-bar');
     ed.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); return; }   // like Word: Esc doesn't touch the page (the shared Esc in esc.js would undo everything typed since the click)
       if (e.key !== 'Enter' || e.shiftKey) return;
       var line = s2Cur(); if (!line) return; e.preventDefault();
       if (!getSelection().isCollapsed) document.execCommand('delete');
