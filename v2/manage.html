@@ -747,6 +747,58 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 .b2-pl small { display: block; color: var(--muted); font-size: 12.5px; } .b2-pl span:last-child { text-align: right; } .b2-pl a { display: block; font-size: 12.5px; }
 .b2-drawer .b2-mut { font-size: 13px; color: var(--muted); }
 @media (max-width: 759px) { #s-budget2 { display: none !important; } }
+/* Event Book, 15/12/2026: one document built from Guests + Schedule (Noam only) */
+#ebook { max-width: 1240px; }
+#ebook .eb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+#ebook .eb-top h1 { margin: 0; font: 700 26px/1.2 var(--sans, 'Assistant', system-ui); color: #2F3E55; }
+#ebook .eb-new { font: 700 11px/1 var(--sans, 'Assistant', system-ui); background: #B8955A; color: #fff; border-radius: 10px; padding: 3px 7px; }
+#ebook .grow { flex: 1; }
+#ebook .eb-seg { display: inline-flex; border: 1px solid #e2ded5; border-radius: 8px; overflow: hidden; background: #fff; }
+#ebook .eb-seg button { min-height: 38px; border: 0; background: none; padding: 0 12px; font-weight: 600; font-size: 14px; cursor: pointer; color: #2F3E55; }
+#ebook .eb-seg button.on { background: #2F3E55; color: #fff; }
+#ebook .eb-btn { min-height: 38px; padding: 0 14px; border: 1px solid #e2ded5; background: #fff; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; color: #2F3E55; }
+#ebook .eb-btn.dark { background: #2F3E55; color: #fff; border-color: #2F3E55; }
+#ebook .eb-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+#ebook .eb-wrap { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; align-items: start; }
+#ebook .eb-toc { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+#ebook .eb-toc a { color: #2F3E55; text-decoration: none; padding: 7px 10px; border-radius: 6px; display: flex; justify-content: space-between; gap: 6px; }
+#ebook .eb-toc a:hover { background: #fff; }
+#ebook .eb-dot { background: #fff6e0; color: #8a5a00; border-radius: 10px; padding: 0 7px; font-size: 12px; font-weight: 700; }
+#ebook .eb-paper { background: #fff; border: 1px solid #e2ded5; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 32px 44px 50px; color: #2F3E55; }
+.eb-doc section { scroll-margin-top: 14px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid #eeeae2; }
+.eb-doc section:last-child { border-bottom: 0; }
+.eb-doc h2 { font-size: 20px; line-height: 1.2; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eb-doc h3 { font-size: 16px; margin: 16px 0 6px; }
+.eb-doc .eb-auto { font-size: 11px; font-weight: 600; color: #6b7587; border: 1px solid #e2ded5; border-radius: 10px; padding: 3px 7px; }
+.eb-doc .eb-auto.you { color: #B8955A; border-color: #e7d6b8; }
+.eb-doc .eb-src { font-size: 13px; color: #6b7587; margin: 0 0 12px; }
+.eb-doc .eb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.eb-doc .eb-fact { background: #faf8f4; border-radius: 8px; padding: 10px 12px; }
+.eb-doc .eb-fact span { display: block; font-size: 12px; color: #6b7587; }
+.eb-doc .eb-fact b { font-size: 19px; }
+.eb-doc .eb-fact small { display: block; font-size: 13px; color: #6b7587; }
+.eb-doc .eb-tw { overflow-x: auto; }
+.eb-doc table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.eb-doc th { text-align: left; font-weight: 700; background: #2F3E55; color: #fff; padding: 7px 8px; white-space: nowrap; }
+.eb-doc td { padding: 6px 8px; border-bottom: 1px solid #eeeae2; vertical-align: top; }
+.eb-doc tr.grp td { background: #f5f2ec; font-weight: 700; }
+.eb-doc .num { text-align: right; font-variant-numeric: tabular-nums; }
+.eb-doc .sug { color: #6b7587; font-style: italic; }
+.eb-doc .eb-miss { background: #fff6e0; border: 1px solid #ecd9a8; border-radius: 8px; padding: 10px 14px; margin: 0 0 8px; font-size: 14px; color: #8a5a00; }
+.eb-doc .eb-ok { color: #1a7f45; font-size: 14px; }
+.eb-doc .eb-notes { border: 1px dashed #e7d6b8; border-radius: 8px; padding: 10px 14px; outline: none; min-height: 80px; white-space: pre-wrap; font-family: Calibri, Carlito, 'Assistant', sans-serif; }
+.eb-doc .eb-notes:focus { border-style: solid; box-shadow: 0 0 0 2px #f1e6d2; }
+.eb-doc .eb-dh { background: #2F3E55; color: #fff; padding: 8px 14px; border-radius: 8px 8px 0 0; font-weight: 700; margin-top: 12px; }
+.eb-doc .eb-dh span { font-weight: 400; opacity: .8; margin-left: 8px; }
+.eb-doc .eb-r { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 8px 14px; border: 1px solid #eeeae2; border-top: 0; }
+.eb-doc .eb-r .t { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eb-doc .eb-r .w { font-weight: 600; }
+.eb-doc .eb-r ul { margin: 3px 0 0; padding-left: 18px; color: #6b7587; font-size: 14px; }
+.eb-doc .eb-r.red .w, .eb-doc .eb-r.red .t, .eb-doc li.red { color: #c0392b; }
+.eb-doc .eb-hint { display: inline-block; margin-top: 3px; font-size: 12px; background: #eef3f8; color: #3a5675; border-radius: 10px; padding: 2px 8px; }
+.eb-doc .eb-only { font-size: 11px; color: #6b7587; border: 1px solid #e2ded5; border-radius: 10px; padding: 1px 6px; margin-left: 6px; font-weight: 600; }
+#ebook.venue .eb-venue-hide { display: none; }
+@media (max-width: 759px) { #ebook .eb-wrap { grid-template-columns: minmax(0, 1fr); } #ebook .eb-toc { display: none; } #ebook .eb-paper { padding: 18px 14px 30px; } }
 /* Schedule 2, 15/12/2026: write the schedule like a Word page (a playground; the real schedule is not changed) */
 #sched2 { max-width: 1240px; }
 #sched2 .s2-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 4px; max-width: 900px; }
@@ -1706,6 +1758,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       <button type="button" id="s-guests" class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>Guests</button>
       <button type="button" id="s-sched"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg>Schedule</button>
       <button type="button" id="s-sched2" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg>Schedule 2</button>
+      <button type="button" id="s-ebook" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 10.5h6"/></svg>Event Book</button>
       <button type="button" id="s-brief" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="M8 11h8M8 15h5"/></svg>Questions <span class="bn" id="s-brief-n" hidden></span></button>
       <button type="button" id="s-budget" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Budget</button>
       <button type="button" id="s-budget2" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Budget (new)</button>
@@ -1786,6 +1839,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   </div>
   <div class="sc" id="sched" hidden></div>
   <div class="s2" id="sched2" hidden></div>
+  <div class="eb" id="ebook" hidden></div>
   <div class="br" id="brief" hidden dir="rtl"></div>
   <div class="bg" id="budget" hidden></div>
   <div class="b2" id="budget2" hidden></div>
@@ -2233,6 +2287,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function show(res, keepView) {
       if (window.KaiLocale) KaiLocale.section(SECT);
       S.guests = res.guests; S.who = res.who; S.admin = res.admin; S.views = res.views || [];
+      S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (S.admin && location.hash === '#event-book' && SECT === 'guests') setTimeout(function () { showSect('ebook'); }, 0); else if (SECT === 'ebook') setTimeout(ebRender, 0);
       // Noam: a way back to all the events (the home-screen app opens the guest list in the same window).
       if (S.admin) { $('toadmin').href = location.pathname.indexOf('/v2/') === 0 ? '/v2/admin' : '/admin'; $('toadmin').hidden = false; }
       S.reminders = res.reminders || {}; S.reminderText = res.reminderText || ''; S.lang = res.lang || 'he';
@@ -4650,6 +4705,131 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     else if (SECT === 'sched' && SC.mode === 'view') schedRender();
   }
 
+  // ----- Event Book, 15/12/2026 (Noam only): one document built by itself from Guests (confirmed guests) and the Schedule.
+  // Only "Notes to the venue" is written by hand (kept in this browser for now). Print / Save as PDF, and Download as Word.
+  var EB = { venue: false };
+  function ebKey() { return 'kai-ebook-notes-' + EVENT; }
+  function ebMins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }
+  function ebHm(v) { v = ((v % 1440) + 1440) % 1440; return scPad(Math.floor(v / 60)) + ':' + scPad(v % 60); }
+  function ebD(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? m[3] + m[2] + m[1] : '9'; }
+  function ebName(g) { return ((g.first || '') + ' ' + (g.last || '')).trim(); }
+  function ebAges(list) { var c = { Adult: 0, Teen: 0, Child: 0, Baby: 0 }; list.forEach(function (g) { c[c[g.age] !== undefined ? g.age : 'Adult']++; }); return c; }
+  function ebAgeTxt(c) { return [c.Adult && c.Adult + (c.Adult > 1 ? ' adults' : ' adult'), c.Teen && c.Teen + (c.Teen > 1 ? ' teens' : ' teen'), c.Child && c.Child + (c.Child > 1 ? ' kids' : ' kid'), c.Baby && c.Baby + (c.Baby > 1 ? ' babies' : ' baby')].filter(Boolean).join(' + '); }
+  function ebTransfers(G, dir) {   // a chosen shuttle (Bus column = its time) is a real transfer; without one, flights close together are grouped and a pickup is suggested
+    var bus = {}, fl = {}, other = {};
+    G.forEach(function (g) {
+      var d = g[dir + 'Date'], t = g[dir + 'Time'], f = g[dir + 'Flight'], b = g[dir + 'Bus'] || '';
+      if (/^\d{1,2}:\d{2}$/.test(b) && d) { var k = d + '|' + b; (bus[k] = bus[k] || { d: d, pickup: b, real: true, fl: {}, list: [] }).list.push(g); if (f) bus[k].fl[f] = t || ''; return; }
+      if (b === 'Taxi' || b === 'Own') { (other[b] = other[b] || []).push(g); return; }
+      if (f && d) { var k2 = d + '|' + f; (fl[k2] = fl[k2] || { d: d, t: t || '', f: f, list: [] }).list.push(g); }
+    });
+    var flights = Object.keys(fl).map(function (k) { return fl[k]; }).sort(function (a, b) { return (ebD(a.d) + a.t).localeCompare(ebD(b.d) + b.t); }), sug = [];
+    flights.forEach(function (x) { var l = sug[sug.length - 1]; if (l && l.d === x.d && x.t && l.t2 && Math.abs(ebMins(x.t) - ebMins(l.t2)) <= 45) { l.fl[x.f] = x.t; l.t2 = x.t; l.list = l.list.concat(x.list); } else { var o = { d: x.d, t1: x.t, t2: x.t, fl: {}, list: x.list.slice() }; o.fl[x.f] = x.t; sug.push(o); } });
+    sug.forEach(function (o) { o.pickup = o.t1 ? (dir === 'arr' ? ebHm(ebMins(o.t2) + 60) : ebHm(ebMins(o.t1) - 180)) : ''; });
+    var real = Object.keys(bus).map(function (k) { return bus[k]; });
+    var all = real.concat(sug).sort(function (a, b) { return (ebD(a.d) + a.pickup).localeCompare(ebD(b.d) + b.pickup); });
+    return { list: all, other: other };
+  }
+  function ebBuild() {
+    var all = live(), G = all.filter(function (g) { return g.status === 'Confirmed'; }), maybe = all.filter(function (g) { return g.status === 'Maybe'; }).length;
+    var W = S.wedding || {}, venue = EB.venue, c = ebAges(G);
+    var arr = ebTransfers(G, 'arr'), dep = ebTransfers(G, 'dep');
+    var rooms = {}; G.forEach(function (g) { if (g.room) (rooms[g.room] = rooms[g.room] || []).push(g); });
+    var rk = Object.keys(rooms).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+    var tabs = {}; G.forEach(function (g) { if (g.table) (tabs[g.table] = tabs[g.table] || []).push(g); });
+    var tk = Object.keys(tabs).sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+    var fls = function (o) { return Object.keys(o.fl).join(' + '); }, tms = function (o) { return Object.keys(o.fl).map(function (k) { return o.fl[k]; }).filter(Boolean).join(' / '); };
+    var M = [
+      ['arrival flight', G.filter(function (g) { return !g.arrFlight && g.arrBus !== 'Own'; })],
+      ['departure flight', G.filter(function (g) { return !g.depFlight && g.depBus !== 'Own'; })],
+      ['arrival shuttle chosen', G.filter(function (g) { return g.arrFlight && !g.arrBus; })],
+      ['room', G.filter(function (g) { return !g.room; })],
+      ['table', tk.length ? G.filter(function (g) { return !g.table; }) : []]
+    ].filter(function (m) { return m[1].length; });
+    var sec = [];
+    var dates = SC.rows.map(function (r) { return r.day; }).filter(Boolean).sort(function (a, b) { return ebD(a).localeCompare(ebD(b)); });
+    sec.push(['eb-summary', 'Event summary', '', '<p class="eb-src">From the event details and the confirmed guests in Guests' + (maybe ? ' (' + maybe + ' “Maybe” not counted)' : '') + '.</p><div class="eb-facts">' +
+      '<div class="eb-fact"><span>Couple</span><b>' + esc(W.couple || $('couple').textContent) + '</b></div>' +
+      '<div class="eb-fact"><span>Dates</span><b>' + esc(dates.length ? dates[0] + (dates[dates.length - 1] !== dates[0] ? ' – ' + dates[dates.length - 1] : '') : fmtDate(W.date)) + '</b><small>Wedding ' + esc(fmtDate(W.date)) + '</small></div>' +
+      (W.place ? '<div class="eb-fact"><span>Place</span><b style="font-size:16px">' + esc(W.place) + '</b></div>' : '') +
+      '<div class="eb-fact"><span>Guests</span><b>' + G.length + '</b><small>' + esc(ebAgeTxt(c)) + '</small></div>' +
+      '<div class="eb-fact"><span>Units</span><b>' + rk.length + '</b><small>' + esc(rk.slice(0, 30).join(', ') + (rk.length > 30 ? '…' : '')) + '</small></div>' +
+      '<div class="eb-fact"><span>Transfers</span><b>' + (arr.list.length + dep.list.length) + '</b><small>' + arr.list.length + ' arrivals · ' + dep.list.length + ' departures</small></div></div>']);
+    sec.push(['eb-check', 'Missing information', M.length ? '<span class="eb-dot">' + M.length + '</span>' : '',
+      '<p class="eb-src">What the book can’t fill in yet. Fix it in <a href="#" data-ebgo="guests">Guests</a> and it disappears.</p>' +
+      (M.length ? M.map(function (m) { var l = m[1]; return '<div class="eb-miss"><b>' + l.length + (l.length > 1 ? ' guests have' : ' guest has') + ' no ' + m[0] + ':</b> ' + l.slice(0, 40).map(function (g) { return esc(ebName(g)); }).join(', ') + (l.length > 40 ? ' and ' + (l.length - 40) + ' more' : '') + '</div>'; }).join('') : '<p class="eb-ok">Everything is filled in.</p>'), 'eb-venue-hide']);
+    var notes = ''; try { notes = localStorage.getItem(ebKey()) || ''; } catch (e) {}
+    sec.push(['eb-notes', 'Notes to the venue', '', '<p class="eb-src eb-venue-hide">The one part you write yourself (kept in this browser for now).</p><div class="eb-notes" id="eb-notes" contenteditable="true" spellcheck="false" data-ph="">' + esc(notes) + '</div>', '', true]);
+    var trTable = function (T, dir) {
+      if (!T.list.length) return '<p class="eb-src">No ' + (dir === 'arr' ? 'arrivals' : 'departures') + ' with a flight or shuttle yet.</p>';
+      return '<div class="eb-tw"><table><thead><tr><th>Date</th><th>Pickup</th><th>Flights</th><th>' + (dir === 'arr' ? 'Lands' : 'Takes off') + '</th><th class="num">Pax</th><th></th><th>From</th><th>To</th></tr></thead><tbody>' +
+        T.list.map(function (x) { return '<tr><td>' + esc(x.d) + '</td><td><b>' + esc(x.pickup) + '</b>' + (x.real ? '' : ' <span class="sug">suggested</span>') + '</td><td>' + esc(fls(x)) + '</td><td>' + esc(tms(x)) + '</td><td class="num"><b>' + x.list.length + '</b></td><td class="sug">' + esc(ebAgeTxt(ebAges(x.list))) + '</td><td>' + (dir === 'arr' ? 'Airport' : esc(W.place || 'Hotel')) + '</td><td>' + (dir === 'arr' ? esc(W.place || 'Hotel') : 'Airport') + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' + Object.keys(T.other).map(function (k) { return '<p class="eb-src">' + (k === 'Taxi' ? 'By taxi' : 'On their own') + ': ' + T.other[k].length + ' guests</p>'; }).join('');
+    };
+    sec.push(['eb-transport', 'Transportation plan', '', '<p class="eb-src">From the Flight and Shuttle columns in Guests. A chosen shuttle is a transfer; for guests without one, flights landing close together are grouped and a pickup is suggested (1 hour after landing, 3 hours before take-off).</p><h3>Arrivals</h3>' + trTable(arr, 'arr') + '<h3>Departures</h3>' + trTable(dep, 'dep')]);
+    var names = function (T, dir) {
+      if (!T.list.length) return '';
+      return '<div class="eb-tw"><table><thead><tr><th>Name</th><th>Age</th><th>Flight</th><th>' + (dir === 'arr' ? 'Lands' : 'Takes off') + '</th>' + (venue ? '' : '<th>Phone</th>') + '</tr></thead><tbody>' +
+        T.list.map(function (x, i) { return '<tr class="grp"><td colspan="' + (venue ? 4 : 5) + '">Transfer ' + (i + 1) + ' · ' + esc(x.d) + ' · pickup ' + esc(x.pickup) + (x.real ? '' : ' (suggested)') + ' · ' + x.list.length + ' guests</td></tr>' +
+          x.list.slice().sort(function (a, b) { return (a.last || '').localeCompare(b.last || ''); }).map(function (g) { return '<tr><td>' + esc(ebName(g)) + '</td><td>' + esc(g.age || '') + '</td><td>' + esc(g[dir + 'Flight'] || '') + '</td><td>' + esc(g[dir + 'Time'] || '') + '</td>' + (venue ? '' : '<td>' + esc(g.phone || '') + '</td>') + '</tr>'; }).join(''); }).join('') + '</tbody></table></div>';
+    };
+    sec.push(['eb-names', 'Transportation by names', '', '<p class="eb-src">Each transfer with its passengers.' + (venue ? ' Phone numbers are left out in the venue version.' : '') + '</p><h3>Arrivals</h3>' + (names(arr, 'arr') || '<p class="eb-src">Nothing yet.</p>') + '<h3>Departures</h3>' + (names(dep, 'dep') || '<p class="eb-src">Nothing yet.</p>')]);
+    sec.push(['eb-rooms', 'Rooming list', '', '<p class="eb-src">By unit, from the Room column in Guests.' + (rk.length ? '' : ' No rooms filled in yet.') + '</p>' + (rk.length ? '<div class="eb-tw"><table><thead><tr><th>Unit</th><th>Guests</th><th class="num">Adults</th><th class="num">Kids</th><th class="num">Babies</th><th>Check-in</th><th>Check-out</th></tr></thead><tbody>' +
+      rk.map(function (k) { var l = rooms[k], a = ebAges(l), ins = l.map(function (g) { return g.checkIn || g.arrDate; }).filter(Boolean).sort(function (x, y) { return ebD(x).localeCompare(ebD(y)); }), outs = l.map(function (g) { return g.checkOut || g.depDate; }).filter(Boolean).sort(function (x, y) { return ebD(y).localeCompare(ebD(x)); });
+        return '<tr><td><b>' + esc(k) + '</b></td><td>' + l.map(function (g) { return esc(ebName(g)); }).join(', ') + '</td><td class="num">' + ((a.Adult + a.Teen) || '') + '</td><td class="num">' + (a.Child || '') + '</td><td class="num">' + (a.Baby || '') + '</td><td>' + esc(ins[0] || '') + '</td><td>' + esc(outs[0] || '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '')]);
+    sec.push(['eb-tables', 'Tables', '', '<p class="eb-src">From the Table column in Guests.' + (tk.length ? '' : ' No tables filled in yet.') + '</p>' + (tk.length ? '<div class="eb-facts">' + tk.map(function (k) { var l = tabs[k], b = ebAges(l).Baby; return '<div class="eb-fact"><span>Table ' + esc(k) + ' · ' + l.length + ' seats' + (b ? ' · ' + b + ' baby chair' + (b > 1 ? 's' : '') : '') + '</span>' + l.map(function (g) { return esc(ebName(g)); }).join('<br>') + '</div>'; }).join('') + '</div>' : '')]);
+    scSort();
+    var byDay = {}, order = []; SC.rows.forEach(function (r) { if (!byDay[r.day]) { byDay[r.day] = []; order.push(r.day); } byDay[r.day].push(r); });
+    var hint = function (r) {
+      var t = ebMins(r.time); if (t === null) return '';
+      var hit = arr.list.filter(function (x) { return x.d === r.day && (Math.abs(ebMins(x.pickup) - t) <= 20 || Object.keys(x.fl).some(function (f) { return x.fl[f] && Math.abs(ebMins(x.fl[f]) - t) <= 15; })); }).map(function (x) { return x.list.length + ' guests arrive · ' + fls(x) + (tms(x) ? ' (lands ' + tms(x) + ')' : '') + ' · pickup ' + x.pickup; })
+        .concat(dep.list.filter(function (x) { return x.d === r.day && Math.abs(ebMins(x.pickup) - t) <= 20; }).map(function (x) { return x.list.length + ' guests leave · ' + fls(x) + ' · pickup ' + x.pickup; }));
+      return hit.length ? '<span class="eb-hint">From Guests: ' + esc(hit.join(' · ')) + '</span>' : '';
+    };
+    sec.push(['eb-schedule', 'Schedule', '', '<p class="eb-src">From <a href="#" data-ebgo="sched">Schedule</a>. Blue notes come from Guests.' + (order.length ? '' : ' No schedule yet.') + '</p>' + order.map(function (d) {
+      return '<div class="eb-dh">' + esc(scName(d)) + '<span>' + esc(d) + '</span></div>' + byDay[d].map(function (r) {
+        var notes = (r.notes || []).filter(function (n) { return n.text; });
+        return '<div class="eb-r' + (r.red ? ' red' : '') + '"><span class="t">' + esc((r.time || '') + (r.until ? '–' + r.until : '')) + '</span><div><div class="w">' + esc(r.what || '') + (r.where ? ' · ' + esc(r.where) : '') + (r.who ? ' (' + esc(r.who) + ')' : '') + (r.couple ? '' : '<span class="eb-only">not on the couple’s schedule</span>') + '</div>' +
+          (notes.length ? '<ul>' + notes.map(function (n) { return '<li' + (n.red ? ' class="red"' : '') + '>' + esc(n.text) + '</li>'; }).join('') + '</ul>' : '') + hint(r) + '</div></div>';
+      }).join('');
+    }).join('')]);
+    return sec;
+  }
+  function ebHtml(sec, forFile) {
+    return sec.filter(function (x) { return !(forFile && (EB.venue && x[4] === 'eb-venue-hide')); }).map(function (x) {
+      var body = x[3]; if (forFile && x[0] === 'eb-notes') { var n = ''; try { n = localStorage.getItem(ebKey()) || ''; } catch (e) {} body = '<div style="white-space:pre-wrap">' + esc(n) + '</div>'; }
+      return '<section id="' + x[0] + '" class="' + (x[4] || '') + '"><h2>' + x[1] + (forFile ? '' : ' <span class="eb-auto' + (x[5] ? ' you' : '') + '">' + (x[5] ? 'you write this' : 'built automatically') + '</span>') + '</h2>' + body + '</section>';
+    }).join('');
+  }
+  function ebFile() {   // the book as a standalone document (for print and Word)
+    var css = [].map.call(document.querySelectorAll('style'), function (st) { return st.textContent; }).join('\n').split('\n').filter(function (l) { return /^\.eb-doc/.test(l.trim()); }).join('\n');
+    var title = (S.wedding && S.wedding.couple || $('couple').textContent) + ' – Event Book' + (EB.venue ? ' (venue)' : '');
+    return { title: title, html: '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;color:#2F3E55;margin:24px}h1{font-size:24px;margin:0 0 16px}' + css + ' .eb-src,.eb-hint,.sug{display:none}@media print{section{break-inside:auto}tr,.eb-r{break-inside:avoid}}</style></head><body class="eb-doc"><h1>' + esc(title) + '</h1>' + ebHtml(ebBuild(), true).replace(/<a [^>]*>([^<]*)<\/a>/g, '$1') + '</body></html>' };
+  }
+  function ebRender() {
+    var box = $('ebook');
+    if (!box.dataset.b) {
+      box.dataset.b = 1;
+      box.innerHTML = '<div class="eb-top"><h1>Event Book</h1><span class="eb-new">new</span><span class="grow"></span>' +
+        '<div class="eb-seg" id="eb-ver"><button type="button" class="on" data-v="full">Full book</button><button type="button" data-v="venue">For the venue</button></div>' +
+        '<button type="button" class="eb-btn" id="eb-print">Print / Save as PDF</button><button type="button" class="eb-btn dark" id="eb-word">Download as Word</button></div>' +
+        '<p class="eb-note">Built by itself from this event’s confirmed guests and its schedule. Change something in Guests or Schedule and the book follows. Only you see this tab.</p>' +
+        '<div class="eb-wrap"><nav class="eb-toc" id="eb-toc"></nav><article class="eb-paper eb-doc" id="eb-doc"></article></div>';
+      $('eb-ver').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x === b); }); EB.venue = b.dataset.v === 'venue'; box.classList.toggle('venue', EB.venue); ebRender(); });
+      $('eb-print').addEventListener('click', function () { var f = ebFile(), w = window.open('', '_blank'); if (!w) { toast('The browser blocked the print window. Allow pop-ups for this site and try again.'); return; } w.document.open(); w.document.write(f.html); w.document.close(); setTimeout(function () { w.focus(); w.print(); }, 300); });
+      $('eb-word').addEventListener('click', function () { var f = ebFile(), blob = new Blob(['﻿' + f.html], { type: 'application/msword' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.title.replace(/[\\\/:*?"<>|]/g, '') + '.doc'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
+      box.addEventListener('click', function (e) {
+        var go = e.target.closest('[data-ebgo]'); if (go) { e.preventDefault(); showSect(go.dataset.ebgo); return; }
+        var t = e.target.closest('[data-ebto]'); if (t) { e.preventDefault(); var el = $(t.dataset.ebto); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+      box.addEventListener('input', function (e) { if (e.target.id === 'eb-notes') { try { localStorage.setItem(ebKey(), e.target.innerText); } catch (x) {} } });
+      box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && e.target.id === 'eb-notes') e.preventDefault(); });   // the shared Esc would undo the notes
+    }
+    if (document.activeElement && document.activeElement.id === 'eb-notes') return;   // don't redraw while typing the notes
+    var sec = ebBuild();
+    $('eb-doc').innerHTML = ebHtml(sec, false);
+    $('eb-toc').innerHTML = sec.map(function (x) { return '<a href="#" data-ebto="' + x[0] + '" class="' + (x[4] || '') + '">' + x[1] + x[2] + '</a>'; }).join('');
+  }
   // ----- Schedule 2, 15/12/2026: write the schedule like a Word page. A playground for Noam: it starts from the real schedule,
   // keeps its own draft in this browser, and never changes the real schedule. "See as the couple" swaps the page for the couple's view.
   // Keys work as in Word: Ctrl+Z / Ctrl+Y undo and redo (the page keeps its own history), Tab / Shift+Tab make a line a detail or not.
@@ -4815,14 +4995,15 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (SECT === 'budget' && name !== 'budget') bgFlush();
     SECT = name; if (window.KaiLocale) KaiLocale.section(name);
     document.body.classList.toggle('in-sched', name !== 'guests');
-    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget'; $('budget2').hidden = name !== 'budget2'; $('sched2').hidden = name !== 'sched2';
+    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget'; $('budget2').hidden = name !== 'budget2'; $('sched2').hidden = name !== 'sched2'; $('ebook').hidden = name !== 'ebook';
     ['home', 'more'].forEach(function (k) { var el = $('km-' + k); if (el) el.hidden = name !== k; });   // Demo phone app only
-    ['guests', 'sched', 'sched2', 'brief', 'budget', 'budget2'].forEach(function (k) { $('s-' + k).classList.toggle('on', name === k); });
-    try { history.replaceState(null, '', name === 'sched' ? '#schedule' : name === 'brief' ? '#questions' : name === 'budget' ? '#budget' : name === 'budget2' ? '#budget-new' : name === 'sched2' ? '#schedule-2' : location.pathname + location.search); } catch (e) {}
+    ['guests', 'sched', 'sched2', 'ebook', 'brief', 'budget', 'budget2'].forEach(function (k) { $('s-' + k).classList.toggle('on', name === k); });
+    try { history.replaceState(null, '', name === 'sched' ? '#schedule' : name === 'brief' ? '#questions' : name === 'budget' ? '#budget' : name === 'budget2' ? '#budget-new' : name === 'sched2' ? '#schedule-2' : name === 'ebook' ? '#event-book' : location.pathname + location.search); } catch (e) {}
     if (window.KaiTasks) KaiTasks.setSection(name);
     if (name === 'budget') bgRender();
     if (name === 'budget2') b2Render();
     if (name === 'sched2') s2Render();
+    if (name === 'ebook') ebRender();
     if (name === 'sched') { schedRender(); try { localStorage.setItem('kai-onb-sched-' + EVENT, '1'); } catch (e) {} }
     if (name === 'brief') { BR.edit = false; briefRender(); }
     if (window.KaiApp) KaiApp.onSect(name);
@@ -4842,6 +5023,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   $('s-budget').addEventListener('click', function () { showSect('budget'); });
   $('s-budget2').addEventListener('click', function () { showSect('budget2'); });
   $('s-sched2').addEventListener('click', function () { showSect('sched2'); });
+  $('s-ebook').addEventListener('click', function () { showSect('ebook'); });
   // ---------- Budget (only for events where Noam turned it on) ----------
   // Noam edits; the couple sees it read-only, without his notes. Quantities can follow the confirmed guests.
   var BG = { on: false, data: null, open: {}, timer: null, dirty: false, saving: false };
