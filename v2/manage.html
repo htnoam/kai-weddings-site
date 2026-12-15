@@ -4712,6 +4712,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function ebMins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }
   function ebHm(v) { v = ((v % 1440) + 1440) % 1440; return scPad(Math.floor(v / 60)) + ':' + scPad(v % 60); }
   function ebD(d) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d || ''); return m ? m[3] + m[2] + m[1] : '9'; }
+  function ebDmy(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (d || ''); }
   function ebName(g) { return ((g.first || '') + ' ' + (g.last || '')).trim(); }
   function ebAges(list) { var c = { Adult: 0, Teen: 0, Child: 0, Baby: 0 }; list.forEach(function (g) { c[c[g.age] !== undefined ? g.age : 'Adult']++; }); return c; }
   function ebAgeTxt(c) { return [c.Adult && c.Adult + (c.Adult > 1 ? ' adults' : ' adult'), c.Teen && c.Teen + (c.Teen > 1 ? ' teens' : ' teen'), c.Child && c.Child + (c.Child > 1 ? ' kids' : ' kid'), c.Baby && c.Baby + (c.Baby > 1 ? ' babies' : ' baby')].filter(Boolean).join(' + '); }
@@ -4750,7 +4751,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var dates = SC.rows.map(function (r) { return r.day; }).filter(Boolean).sort(function (a, b) { return ebD(a).localeCompare(ebD(b)); });
     sec.push(['eb-summary', 'Event summary', '', '<p class="eb-src">From the event details and the confirmed guests in Guests' + (maybe ? ' (' + maybe + ' “Maybe” not counted)' : '') + '.</p><div class="eb-facts">' +
       '<div class="eb-fact"><span>Couple</span><b>' + esc(W.couple || $('couple').textContent) + '</b></div>' +
-      '<div class="eb-fact"><span>Dates</span><b>' + esc(dates.length ? dates[0] + (dates[dates.length - 1] !== dates[0] ? ' – ' + dates[dates.length - 1] : '') : fmtDate(W.date)) + '</b><small>Wedding ' + esc(fmtDate(W.date)) + '</small></div>' +
+      '<div class="eb-fact"><span>Dates</span><b>' + esc(dates.length ? dates[0] + (dates[dates.length - 1] !== dates[0] ? ' – ' + dates[dates.length - 1] : '') : ebDmy(W.date)) + '</b><small>Wedding ' + esc(ebDmy(W.date)) + '</small></div>' +
       (W.place ? '<div class="eb-fact"><span>Place</span><b style="font-size:16px">' + esc(W.place) + '</b></div>' : '') +
       '<div class="eb-fact"><span>Guests</span><b>' + G.length + '</b><small>' + esc(ebAgeTxt(c)) + '</small></div>' +
       '<div class="eb-fact"><span>Units</span><b>' + rk.length + '</b><small>' + esc(rk.slice(0, 30).join(', ') + (rk.length > 30 ? '…' : '')) + '</small></div>' +
