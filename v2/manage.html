@@ -765,14 +765,44 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 #vendors .vd-paste { background: #fff; border: 1px solid #e2ded5; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
 #vendors .vd-paste textarea { width: 100%; min-height: 140px; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 1px solid #e2ded5; border-radius: 6px; padding: 8px; }
 #vendors .vd-paste p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
-#vendors .vd-cards { display: none; flex-direction: column; gap: 10px; }
-#vendors .vd-card { background: #fff; border: 1px solid #e2ded5; border-radius: 10px; padding: 12px 14px; }
-#vendors .vd-card .vd-cat { font-size: 12px; color: var(--muted); font-weight: 600; }
-#vendors .vd-card b { display: block; font-size: 17px; }
-#vendors .vd-card .vd-meta { font-size: 14px; color: #2F3E55; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
-#vendors .vd-card .vd-av { font-size: 14px; color: var(--muted); margin: 2px 0 8px; }
-#vendors .vd-card label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; }
-#vendors .vd-card select, #vendors .vd-card textarea { width: 100%; font: 16px 'Assistant', sans-serif; border: 1px solid #e2ded5; border-radius: 8px; padding: 8px; background: #fff; }
+#vendors .vd-cards { display: none; flex-direction: column; }
+#vendors .vd-chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: var(--bg, #F1EFEA); padding: 4px 0 10px; margin: 0 -2px; }
+#vendors .vd-chips button { flex: none; min-height: 38px; padding: 0 13px; border: 1px solid #e2ded5; background: #fff; border-radius: 19px; font: 600 14px 'Assistant', sans-serif; color: #2F3E55; }
+#vendors .vd-chips button.on { background: #2F3E55; color: #fff; border-color: #2F3E55; }
+#vendors .vd-chips small { font-weight: 400; opacity: .7; margin-left: 3px; }
+#vendors .vd-list { background: #fff; border: 1px solid #e2ded5; border-radius: 12px; overflow: hidden; }
+#vendors .vd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #eeeae2; padding: 12px 14px; font: inherit; color: #2F3E55; min-height: 56px; }
+#vendors .vd-row:first-child { border-top: 0; }
+#vendors .vd-row b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#vendors .vd-row .vd-pr { font-size: 14px; font-weight: 600; white-space: nowrap; text-align: right; }
+#vendors .vd-row .vd-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+#vendors .vd-st { border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 700; }
+#vendors .vd-st-ok { background: #e3f4ea; color: #1a7f45; }
+#vendors .vd-st-q { background: #e8eef6; color: #3a5675; }
+#vendors .vd-st-wait { background: #fff6e0; color: #8a5a00; }
+#vendors .vd-st-no { background: #eeece8; color: #6b7587; }
+#vendors .vd-more { margin: 12px auto 4px; display: block; min-height: 40px; padding: 0 16px; border: 1px solid #e2ded5; background: #fff; border-radius: 20px; font: 600 14px 'Assistant', sans-serif; color: #2F3E55; }
+.vd-scrim { position: fixed; inset: 0; background: rgba(20, 28, 40, .45); z-index: 65; }
+.vd-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 66; background: #fff; border-radius: 16px 16px 0 0; max-height: 88vh; overflow: auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); color: #2F3E55; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.vd-sheet .vd-grab { width: 40px; height: 4px; border-radius: 2px; background: #ddd8cf; margin: 4px auto 10px; }
+.vd-sheet .vd-shead { display: flex; align-items: flex-start; gap: 10px; }
+.vd-sheet .vd-shead div { flex: 1; }
+.vd-sheet .vd-shead small { display: block; color: #6b7587; font-weight: 600; font-size: 13px; }
+.vd-sheet .vd-shead b { display: block; font-size: 20px; line-height: 1.25; }
+.vd-sheet .vd-x { min-width: 40px; min-height: 40px; border: 0; background: #f3f1ec; border-radius: 20px; font-size: 20px; color: #2F3E55; }
+.vd-sheet .vd-price { font-size: 16px; font-weight: 700; margin: 8px 0 2px; }
+.vd-sheet .vd-avail { font-size: 15px; color: #2F3E55; margin: 4px 0 12px; line-height: 1.45; }
+.vd-sheet .vd-acts { display: flex; gap: 8px; margin: 0 0 16px; }
+.vd-sheet .vd-acts a { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #e2ded5; font-weight: 700; font-size: 15px; color: #2F3E55; text-decoration: none; }
+.vd-sheet .vd-acts a.wa { background: #25D366; border-color: #25D366; color: #fff; }
+.vd-sheet h4 { margin: 0 0 6px; font-size: 13px; color: #6b7587; }
+.vd-sheet .vd-fbs { display: flex; gap: 8px; margin-bottom: 14px; }
+.vd-sheet .vd-fbs button { flex: 1; min-height: 46px; border-radius: 10px; border: 1px solid #e2ded5; background: #fff; font: 700 15px 'Assistant', sans-serif; color: #2F3E55; }
+.vd-sheet .vd-fbs button.on.Yes { background: #1a7f45; border-color: #1a7f45; color: #fff; }
+.vd-sheet .vd-fbs button.on.Maybe { background: #c58a14; border-color: #c58a14; color: #fff; }
+.vd-sheet .vd-fbs button.on.No { background: #c0392b; border-color: #c0392b; color: #fff; }
+.vd-sheet textarea { width: 100%; min-height: 84px; font: 16px 'Assistant', sans-serif; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px; }
+.vd-sheet .vd-saved { font-size: 13px; color: #1a7f45; min-height: 18px; margin-top: 4px; }
 @media (max-width: 759px) { #vendors .vd-cards { display: flex; } #vendors .vd-grid, #vendors .vd-desk { display: none !important; } }
 /* Event Book, 15/12/2026: one document built from Guests + Schedule (Noam only) */
 #ebook { max-width: none; }
@@ -4736,7 +4766,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
 
   // ----- Vendors, 17/12/2026: the event's recommended vendors (server table event_vendors, switched on per event with settings.Vendors = 'on').
   // Desktop: the shared table (KaiTable). Phone: cards. The planner edits everything; the couple fills Feedback and Client note (the server enforces it).
-  var VD = { tried: false, on: false, rows: [], admin: false, g: null, mq: window.matchMedia ? window.matchMedia('(max-width:759px)') : null };
+  var VD = { tried: false, on: false, rows: [], admin: false, g: null, cat: '', showNo: false, open: null, mq: window.matchMedia ? window.matchMedia('(max-width:759px)') : null };
   var VD_FB = { '': '—', Yes: 'Yes', Maybe: 'Maybe', No: 'No' };
   var VD_COLS = [['category', 'Category'], ['vendor', 'Vendor'], ['phone', 'Phone'], ['instagram', 'Instagram'], ['price', 'Price range'], ['availability', 'Availability'], ['feedback', 'Feedback'], ['client_note', 'Client note']];
   function vdApi(action, v) { return KAI.ready().then(function () { return KAI.sb.rpc('kai_vendors', { p_slug: EVENT, p_action: action, p_vendor: v || {} }); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
@@ -4807,19 +4837,64 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     });
     return VD.g;
   }
+  function vdStatus(t) {   // a short coloured label read from the Availability text
+    t = String(t || '').toLowerCase();
+    if (/not available|unavailable|not on whatsapp/.test(t)) return ['no', 'Not available'];
+    if (/booked|confirmed/.test(t)) return ['ok', 'Booked'];
+    if (/\bavailable\b/.test(t)) return ['ok', 'Available'];
+    if (/price provided|quote received|quote sent|price list/.test(t)) return ['q', 'Quote received'];
+    if (/pending|waiting|awaiting|checking|messaged|contacted|auto-reply/.test(t)) return ['wait', 'Waiting'];
+    return null;
+  }
   function vdCards() {
-    $('vd-cards').innerHTML = VD.rows.length ? VD.rows.map(function (r) {
-      return '<div class="vd-card" data-id="' + esc(r.id) + '"><div class="vd-cat">' + esc(r.category) + '</div><b>' + esc(r.vendor) + '</b>' +
-        '<div class="vd-meta">' + (r.phone ? '<a class="vd-link" href="tel:' + esc(r.phone.replace(/[^\d+]/g, '')) + '">' + esc(r.phone) + '</a>' : '') + vdInsta(r.instagram) + (r.price ? '<span>' + esc(r.price) + '</span>' : '') + '</div>' +
-        (r.availability ? '<div class="vd-av">' + esc(r.availability) + '</div>' : '') +
-        '<label>Feedback<select data-k="feedback">' + Object.keys(VD_FB).map(function (k) { return '<option value="' + k + '"' + (r.feedback === k ? ' selected' : '') + '>' + VD_FB[k] + '</option>'; }).join('') + '</select></label>' +
-        '<label>Client note<textarea data-k="client_note" rows="2">' + esc(r.client_note) + '</textarea></label></div>';
-    }).join('') : '<p class="vd-note">No vendors yet.</p>';
+    var cats = [], n = {}; VD.rows.forEach(function (r) { var c = r.category || 'Other'; if (!n[c]) { n[c] = 0; cats.push(c); } n[c]++; });
+    if (VD.cat && !n[VD.cat]) VD.cat = '';
+    var inCat = VD.rows.filter(function (r) { return !VD.cat || (r.category || 'Other') === VD.cat; });
+    var isNo = function (r) { var st = vdStatus(r.availability); return st && st[0] === 'no'; };
+    var hiddenN = inCat.filter(isNo).length, shown = VD.showNo ? inCat : inCat.filter(function (r) { return !isNo(r); });
+    var chip = function (k, label, num) { return '<button type="button" data-vcat="' + esc(k) + '" class="' + (VD.cat === k ? 'on' : '') + '">' + esc(label) + '<small>' + num + '</small></button>'; };
+    $('vd-cards').innerHTML = (VD.rows.length ? '<div class="vd-chips">' + chip('', 'All', VD.rows.length) + cats.map(function (c) { return chip(c, c, n[c]); }).join('') + '</div>' : '') +
+      (shown.length ? '<div class="vd-list">' + shown.map(function (r) {
+        var st = vdStatus(r.availability);
+        return '<button type="button" class="vd-row" data-vid="' + esc(r.id) + '"><b>' + esc(r.vendor || '—') + '</b><span class="vd-pr">' + esc(r.price) + '</span><span class="vd-sub">' +
+          (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : '') + vdFb(r.feedback) + (VD.cat ? '' : '<span>' + esc(r.category) + '</span>') + (r.client_note ? '<span>· note</span>' : '') + '</span></button>';
+      }).join('') + '</div>' : '<p class="vd-note">' + (VD.rows.length ? 'No vendors to show here.' : 'No vendors yet.') + '</p>') +
+      (hiddenN ? '<button type="button" class="vd-more" data-vno="1">' + (VD.showNo ? 'Hide the ' + hiddenN + ' not available' : 'Show ' + hiddenN + ' not available') + '</button>' : '');
+  }
+  function vdSheet(id) {
+    var old = document.querySelector('.vd-sheet'); if (old) { old.remove(); document.querySelector('.vd-scrim').remove(); }
+    var r = id && vdById(id); if (!r) { VD.open = null; return; }
+    VD.open = id;
+    var st = vdStatus(r.availability), d = String(r.phone || '').replace(/[^\d+]/g, ''), wa = d.replace(/^\+/, '').replace(/^0/, '972');
+    var ig = /^https?:\/\//i.test(r.instagram || '') ? r.instagram : '';
+    var scrim = document.createElement('div'); scrim.className = 'vd-scrim';
+    var sh = document.createElement('div'); sh.className = 'vd-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', r.vendor || 'Vendor');
+    sh.innerHTML = '<div class="vd-grab"></div><div class="vd-shead"><div><small>' + esc(r.category) + '</small><b>' + esc(r.vendor) + '</b></div><button type="button" class="vd-x" aria-label="Close">×</button></div>' +
+      (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') +
+      (r.availability ? '<div class="vd-avail">' + (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span> ' : '') + esc(r.availability) + '</div>' : '') +
+      '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' +
+      '<h4>Feedback</h4><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
+      '<h4>Client note</h4><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div>';
+    document.body.appendChild(scrim); document.body.appendChild(sh);
+    var close = function () { vdSaveNote(r); vdSheet(null); vdCards(); };
+    scrim.addEventListener('click', close); sh.querySelector('.vd-x').addEventListener('click', close);
+    sh.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
+    sh.querySelector('.vd-fbs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fb]'); if (!b) return; var before = r.feedback; r.feedback = r.feedback === b.dataset.fb ? '' : b.dataset.fb;
+      [].forEach.call(this.children, function (x) { x.classList.toggle('on', x.dataset.fb === r.feedback); });
+      vdSave(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.feedback = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
+    });
+    $('vd-note').addEventListener('change', function () { vdSaveNote(r); });
+  }
+  function vdSaveNote(r) {
+    var el = $('vd-note'); if (!el || el.value === (r.client_note || '')) return;
+    var before = r.client_note; r.client_note = el.value;
+    vdSave(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; vdCards(); }).catch(function (er) { r.client_note = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
   }
   function vdDraw() {
     if (!$('vd-grid')) return;
     $('vd-count').textContent = VD.rows.length + (VD.rows.length === 1 ? ' vendor' : ' vendors');
-    if (VD.mq && VD.mq.matches) { if (!$('vd-cards').contains(document.activeElement)) vdCards(); return; }
+    if (VD.mq && VD.mq.matches) { if (!VD.open) vdCards(); return; }
     var g = vdGrid(); if (g) { $('vd-grid').replaceChildren(); g.draw(VD.rows.slice()); }
   }
   function vdRender() {
@@ -4840,10 +4915,10 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
         $('vd-pastebox').addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); $('vd-pastecancel').click(); } });
         $('vd-pastego').addEventListener('click', function () { var rows = vdPasteRows($('vd-pastebox').value); if (!rows.length) { $('vd-pasteinfo').textContent = 'Nothing to add. Paste rows copied from Excel.'; return; } this.disabled = true; var b = this; vdAdd(rows).then(function () { b.disabled = false; $('vd-pastecancel').click(); toast('Added ' + rows.length + ' vendors'); }); });
       }
-      $('vd-cards').addEventListener('change', function (e) {
-        var el = e.target, card = el.closest('.vd-card'); if (!el.dataset.k || !card) return; var r = vdById(card.dataset.id); if (!r) return;
-        var before = r[el.dataset.k]; r[el.dataset.k] = el.value; $('vd-err').textContent = '';
-        vdSave(r).catch(function (er) { r[el.dataset.k] = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
+      $('vd-cards').addEventListener('click', function (e) {
+        var c = e.target.closest('[data-vcat]'); if (c) { VD.cat = c.dataset.vcat; vdCards(); return; }
+        if (e.target.closest('[data-vno]')) { VD.showNo = !VD.showNo; vdCards(); return; }
+        var r = e.target.closest('[data-vid]'); if (r) vdSheet(r.dataset.vid);
       });
       if (VD.mq && VD.mq.addEventListener) VD.mq.addEventListener('change', function () { if (SECT === 'vendors') vdDraw(); });
     }
@@ -5140,7 +5215,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (SECT === 'budget' && name !== 'budget') bgFlush();
     SECT = name; if (window.KaiLocale) KaiLocale.section(name);
     document.body.classList.toggle('in-sched', name !== 'guests');
-    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget'; $('budget2').hidden = name !== 'budget2'; $('sched2').hidden = name !== 'sched2'; $('ebook').hidden = name !== 'ebook'; $('vendors').hidden = name !== 'vendors';
+    $('sched').hidden = name !== 'sched'; $('brief').hidden = name !== 'brief'; $('budget').hidden = name !== 'budget'; $('budget2').hidden = name !== 'budget2'; $('sched2').hidden = name !== 'sched2'; $('ebook').hidden = name !== 'ebook'; $('vendors').hidden = name !== 'vendors'; if (name !== 'vendors' && VD.open) vdSheet(null);
     ['home', 'more'].forEach(function (k) { var el = $('km-' + k); if (el) el.hidden = name !== k; });   // Demo phone app only
     ['guests', 'sched', 'sched2', 'ebook', 'vendors', 'brief', 'budget', 'budget2'].forEach(function (k) { $('s-' + k).classList.toggle('on', name === k); });
     try { history.replaceState(null, '', name === 'sched' ? '#schedule' : name === 'brief' ? '#questions' : name === 'budget' ? '#budget' : name === 'budget2' ? '#budget-new' : name === 'sched2' ? '#schedule-2' : name === 'ebook' ? '#event-book' : name === 'vendors' ? '#vendors' : location.pathname + location.search); } catch (e) {}
