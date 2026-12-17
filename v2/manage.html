@@ -4820,7 +4820,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (!$('vd-grid')) return;
     $('vd-count').textContent = VD.rows.length + (VD.rows.length === 1 ? ' vendor' : ' vendors');
     if (VD.mq && VD.mq.matches) { if (!$('vd-cards').contains(document.activeElement)) vdCards(); return; }
-    var g = vdGrid(); if (g) g.draw();
+    var g = vdGrid(); if (g) { $('vd-grid').replaceChildren(); g.draw(VD.rows.slice()); }
   }
   function vdRender() {
     var box = $('vendors');
