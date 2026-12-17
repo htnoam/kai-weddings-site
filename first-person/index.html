@@ -12,12 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Frank+Ruhl+Libre:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* Built on the KAI Events "Champagne & Cream" design system (mockup 11):
-   white ground, cream alt bands, champagne-gold accent, Frank Ruhl Libre headings,
-   Assistant body, Cormorant logotype, centred gold eyebrows, pill buttons, 8px photo radius. */
+/* Original First Person layout; presentation colors: royal blue, charcoal, white and red. */
 :root{
-  --bg:#ffffff; --alt:#f0ede4; --text:#5a5650; --head:#424242; --acc:#ceae7d; --acc-d:#b8955f;
-  --line:#d9cfbe; --dark:#34302b;
+  --bg:#ffffff; --alt:#edf1f7; --text:#424750; --head:#222528; --acc:#1948ff; --acc-d:#103bd6;
+  --line:#cdd5e3; --dark:#222528;
   --serif:"Frank Ruhl Libre",Georgia,serif; --sans:"Assistant",system-ui,sans-serif; --logo:"Cormorant Garamond",Georgia,serif;
   --max:1180px; --pad:clamp(20px,5vw,40px); --sec:clamp(48px,7vw,96px);
   color-scheme:light;
@@ -47,10 +45,10 @@ h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--head);color:#fff;padding:10px 14px;z-index:100}.skip:focus{top:12px}
 
 /* Responsive culinary photography */
-.ph{position:relative;overflow:hidden;border-radius:8px;background:#ebe4d6;color:rgba(184,149,95,.55);margin:0}
+.ph{position:relative;overflow:hidden;border-radius:8px;background:#e4eaf2;color:rgba(25,72,255,.55);margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r34{aspect-ratio:3/4}
-.ph figcaption{position:absolute;inset-block-end:10px;inset-inline-start:12px;font-size:12px;color:#8d826f}
+.ph figcaption{position:absolute;inset-block-end:10px;inset-inline-start:12px;font-size:12px;color:#5c6675}
 .r32{aspect-ratio:3/2}.r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}
 
 /* Header — white, thin champagne rule */
@@ -69,18 +67,18 @@ h2{font-size:clamp(28px,3vw,40px);line-height:1.25}
   .mbtn{display:block;order:-1}
   .nav{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:4px var(--pad) 24px;box-shadow:0 1px 0 var(--line);display:none}
   .nav.open{display:flex}.nav ul{flex-direction:column;gap:0}
-  .nav ul a{display:block;padding:14px 0;font-size:18px;border-block-end:1px solid #eee6d8}
+  .nav ul a{display:block;padding:14px 0;font-size:18px;border-block-end:1px solid #dce2ec}
   .nav .btn{margin-top:20px;min-height:48px}
 }
 
 /* Hero — full-bleed photo, centred text, two pill buttons */
 .hero{position:relative;min-height:min(84svh,720px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:var(--dark)}
-.hero .ph{display:block;position:absolute;inset:0;border-radius:0;background:var(--dark);color:rgba(206,174,125,.38)}
+.hero .ph{display:block;position:absolute;inset:0;border-radius:0;background:var(--dark);color:rgba(25,72,255,.38)}
 .hero .ph img{object-position:center 52%}
 .hero .ph::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
 .hero .ph figcaption{z-index:2;color:rgba(255,255,255,.55)}
 .hero .in{position:relative;z-index:2;padding:80px var(--pad)}
-.hero .eb{color:#e7d3b1}
+.hero .eb{color:#c4d2ff}
 .hero h1{color:#fff;font-size:clamp(32px,4.2vw,54px);line-height:1.2;max-width:14em;margin-inline:auto}
 .hero .sub{margin:18px auto 0;max-width:30em;font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.9)}
 .hero .meta{margin-block-start:14px;font-size:15px;letter-spacing:.08em;color:rgba(255,255,255,.8)}
@@ -125,11 +123,11 @@ details[open]>summary .pm::after{transform:rotate(0)}
 /* Included + FAQ side by side */
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
 .inc{list-style:none;margin:20px 0 0;padding:0;columns:2;column-gap:28px}
-.inc li{padding-block:11px;border-block-end:1px solid #eee6d8;break-inside:avoid;font-weight:400;color:var(--head)}
+.inc li{padding-block:11px;border-block-end:1px solid #dce2ec;break-inside:avoid;font-weight:400;color:var(--head)}
 .inc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-inline-end:12px;vertical-align:2px}
 .ex{margin-block-start:16px;font-size:15px}
 .qa{margin-block-start:14px}
-.qa details{border-block-end:1px solid #eee6d8}
+.qa details{border-block-end:1px solid #dce2ec}
 .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:15px;font-weight:400;color:var(--head)}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary .pm{flex:none}
@@ -145,8 +143,8 @@ details[open]>summary .pm::after{transform:rotate(0)}
 .f label{display:block;font-size:14px;font-weight:400;color:var(--head);margin:0 14px 6px}
 .f input,.f select{width:100%;height:48px;border:1px solid var(--line);border-radius:24px;background:#fff;padding:0 18px;font:300 16px var(--sans);color:var(--text)}
 .f input:focus,.f select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.f input[aria-invalid=true]{border-color:#a5533c}
-.err{display:block;font-size:13px;color:#a5533c;margin:5px 14px 0}
+.f input[aria-invalid=true]{border-color:#b4192d}
+.err{display:block;font-size:13px;color:#b4192d;margin:5px 14px 0}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;margin:6px 4px 10px;cursor:pointer;text-align:start}
 .chk input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--acc-d)}
 .form .btn{width:100%;margin-top:10px;min-height:50px;font-size:16px}
@@ -161,7 +159,7 @@ details[open]>summary .pm::after{transform:rotate(0)}
 .ft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-block:18px 24px}
 .ft a{text-decoration:none}.ft a:hover{color:var(--acc-d)}
 .ft small{display:block;font-size:13px;border-block-start:1px solid var(--line);padding-block-start:18px}
-.pv{position:fixed;inset-block-end:14px;inset-inline-start:14px;z-index:60;background:rgba(52,48,43,.9);color:#fff;font-size:12px;padding:6px 12px;border-radius:4px}
+.pv{position:fixed;inset-block-end:14px;inset-inline-start:14px;z-index:60;background:rgba(34,37,40,.9);color:#fff;font-size:12px;padding:6px 12px;border-radius:4px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
@@ -179,6 +177,18 @@ details[open]>summary .pm::after{transform:rotate(0)}
 .reg-status{margin:18px auto 0;font-size:15px;max-width:36em}
 @media(max-width:760px){.mentors{grid-template-columns:1fr;gap:40px}.venue-grid{grid-template-columns:1fr 1fr}.schedule{padding-inline:0}.schedule li{grid-template-columns:90px 1fr;gap:12px}}
 @media(max-width:420px){.venue-grid{grid-template-columns:1fr}.schedule li{grid-template-columns:1fr;gap:0}.nav ul a{font-size:17px}}
+
+/* Color-only presentation palette overrides. */
+.hd{background:var(--dark);box-shadow:0 1px 0 #b4192d}
+.hd .logo,.hd .nav ul a,.hd .mbtn{color:#fff}
+#mentors,#register,.ft{background:var(--dark);color:#eef1f7}
+#mentors h2,#mentors h3,#register h2,#register h3,#register .f label,.ft .logo{color:#fff}
+#mentors .eb,#register .eb{color:#a9bfff}
+#register .f input,#register .f select{color:var(--text)}
+#register .err{color:#ffb6c0}
+#register a:not(.btn),.ft nav a{color:#d7e1ff}
+.ft small{border-color:#515966}
+@media(max-width:900px){.hd .nav{background:var(--dark)}.hd .nav ul a{border-color:#515966}}
 </style></head><body><a class="skip" href="#main">דלגו לתוכן</a>
 <header class="hd"><div class="wrap">
 <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="nav" aria-label="תפריט"><span aria-hidden="true"></span></button>
