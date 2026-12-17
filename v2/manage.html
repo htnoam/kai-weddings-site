@@ -793,9 +793,12 @@ body.km-app #vendors .vd-top h1 { font: 700 34px/1.12 var(--sans) !important; le
 #vd-sheet .vd-fbs { display: flex; background: #E9E5DD; border-radius: 9px; padding: 3px; }
 #vd-sheet .vd-fbs button { flex: 1; min-height: 40px; border: 0; border-radius: 7px; background: transparent; font: 600 15px var(--sans, 'Assistant', sans-serif); color: var(--muted); }
 #vd-sheet .vd-fbs button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-#vd-sheet .vd-fbs button.on.Yes { color: #1A7F45; }
-#vd-sheet .vd-fbs button.on.Maybe { color: #8A5A00; }
-#vd-sheet .vd-fbs button.on.No { color: #C0392B; }
+#vd-sheet .vd-fbs button.on.Yes { background: #1A7F45; color: #fff; }
+#vd-sheet .vd-fbs button.on.Maybe { background: #C58A14; color: #fff; }
+#vd-sheet .vd-fbs button.on.No { background: #C0392B; color: #fff; }
+#vd-sheet .vd-edit input, #vd-sheet .vd-edit textarea { width: 100%; font: 16px var(--sans, 'Assistant', sans-serif); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; }
+#vd-sheet .vd-edit textarea { min-height: 70px; }
+#vd-sheet .vd-edit label { display: block; font-size: 13px; color: var(--soft); margin-bottom: 3px; }
 #vd-sheet textarea { width: 100%; min-height: 84px; font: 16px var(--sans, 'Assistant', sans-serif); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 #vd-sheet .vd-saved { font-size: 13px; color: #1A7F45; min-height: 18px; margin-top: 4px; }
 @media (max-width: 759px) { #vendors .vd-cards { display: flex; } #vendors .vd-grid, #vendors .vd-desk { display: none !important; } }
@@ -4832,6 +4835,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     });
     return VD.g;
   }
+  function vdQ(r) { var p = (VD.chain || Promise.resolve()).catch(function () {}).then(function () { return vdSave(r); }); VD.chain = p; return p; }   // the phone card's saves, one after another
   function vdStatus(t) {   // a short coloured label read from the Availability text
     t = String(t || '').toLowerCase();
     if (/not available|unavailable|not on whatsapp/.test(t)) return ['no', 'Not available'];
@@ -4868,23 +4872,30 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       '<div><div class="sec">' + esc(r.category) + '</div>' + (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') + '</div>' +
       (r.availability ? '<div class="vd-avail">' + (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span> ' : '') + esc(r.availability) + '</div>' : '') +
       ((d || ig) ? '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' : '') +
+      (VD.admin ? '<div class="vd-edit"><div class="sec">Update (only you)</div><label for="vd-e-availability">Availability</label><textarea id="vd-e-availability" data-e="availability" placeholder="e.g. Available 7 July · Not available · Quote pending">' + esc(r.availability) + '</textarea><label for="vd-e-price">Price range</label><input id="vd-e-price" data-e="price" value="' + esc(r.price) + '"></div>' : '') +
       '<div><div class="sec">Feedback</div><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
       '<div><div class="sec">Client note</div><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(sh);
-    var close = function () { vdSaveNote(r); vdSheet(null); vdCards(); };
+    var close = function () { vdSaveNote(r); [].forEach.call(sh.querySelectorAll('[data-e]'), function (el) { vdSaveField(r, el); }); vdSheet(null); vdCards(); };
     scrim.addEventListener('click', close); sh.querySelector('.vd-x').addEventListener('click', close);
     sh.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
     sh.querySelector('.vd-fbs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-fb]'); if (!b) return; var before = r.feedback; r.feedback = r.feedback === b.dataset.fb ? '' : b.dataset.fb;
       [].forEach.call(this.children, function (x) { x.classList.toggle('on', x.dataset.fb === r.feedback); });
-      vdSave(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.feedback = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
+      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.feedback = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
     });
     $('vd-note').addEventListener('change', function () { vdSaveNote(r); });
+    [].forEach.call(sh.querySelectorAll('[data-e]'), function (el) { el.addEventListener('change', function () { vdSaveField(r, el); }); });
+  }
+  function vdSaveField(r, el) {   // the planner's Availability / Price fields in the phone card
+    var k = el.dataset.e, v = el.value.trim(); if (v === (r[k] || '')) return;
+    var before = r[k]; r[k] = v;
+    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r[k] = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
   }
   function vdSaveNote(r) {
     var el = $('vd-note'); if (!el || el.value === (r.client_note || '')) return;
     var before = r.client_note; r.client_note = el.value;
-    vdSave(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; vdCards(); }).catch(function (er) { r.client_note = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
+    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; vdCards(); }).catch(function (er) { r.client_note = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
   }
   function vdDraw() {
     if (!$('vd-grid')) return;
