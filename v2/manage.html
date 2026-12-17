@@ -766,43 +766,38 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 #vendors .vd-paste textarea { width: 100%; min-height: 140px; font: 13px/1.4 ui-monospace, Menlo, monospace; border: 1px solid #e2ded5; border-radius: 6px; padding: 8px; }
 #vendors .vd-paste p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 #vendors .vd-cards { display: none; flex-direction: column; }
-#vendors .vd-chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; background: var(--bg, #F1EFEA); padding: 4px 0 10px; margin: 0 -2px; }
-#vendors .vd-chips button { flex: none; min-height: 38px; padding: 0 13px; border: 1px solid #e2ded5; background: #fff; border-radius: 19px; font: 600 14px 'Assistant', sans-serif; color: #2F3E55; }
-#vendors .vd-chips button.on { background: #2F3E55; color: #fff; border-color: #2F3E55; }
-#vendors .vd-chips small { font-weight: 400; opacity: .7; margin-left: 3px; }
-#vendors .vd-list { background: #fff; border: 1px solid #e2ded5; border-radius: 12px; overflow: hidden; }
-#vendors .vd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #eeeae2; padding: 12px 14px; font: inherit; color: #2F3E55; min-height: 56px; }
-#vendors .vd-row:first-child { border-top: 0; }
-#vendors .vd-row b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#vendors .vd-row .vd-pr { font-size: 14px; font-weight: 600; white-space: nowrap; text-align: right; }
-#vendors .vd-row .vd-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
-#vendors .vd-st { border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 700; }
-#vendors .vd-st-ok { background: #e3f4ea; color: #1a7f45; }
-#vendors .vd-st-q { background: #e8eef6; color: #3a5675; }
-#vendors .vd-st-wait { background: #fff6e0; color: #8a5a00; }
-#vendors .vd-st-no { background: #eeece8; color: #6b7587; }
-#vendors .vd-more { margin: 12px auto 4px; display: block; min-height: 40px; padding: 0 16px; border: 1px solid #e2ded5; background: #fff; border-radius: 20px; font: 600 14px 'Assistant', sans-serif; color: #2F3E55; }
-.vd-scrim { position: fixed; inset: 0; background: rgba(20, 28, 40, .45); z-index: 65; }
-.vd-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 66; background: #fff; border-radius: 16px 16px 0 0; max-height: 88vh; overflow: auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); color: #2F3E55; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
-.vd-sheet .vd-grab { width: 40px; height: 4px; border-radius: 2px; background: #ddd8cf; margin: 4px auto 10px; }
-.vd-sheet .vd-shead { display: flex; align-items: flex-start; gap: 10px; }
-.vd-sheet .vd-shead div { flex: 1; }
-.vd-sheet .vd-shead small { display: block; color: #6b7587; font-weight: 600; font-size: 13px; }
-.vd-sheet .vd-shead b { display: block; font-size: 20px; line-height: 1.25; }
-.vd-sheet .vd-x { min-width: 40px; min-height: 40px; border: 0; background: #f3f1ec; border-radius: 20px; font-size: 20px; color: #2F3E55; }
-.vd-sheet .vd-price { font-size: 16px; font-weight: 700; margin: 8px 0 2px; }
-.vd-sheet .vd-avail { font-size: 15px; color: #2F3E55; margin: 4px 0 12px; line-height: 1.45; }
-.vd-sheet .vd-acts { display: flex; gap: 8px; margin: 0 0 16px; }
-.vd-sheet .vd-acts a { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #e2ded5; font-weight: 700; font-size: 15px; color: #2F3E55; text-decoration: none; }
-.vd-sheet .vd-acts a.wa { background: #25D366; border-color: #25D366; color: #fff; }
-.vd-sheet h4 { margin: 0 0 6px; font-size: 13px; color: #6b7587; }
-.vd-sheet .vd-fbs { display: flex; gap: 8px; margin-bottom: 14px; }
-.vd-sheet .vd-fbs button { flex: 1; min-height: 46px; border-radius: 10px; border: 1px solid #e2ded5; background: #fff; font: 700 15px 'Assistant', sans-serif; color: #2F3E55; }
-.vd-sheet .vd-fbs button.on.Yes { background: #1a7f45; border-color: #1a7f45; color: #fff; }
-.vd-sheet .vd-fbs button.on.Maybe { background: #c58a14; border-color: #c58a14; color: #fff; }
-.vd-sheet .vd-fbs button.on.No { background: #c0392b; border-color: #c0392b; color: #fff; }
-.vd-sheet textarea { width: 100%; min-height: 84px; font: 16px 'Assistant', sans-serif; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px; }
-.vd-sheet .vd-saved { font-size: 13px; color: #1a7f45; min-height: 18px; margin-top: 4px; }
+/* phone: the same parts as the rest of the app (17/12/2026): Tasks-style tab bar, More-style list, the app's bottom sheet */
+#vendors .vd-chips { position: sticky; top: 0; z-index: 20; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; background: #E9E5DD; border-radius: 9px; padding: 3px; margin-bottom: 12px; box-shadow: 0 0 0 8px var(--bg); }
+body.km-app #vendors .vd-chips { top: 52px; }
+#vendors .vd-chips button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 500 13.5px var(--sans, 'Assistant', sans-serif); white-space: nowrap; }
+#vendors .vd-chips button.on { background: var(--surface, #fff); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#vendors .vd-chips small { font-size: 12px; color: var(--soft); }
+#vendors .vd-list { background: #fff; border-radius: 12px; overflow: hidden; }
+#vendors .vd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; width: 100%; min-height: 56px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--hair, #E9E5DD); background: #fff; text-align: left; font-family: var(--sans, 'Assistant', sans-serif); color: var(--text); }
+#vendors .vd-row:last-child { border-bottom: 0; }
+#vendors .vd-row b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#vendors .vd-row .vd-pr { font-size: 14px; color: var(--text); white-space: nowrap; text-align: right; }
+#vendors .vd-row .vd-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; color: var(--soft); }
+#vendors .vd-st, .msheet .vd-st { border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+.vd-st-ok { background: #E3F4EA; color: #1A7F45; }
+.vd-st-q { background: #E9EDF3; color: #2F3E55; }
+.vd-st-wait { background: #FFF6E0; color: #8A5A00; }
+.vd-st-no { background: #EFECE6; color: #6E6E75; }
+#vendors .vd-more { margin: 12px auto 4px; display: block; min-height: 40px; padding: 0 16px; border: 0; background: transparent; font: 600 15px var(--sans, 'Assistant', sans-serif); color: var(--ink, #2F3E55); }
+body.km-app #vendors .vd-top h1 { font: 700 34px/1.12 var(--sans) !important; letter-spacing: -.5px; color: var(--text); }
+#vd-sheet .vd-price { font-size: 16px; font-weight: 600; color: var(--text); }
+#vd-sheet .vd-avail { font-size: 15px; color: var(--text); line-height: 1.45; }
+#vd-sheet .vd-acts { display: flex; gap: 8px; }
+#vd-sheet .vd-acts a { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
+#vd-sheet .vd-acts a.wa { background: #25D366; border-color: #25D366; color: #fff; }
+#vd-sheet .vd-fbs { display: flex; background: #E9E5DD; border-radius: 9px; padding: 3px; }
+#vd-sheet .vd-fbs button { flex: 1; min-height: 40px; border: 0; border-radius: 7px; background: transparent; font: 600 15px var(--sans, 'Assistant', sans-serif); color: var(--muted); }
+#vd-sheet .vd-fbs button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#vd-sheet .vd-fbs button.on.Yes { color: #1A7F45; }
+#vd-sheet .vd-fbs button.on.Maybe { color: #8A5A00; }
+#vd-sheet .vd-fbs button.on.No { color: #C0392B; }
+#vd-sheet textarea { width: 100%; min-height: 84px; font: 16px var(--sans, 'Assistant', sans-serif); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+#vd-sheet .vd-saved { font-size: 13px; color: #1A7F45; min-height: 18px; margin-top: 4px; }
 @media (max-width: 759px) { #vendors .vd-cards { display: flex; } #vendors .vd-grid, #vendors .vd-desk { display: none !important; } }
 /* Event Book, 15/12/2026: one document built from Guests + Schedule (Noam only) */
 #ebook { max-width: none; }
@@ -4862,19 +4857,19 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       (hiddenN ? '<button type="button" class="vd-more" data-vno="1">' + (VD.showNo ? 'Hide the ' + hiddenN + ' not available' : 'Show ' + hiddenN + ' not available') + '</button>' : '');
   }
   function vdSheet(id) {
-    var old = document.querySelector('.vd-sheet'); if (old) { old.remove(); document.querySelector('.vd-scrim').remove(); }
+    var old = $('vd-sheet'); if (old) { old.remove(); $('vd-scrim').remove(); }
     var r = id && vdById(id); if (!r) { VD.open = null; return; }
     VD.open = id;
     var st = vdStatus(r.availability), d = String(r.phone || '').replace(/[^\d+]/g, ''), wa = d.replace(/^\+/, '').replace(/^0/, '972');
     var ig = /^https?:\/\//i.test(r.instagram || '') ? r.instagram : '';
-    var scrim = document.createElement('div'); scrim.className = 'vd-scrim';
-    var sh = document.createElement('div'); sh.className = 'vd-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', r.vendor || 'Vendor');
-    sh.innerHTML = '<div class="vd-grab"></div><div class="vd-shead"><div><small>' + esc(r.category) + '</small><b>' + esc(r.vendor) + '</b></div><button type="button" class="vd-x" aria-label="Close">×</button></div>' +
-      (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') +
+    var scrim = document.createElement('div'); scrim.className = 'mscrim'; scrim.id = 'vd-scrim';
+    var sh = document.createElement('div'); sh.className = 'msheet'; sh.id = 'vd-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', r.vendor || 'Vendor');
+    sh.innerHTML = '<div class="grab"></div><div class="sh-h"><b>' + esc(r.vendor) + '</b><button type="button" class="sh-x vd-x" aria-label="Close">✕</button></div><div class="sh-b">' +
+      '<div><div class="sec">' + esc(r.category) + '</div>' + (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') + '</div>' +
       (r.availability ? '<div class="vd-avail">' + (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span> ' : '') + esc(r.availability) + '</div>' : '') +
-      '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' +
-      '<h4>Feedback</h4><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div>' +
-      '<h4>Client note</h4><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div>';
+      ((d || ig) ? '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' : '') +
+      '<div><div class="sec">Feedback</div><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
+      '<div><div class="sec">Client note</div><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(sh);
     var close = function () { vdSaveNote(r); vdSheet(null); vdCards(); };
     scrim.addEventListener('click', close); sh.querySelector('.vd-x').addEventListener('click', close);
