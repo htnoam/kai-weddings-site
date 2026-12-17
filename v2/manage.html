@@ -778,7 +778,7 @@ body.km-app #vendors .vd-chips { top: 52px; }
 #vendors .vd-row b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #vendors .vd-row .vd-pr { font-size: 14px; color: var(--text); white-space: nowrap; text-align: right; }
 #vendors .vd-row .vd-sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; color: var(--soft); }
-#vendors .vd-st, .msheet .vd-st { border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+#vendors .vd-st, .msheet .vd-st, #vdg .vd-st { border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
 .vd-st-ok { background: #E3F4EA; color: #1A7F45; }
 .vd-st-q { background: #E9EDF3; color: #2F3E55; }
 .vd-st-wait { background: #FFF6E0; color: #8A5A00; }
@@ -799,6 +799,12 @@ body.km-app #vendors .vd-top h1 { font: 700 34px/1.12 var(--sans) !important; le
 #vd-sheet .vd-edit input, #vd-sheet .vd-edit textarea { width: 100%; font: 16px var(--sans, 'Assistant', sans-serif); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-bottom: 8px; }
 #vd-sheet .vd-edit textarea { min-height: 70px; }
 #vd-sheet .vd-edit label { display: block; font-size: 13px; color: var(--soft); margin-bottom: 3px; }
+#vd-sheet .vd-sts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#vd-sheet .vd-sts button { flex: 1 0 30%; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font: 600 14px var(--sans, 'Assistant', sans-serif); color: var(--muted); }
+#vd-sheet .vd-sts button.on.ok { background: #1A7F45; border-color: #1A7F45; color: #fff; }
+#vd-sheet .vd-sts button.on.q { background: #2F3E55; border-color: #2F3E55; color: #fff; }
+#vd-sheet .vd-sts button.on.wait { background: #C58A14; border-color: #C58A14; color: #fff; }
+#vd-sheet .vd-sts button.on.no { background: #6E6E75; border-color: #6E6E75; color: #fff; }
 #vd-sheet textarea { width: 100%; min-height: 84px; font: 16px var(--sans, 'Assistant', sans-serif); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 #vd-sheet .vd-saved { font-size: 13px; color: #1A7F45; min-height: 18px; margin-top: 4px; }
 @media (max-width: 759px) { #vendors .vd-cards { display: flex; } #vendors .vd-grid, #vendors .vd-desk { display: none !important; } }
@@ -4816,6 +4822,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
         { k: 'phone', t: 'Phone', w: 160, type: T('phone'), maxLen: 2000 },
         { k: 'instagram', t: 'Instagram', w: 170, type: T('instagram'), maxLen: 2000, cell: function (r, td, box) { box.innerHTML = vdInsta(r.instagram); } },
         { k: 'price', t: 'Price range', w: 140, type: T('price'), maxLen: 2000 },
+        { k: 'status', t: 'Status', w: 140, type: ro ? 'view' : 'select', opts: function () { return VD_ST; }, cell: function (r, td, box) { var st = vdStatus(r); box.innerHTML = st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : ''; } },
         { k: 'availability', t: 'Availability', type: T('availability'), maxLen: 2000 },
         { k: 'feedback', t: 'Feedback', w: 110, type: 'select', opts: function () { return VD_FB; }, cell: function (r, td, box) { box.innerHTML = vdFb(r.feedback); } },
         { k: 'client_note', t: 'Client note', w: 240, type: 'text', maxLen: 2000 }
@@ -4836,25 +4843,19 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     return VD.g;
   }
   function vdQ(r) { var p = (VD.chain || Promise.resolve()).catch(function () {}).then(function () { return vdSave(r); }); VD.chain = p; return p; }   // the phone card's saves, one after another
-  function vdStatus(t) {   // a short coloured label read from the Availability text
-    t = String(t || '').toLowerCase();
-    if (/not available|unavailable|not on whatsapp/.test(t)) return ['no', 'Not available'];
-    if (/booked|confirmed/.test(t)) return ['ok', 'Booked'];
-    if (/\bavailable\b/.test(t)) return ['ok', 'Available'];
-    if (/price provided|quote received|quote sent|price list/.test(t)) return ['q', 'Quote received'];
-    if (/pending|waiting|awaiting|checking|messaged|contacted|auto-reply/.test(t)) return ['wait', 'Waiting'];
-    return null;
-  }
+  var VD_ST = { '': '—', available: 'Available', waiting: 'Waiting', quote: 'Quote received', booked: 'Booked', unavailable: 'Not available' };
+  var VD_STC = { available: 'ok', booked: 'ok', quote: 'q', waiting: 'wait', unavailable: 'no' };
+  function vdStatus(r) { var k = r && r.status; return k && VD_ST[k] ? [VD_STC[k], VD_ST[k]] : null; }   // [colour, label] from the Status the planner chose
   function vdCards() {
     var cats = [], n = {}; VD.rows.forEach(function (r) { var c = r.category || 'Other'; if (!n[c]) { n[c] = 0; cats.push(c); } n[c]++; });
     if (VD.cat && !n[VD.cat]) VD.cat = '';
     var inCat = VD.rows.filter(function (r) { return !VD.cat || (r.category || 'Other') === VD.cat; });
-    var isNo = function (r) { var st = vdStatus(r.availability); return st && st[0] === 'no'; };
+    var isNo = function (r) { var st = vdStatus(r); return st && st[0] === 'no'; };
     var hiddenN = inCat.filter(isNo).length, shown = VD.showNo ? inCat : inCat.filter(function (r) { return !isNo(r); });
     var chip = function (k, label, num) { return '<button type="button" data-vcat="' + esc(k) + '" class="' + (VD.cat === k ? 'on' : '') + '">' + esc(label) + '<small>' + num + '</small></button>'; };
     $('vd-cards').innerHTML = (VD.rows.length ? '<div class="vd-chips">' + chip('', 'All', VD.rows.length) + cats.map(function (c) { return chip(c, c, n[c]); }).join('') + '</div>' : '') +
       (shown.length ? '<div class="vd-list">' + shown.map(function (r) {
-        var st = vdStatus(r.availability);
+        var st = vdStatus(r);
         return '<button type="button" class="vd-row" data-vid="' + esc(r.id) + '"><b>' + esc(r.vendor || '—') + '</b><span class="vd-pr">' + esc(r.price) + '</span><span class="vd-sub">' +
           (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : '') + vdFb(r.feedback) + (VD.cat ? '' : '<span>' + esc(r.category) + '</span>') + (r.client_note ? '<span>· note</span>' : '') + '</span></button>';
       }).join('') + '</div>' : '<p class="vd-note">' + (VD.rows.length ? 'No vendors to show here.' : 'No vendors yet.') + '</p>') +
@@ -4864,7 +4865,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var old = $('vd-sheet'); if (old) { old.remove(); $('vd-scrim').remove(); }
     var r = id && vdById(id); if (!r) { VD.open = null; return; }
     VD.open = id;
-    var st = vdStatus(r.availability), d = String(r.phone || '').replace(/[^\d+]/g, ''), wa = d.replace(/^\+/, '').replace(/^0/, '972');
+    var st = vdStatus(r), d = String(r.phone || '').replace(/[^\d+]/g, ''), wa = d.replace(/^\+/, '').replace(/^0/, '972');
     var ig = /^https?:\/\//i.test(r.instagram || '') ? r.instagram : '';
     var scrim = document.createElement('div'); scrim.className = 'mscrim'; scrim.id = 'vd-scrim';
     var sh = document.createElement('div'); sh.className = 'msheet'; sh.id = 'vd-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', r.vendor || 'Vendor');
@@ -4872,7 +4873,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       '<div><div class="sec">' + esc(r.category) + '</div>' + (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') + '</div>' +
       (r.availability ? '<div class="vd-avail">' + (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span> ' : '') + esc(r.availability) + '</div>' : '') +
       ((d || ig) ? '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' : '') +
-      (VD.admin ? '<div class="vd-edit"><div class="sec">Update (only you)</div><label for="vd-e-availability">Availability</label><textarea id="vd-e-availability" data-e="availability" placeholder="e.g. Available 7 July · Not available · Quote pending">' + esc(r.availability) + '</textarea><label for="vd-e-price">Price range</label><input id="vd-e-price" data-e="price" value="' + esc(r.price) + '"></div>' : '') +
+      (VD.admin ? '<div class="vd-edit"><div class="sec">Update (only you)</div><label>Status</label><div class="vd-sts">' + ['available', 'waiting', 'quote', 'booked', 'unavailable'].map(function (k) { return '<button type="button" data-st="' + k + '" class="' + VD_STC[k] + (r.status === k ? ' on' : '') + '">' + VD_ST[k] + '</button>'; }).join('') + '</div><label for="vd-e-availability">Availability note</label><textarea id="vd-e-availability" data-e="availability" placeholder="Details, e.g. tasting on 5 Jan, quote sent by WhatsApp">' + esc(r.availability) + '</textarea><label for="vd-e-price">Price range</label><input id="vd-e-price" data-e="price" value="' + esc(r.price) + '"></div>' : '') +
       '<div><div class="sec">Feedback</div><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
       '<div><div class="sec">Client note</div><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(sh);
@@ -4886,6 +4887,12 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     });
     $('vd-note').addEventListener('change', function () { vdSaveNote(r); });
     [].forEach.call(sh.querySelectorAll('[data-e]'), function (el) { el.addEventListener('change', function () { vdSaveField(r, el); }); });
+    var sts = sh.querySelector('.vd-sts');
+    if (sts) sts.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-st]'); if (!b) return; var before = r.status; r.status = r.status === b.dataset.st ? '' : b.dataset.st;
+      [].forEach.call(sts.children, function (x) { x.classList.toggle('on', x.dataset.st === r.status); });
+      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.status = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
+    });
   }
   function vdSaveField(r, el) {   // the planner's Availability / Price fields in the phone card
     var k = el.dataset.e, v = el.value.trim(); if (v === (r[k] || '')) return;
