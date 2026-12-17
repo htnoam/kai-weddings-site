@@ -15,6 +15,7 @@
     guests: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.1 4.8 1.8 5.4 4.9"/>',
     sched: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     budget: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+    vendors: '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
     brief: '<path d="M9 5h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10"/><path d="M8 11h8M8 15h5"/>',
     tasks: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -25,7 +26,7 @@
     wa: '<path d="M4 20l1.2-3.9A8 8 0 1 1 8 19z"/>'
   };
   var ic = function (n, s) { return '<svg aria-hidden="true" width="' + (s || 24) + '" height="' + (s || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + '</svg>'; };
-  var TITLES = { home: 'Home', guests: 'Guests', sched: 'Schedule', budget: 'Budget', more: 'More', brief: 'Questions', tasks: 'Tasks' };
+  var TITLES = { home: 'Home', guests: 'Guests', sched: 'Schedule', budget: 'Budget', more: 'More', brief: 'Questions', tasks: 'Tasks', vendors: 'Vendors' };
   var cur = 'guests';
 
   // ---------- pieces added to the page (hidden on the computer by CSS) ----------
@@ -48,7 +49,7 @@
   function tabList() { return ['home', 'guests'].concat($('s-sched').hidden ? [] : ['sched']).concat($('s-budget').hidden ? [] : ['budget']).concat(['more']); }
   function moreBadge() { var n = $('s-brief-n'); return n && !n.hidden && !$('s-brief').hidden ? n.textContent : ''; }
   function drawTabs() {
-    var on = cur === 'brief' || cur === 'tasks' ? 'more' : cur, b = moreBadge();
+    var on = cur === 'brief' || cur === 'tasks' || cur === 'vendors' ? 'more' : cur, b = moreBadge();
     var h = tabList().map(function (k) {
       return '<button type="button" data-km="' + k + '"' + (k === on ? ' class="on" aria-current="page"' : '') + '>' + ic(k) + '<span>' + esc(t(TITLES[k])) + '</span>' + (k === 'more' && b ? '<em>' + esc(b) + '</em>' : '') + '</button>';
     }).join('');
@@ -151,6 +152,7 @@
     var tk = window.KaiTasks && KaiTasks.counts ? KaiTasks.counts() : null, b = moreBadge(), rows = [];
     if (!$('s-brief').hidden) rows.push(['brief', 'brief', 'Questions', b ? '<em>' + esc(b) + '</em>' : '']);
     if (window.KaiTasks) rows.push(['tasks', 'tasks', 'Tasks', tk && tk.total ? '<i>' + tk.done + ' / ' + tk.total + '</i>' : '']);
+    if ($('s-vendors') && !$('s-vendors').hidden) rows.push(['vendors', 'vendors', 'Vendors', '']);   // 17/12/2026
     if ('PushManager' in window && 'serviceWorker' in navigator) rows.push(['push', 'bell', 'Notifications', '']);
     if (H.canInstall()) rows.push(['install', 'phone', 'Save to home screen', '']);
     if (!$('toadmin').hidden) rows.push(['events', 'back', 'All events', '']);
@@ -161,7 +163,7 @@
   }
   more.addEventListener('click', function (e) {
     var b = e.target.closest('[data-more]'); if (!b) return; var k = b.dataset.more;
-    if (k === 'brief' || k === 'tasks') H.show(k);
+    if (k === 'brief' || k === 'tasks' || k === 'vendors') H.show(k);
     else if (k === 'push') H.openPush(); else if (k === 'install') H.openInstall();
     else if (k === 'events') location.href = $('toadmin').href;
   });
