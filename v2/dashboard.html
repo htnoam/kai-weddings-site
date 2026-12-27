@@ -986,10 +986,16 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
     api('createEvent', { event: f }).then(function (res) {
       return tpl ? api('saveSettings', { e: res.event.slug, settings: { Template: tpl } }).then(function () { return res; }) : res;
     }).then(function (res) {
+      // 27/12/2026: the event's Drive folder (KAI EVENTS › <couple>, with Payments and Contracts) and its budget sheet from the KAI template,
+      // connected so the Budget tab shows. Done by the Hub through budget-hub; if it fails the event is still created.
+      return KAI.ready().then(function () { return KAI.sb.functions.invoke('budget-hub', { body: { action: 'eventFolder', slug: res.event.slug, couple: res.event.couple || f.couple } }); })
+        .then(function (r) { res.folder = !!(r && r.data && r.data.ok); return res; }, function () { res.folder = false; return res; });
+    }).then(function (res) {
       if (!$('n-wel').checked) return res;
       var w = welcomeMail({ couple: res.event.couple || f.couple, date: f.date, venue: f.venue, country: f.country, slug: res.event.slug }, $('n-wlang').value);
       return api('queueEmail', { e: res.event.slug, to: f.email, subject: w.subject, html: w.html }).then(function () { res.mailed = true; return res; }, function () { res.mailed = false; return res; });
     }).then(function (res) {
+      if (res.folder === false) { setTimeout(function () { toast('The event was created, but its Drive folder and budget sheet weren’t. Ask Claude to create them.', true); }, 3600); }
       if (res.mailed === false) toast('The event was created, but the welcome email wasn’t sent. Send it from the ⋯ menu.', true);
       $('dlg').hidden = true; toast('Created ' + res.event.couple + (res.mailed ? ' · welcome email on its way' : '') + ' · events.kaiwedd.com' + BASE + res.event.slug + '/rsvp' + (res.schedule ? ' · schedule from ' + res.schedule : f.date && f.sunset ? '' : ' · no schedule yet (needs date and sunset)')); load();
     }).catch(function (x) { $('n-err').textContent = x.server ? x.message : 'Couldn’t create the event. Try again.'; $('n-err').hidden = false; })
