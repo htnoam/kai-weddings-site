@@ -521,11 +521,10 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
   <form class="dialog" id="form-d" role="dialog" aria-modal="true" aria-labelledby="d-title" novalidate>
     <h2 id="d-title">Delete event</h2>
     <p class="hint" style="margin:0;font-size:14px;color:var(--text)">The event leaves this list and its links stop working. Its Drive folder (guest sheet and backups) goes to the Drive trash, where it can be restored for 30 days.</p>
-    <label class="f">To confirm, type the event link: <b id="d-slug" style="color:var(--text)"></b><input id="d-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <p class="err" id="d-err" hidden></p>
     <div class="act">
       <button type="button" class="btn" id="d-cancel">Cancel</button>
-      <button type="submit" class="btn danger" id="d-save" disabled>Delete event</button>
+      <button type="submit" class="btn danger" id="d-save">Delete event</button>
     </div>
   </form>
 </div>
@@ -936,20 +935,20 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
   ['rows', 'ecards'].forEach(function (id) { $(id).addEventListener('click', function (e) { var b = e.target.closest('[data-rsvpon]'); if (!b) return; var ev = EVENTS.filter(function (x) { return x.slug === b.dataset.rsvpon; })[0]; if (ev) rsvpForm(ev, true); }); });
   var DEL = null;
   function openDelete(ev) {
-    DEL = ev; $('d-title').textContent = 'Delete ' + ev.couple + '?'; $('d-slug').textContent = ev.slug;
-    $('d-in').value = ''; $('d-save').disabled = true; $('d-err').hidden = true; $('dlg-d').hidden = false; $('d-in').focus();
+    // 27/12/2026: a plain "are you sure?" (no typing the event link)
+    DEL = ev; $('d-title').textContent = 'Delete ' + ev.couple + '?';
+    $('d-save').disabled = false; $('d-err').hidden = true; $('dlg-d').hidden = false; $('d-cancel').focus();
   }
-  $('d-in').addEventListener('input', function () { $('d-save').disabled = this.value.trim() !== DEL.slug; });
   $('d-cancel').addEventListener('click', function () { $('dlg-d').hidden = true; });
   $('form-d').addEventListener('submit', function (e) {
-    e.preventDefault(); if ($('d-in').value.trim() !== DEL.slug) return;
+    e.preventDefault(); if (!DEL) return;
     var ev = DEL; $('d-save').disabled = true; $('d-save').textContent = 'Deleting…';
     api('deleteEvent', { slug: ev.slug, confirm: ev.slug }).then(function () {
       EVENTS = EVENTS.filter(function (x) { return x.slug !== ev.slug; }); render();
       try { localStorage.setItem('kai-v2-events', JSON.stringify({ events: EVENTS })); } catch (x) {}
       $('dlg-d').hidden = true; toast(ev.couple + ' was deleted.');
     }).catch(function (x) { $('d-err').textContent = x.server ? x.message : 'Couldn’t delete the event. Try again.'; $('d-err').hidden = false; })
-      .then(function () { $('d-save').textContent = 'Delete event'; $('d-save').disabled = $('d-in').value.trim() !== ev.slug; });
+      .then(function () { $('d-save').textContent = 'Delete event'; $('d-save').disabled = false; });
   });
 
   ['rows', 'ecards'].forEach(function (id) { $(id).addEventListener('click', function (e) {
