@@ -9,7 +9,7 @@
  api.rpc=async function(slug,values,revision){await KAI.ready();var r=await KAI.sb.rpc('kai_portal_language',{p_slug:slug,p_values:values||null,p_revision:revision==null?null:revision});if(r.error)throw r.error;return r.data;};
  api.load=async function(slug){if(!slug)return;var r=await api.rpc(slug);if(!r.enabled)return;cfg=r.config;api.config=cfg;enabled=api.enabled=true;api.permissions=r;api.section(active);return r;};
  api.section=function(module){active=module; if(!enabled)return;document.documentElement.lang=cfg.default;document.documentElement.dir=cfg.default==='he'?'rtl':'ltr';
-  [['app','guests'],['sched','sched'],['brief','brief'],['budget','budget'],['kai-tasks','tasks'],['panel','guests'],['dlg','guests'],['bgk-sheet','budget'],['dlg-pay','budget']].forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.lang=api.lang(pair[1]);el.dir=el.lang==='he'?'rtl':'ltr';}});
+  [['app','guests'],['sched','sched'],['brief','brief'],['budget','budget'],['kai-tasks','tasks'],['panel','guests'],['dlg','guests'],['bgk-sheet','budget'],['dlg-pay','budget'],['vendors','vendors']].forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.lang=api.lang(pair[1]);el.dir=el.lang==='he'?'rtl':'ltr';}});
  };
  // Only static markup, before any user data is rendered. Explicit option values prevent translated payloads.
  var staticRecords=null;

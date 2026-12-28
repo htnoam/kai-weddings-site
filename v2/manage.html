@@ -94,7 +94,7 @@ button:disabled { cursor: default; opacity: .55; }
 .brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .couple { font: 600 28px/1 var(--serif); color: var(--ink); }
 .when { font-size: 14px; color: var(--soft); }
-.drivelink { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--line, #e2ded5); border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--text, #2F3E55); text-decoration: none; background: #fff; white-space: nowrap; }
+.drivelink { cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--line, #e2ded5); border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--text, #2F3E55); text-decoration: none; background: #fff; white-space: nowrap; }
 .drivelink:hover { border-color: #B8955A; }
 .drivelink svg { width: 15px; height: 15px; }
 .drivelink[hidden] { display: none; }
@@ -921,6 +921,10 @@ body.km-app #vendors .vd-top h1 { font: 700 34px/1.12 var(--sans) !important; le
 }
 .bv-plus { font-style: normal; font-weight: 600; color: #8A8F98; margin-right: 6px; }
 [dir=rtl] .bv-plus { margin-right: 0; margin-left: 6px; }
+/* 28/12/2026: the "+" hangs outside the column, so the shekels sit exactly under the euros */
+.bv-k > b:has(> .bv-plus) { position: relative; }
+.bv-k > b > .bv-plus { position: absolute; right: 100%; top: 0; margin: 0 7px 0 0; }
+[dir=rtl] .bv-k > b > .bv-plus { right: auto; left: 100%; margin: 0 0 0 7px; }
 .bv-both { margin: 12px 0 0; padding: 10px 14px; background: #FFF8E8; border: 1px solid #EAD9AE; border-radius: 10px; font-size: 14px; line-height: 1.5; color: #3A3F48; }
 .bv-strip { display: flex; align-items: stretch; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,30,50,.04), 0 8px 24px -14px rgba(20,30,50,.14); }
 .bv-k { flex: 1 1 0; padding: 14px 22px; border-left: 1px solid #EEF1F6; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
@@ -1818,7 +1822,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span><a class="drivelink" id="drivelink" hidden target="_blank" rel="noopener" title="The couple’s Google Drive folder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Drive</a></div>
+    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span><a class="drivelink" id="drivelink" hidden target="_blank" rel="noopener" title="The couple’s Google Drive folder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Drive</a><button type="button" class="drivelink" id="langbtn" hidden title="Interface language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Language · שפה</button></div>
     <nav class="sect" id="sect" aria-label="Sections" hidden>
       <b class="sect-h" id="sect-h"></b>
       <button type="button" id="s-guests" class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>Guests</button>
@@ -2356,6 +2360,15 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       if (window.KaiLocale) KaiLocale.section(SECT);
       S.guests = res.guests; S.who = res.who; S.admin = res.admin; S.views = res.views || [];
       S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad();
+      if (S.admin && $('langbtn').hidden) {   // 28/12/2026: the interface language of this event (Guests always English)
+        $('langbtn').hidden = false;
+        $('langbtn').onclick = function () {
+          var go = function () { KaiLangDialog.open(EVENT, $('langbtn'), function () { location.reload(); }); };
+          if (window.KaiLangDialog) return go();
+          var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v2/portal-language-settings.css'; document.head.appendChild(l);
+          var sc = document.createElement('script'); sc.src = '/v2/portal-language-settings.js'; sc.onload = go; document.body.appendChild(sc);
+        };
+      }
       if (S.admin && !$('drivelink').dataset.b) { $('drivelink').dataset.b = 1; KAI.sb.rpc('kai_event_folder', { p_slug: EVENT }).then(function (r) { var f = r && r.data && r.data.ok && r.data.folder; if (f) { $('drivelink').href = 'https://drive.google.com/drive/folders/' + encodeURIComponent(f); $('drivelink').hidden = false; } }).catch(function () {}); } if (S.admin && location.hash === '#event-book' && SECT === 'guests') setTimeout(function () { showSect('ebook'); }, 0); else if (SECT === 'ebook') setTimeout(ebRender, 0);
       // Noam: a way back to all the events (the home-screen app opens the guest list in the same window).
       if (S.admin) { $('toadmin').href = location.pathname.indexOf('/v2/') === 0 ? '/v2/admin' : '/admin'; $('toadmin').hidden = false; }
@@ -4777,6 +4790,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   // ----- Vendors, 17/12/2026: the event's recommended vendors (server table event_vendors, switched on per event with settings.Vendors = 'on').
   // Desktop: the shared table (KaiTable). Phone: cards. The planner edits everything; the couple fills Feedback and Client note (the server enforces it).
   var VD = { tried: false, on: false, rows: [], admin: false, g: null, cat: '', showNo: false, open: null, mq: window.matchMedia ? window.matchMedia('(max-width:759px)') : null };
+  var VK = function (t) { return kl(t, 'vendors'); };   // 28/12/2026: the tab speaks the language chosen for Vendors
+  function vdOpts(m) { var o = {}; Object.keys(m).forEach(function (k) { o[k] = VK(m[k]); }); return o; }
   var VD_FB = { '': '—', Yes: 'Yes', Maybe: 'Maybe', No: 'No' };
   var VD_COLS = [['category', 'Category'], ['vendor', 'Vendor'], ['phone', 'Phone'], ['instagram', 'Instagram'], ['price', 'Price range'], ['availability', 'Availability'], ['feedback', 'Feedback'], ['client_note', 'Client note']];
   function vdApi(action, v) { return KAI.ready().then(function () { return KAI.sb.rpc('kai_vendors', { p_slug: EVENT, p_action: action, p_vendor: v || {} }); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
@@ -4788,7 +4803,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     }).catch(function () { VD.on = false; $('s-vendors').hidden = true; });
   }
   function vdById(id) { for (var i = 0; i < VD.rows.length; i++) if (String(VD.rows[i].id) === String(id)) return VD.rows[i]; return null; }
-  function vdMsg(e) { return String(e && e.message || '').indexOf('VENDOR_CONFLICT') >= 0 ? 'This vendor was changed from another device. The list was refreshed; please try again.' : 'Couldn’t save. Check the connection and try again.'; }
+  function vdMsg(e) { return String(e && e.message || '').indexOf('VENDOR_CONFLICT') >= 0 ? VK('This vendor was changed from another device. The list was refreshed; please try again.') : VK('Couldn’t save. Check the connection and try again.'); }
   function vdReload() { if (VD.g && VD.g.busy()) return; vdApi('list').then(function (d) { VD.rows = d.vendors || []; vdDraw(); }).catch(function () {}); }
   function vdSave(r) { return vdApi('save', Object.assign({}, r)).then(function (res) { if (res && res.vendor) r.version = res.vendor.version; }); }
   function vdUuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }); }
@@ -4800,11 +4815,11 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   }
   function vdDelete(ids) {
     var rs = ids.map(vdById).filter(Boolean); if (!rs.length) return;
-    if (!window.confirm(rs.length === 1 ? 'Delete ' + (rs[0].vendor || 'this vendor') + '?' : 'Delete ' + rs.length + ' vendors?')) return;
+    if (!window.confirm(rs.length === 1 ? VK('Delete this vendor?') + ' ' + (rs[0].vendor || '') : VK('Delete these vendors?') + ' (' + rs.length + ')')) return;
     rs.forEach(function (r) { var snap = Object.assign({}, r); VD.rows = VD.rows.filter(function (x) { return x !== r; }); VD.g.queue(r.id, function () { return vdApi('delete', snap); }); });
     VD.g.unselect(); vdDraw();
   }
-  function vdFb(v) { return VD_FB[v] && v ? '<span class="vd-fb vd-fb-' + v + '">' + esc(v) + '</span>' : ''; }
+  function vdFb(v) { return VD_FB[v] && v ? '<span class="vd-fb vd-fb-' + v + '">' + esc(VK(v)) + '</span>' : ''; }
   function vdInsta(v) { if (!v) return ''; var u = /^https?:\/\//i.test(v) ? v : /^@?[\w.]+$/.test(v) && v !== 'Instagram' ? 'https://www.instagram.com/' + v.replace(/^@/, '') : ''; return u ? '<a class="vd-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(/instagram\.com\/([^\/?#]+)/i.test(u) ? '@' + RegExp.$1 : v) + '</a>' : esc(v); }
   function vdPasteRows(txt) {   // rows copied from Excel / Google Sheets; a heading row is recognised by its names
     var lines = txt.replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return l.split('\t'); });
@@ -4821,17 +4836,17 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (VD.g || !window.KaiTable) return VD.g;
     var ro = !VD.admin, T = function (k) { return ro && k !== 'feedback' && k !== 'client_note' ? 'view' : 'text'; };
     VD.g = KaiTable.create({
-      host: $('vd-grid'), dirEl: $('vendors'), tableId: 'vdg', store: 'kai-vendors',
+      host: $('vd-grid'), dirEl: $('vendors'), tableId: 'vdg', store: 'kai-vendors', words: window.KaiLocale && KaiLocale.enabled && KaiLocale.lang('vendors') === 'he' ? b2Words() : undefined,
       cols: [
-        { k: 'category', t: 'Category', w: 150, type: T('category'), maxLen: 2000 },
-        { k: 'vendor', t: 'Vendor', w: 240, type: T('vendor'), maxLen: 2000, fixed: true },
-        { k: 'phone', t: 'Phone', w: 160, type: T('phone'), maxLen: 2000 },
-        { k: 'instagram', t: 'Instagram', w: 170, type: T('instagram'), maxLen: 2000, cell: function (r, td, box) { box.innerHTML = vdInsta(r.instagram); } },
-        { k: 'price', t: 'Price range', w: 140, type: T('price'), maxLen: 2000 },
-        { k: 'status', t: 'Status', w: 140, type: ro ? 'view' : 'select', opts: function () { return VD_ST; }, cell: function (r, td, box) { var st = vdStatus(r); box.innerHTML = st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : ''; } },
-        { k: 'availability', t: 'Availability', type: T('availability'), maxLen: 2000 },
-        { k: 'feedback', t: 'Feedback', w: 110, type: 'select', opts: function () { return VD_FB; }, cell: function (r, td, box) { box.innerHTML = vdFb(r.feedback); } },
-        { k: 'client_note', t: 'Client note', w: 240, type: 'text', maxLen: 2000 }
+        { k: 'category', t: VK('Category'), w: 150, type: T('category'), maxLen: 2000 },
+        { k: 'vendor', t: VK('Vendor'), w: 240, type: T('vendor'), maxLen: 2000, fixed: true },
+        { k: 'phone', t: VK('Phone'), w: 160, type: T('phone'), maxLen: 2000 },
+        { k: 'instagram', t: VK('Instagram'), w: 170, type: T('instagram'), maxLen: 2000, cell: function (r, td, box) { box.innerHTML = vdInsta(r.instagram); } },
+        { k: 'price', t: VK('Price range'), w: 140, type: T('price'), maxLen: 2000 },
+        { k: 'status', t: VK('Status'), w: 140, type: ro ? 'view' : 'select', opts: function () { return vdOpts(VD_ST); }, cell: function (r, td, box) { var st = vdStatus(r); box.innerHTML = st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : ''; } },
+        { k: 'availability', t: VK('Availability'), type: T('availability'), maxLen: 2000 },
+        { k: 'feedback', t: VK('Feedback'), w: 110, type: 'select', opts: function () { return vdOpts(VD_FB); }, cell: function (r, td, box) { box.innerHTML = vdFb(r.feedback); } },
+        { k: 'client_note', t: VK('Client note'), w: 240, type: 'text', maxLen: 2000 }
       ],
       rows: function () { return VD.rows; },
       save: vdSave,
@@ -4841,8 +4856,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       blocked: function () { var p = $('vd-paste'); return p && !p.hidden && p.contains(document.activeElement); },
       redraw: function () { vdDraw(); },
       menu: function (ids) {
-        var items = [{ t: 'Copy', run: function () { VD.g.copy(); } }];
-        if (VD.admin) items = [{ t: '+ Add vendor', run: function () { vdAdd([{}]); } }, '-'].concat(items, ['-', { t: ids.length > 1 ? 'Delete vendors (' + ids.length + ')' : 'Delete vendor', cls: 'kg-del', run: function () { vdDelete(ids); } }]);
+        var items = [{ t: VK('Copy'), run: function () { VD.g.copy(); } }];
+        if (VD.admin) items = [{ t: VK('+ Add vendor'), run: function () { vdAdd([{}]); } }, '-'].concat(items, ['-', { t: ids.length > 1 ? VK('Delete vendors') + ' (' + ids.length + ')' : VK('Delete vendor'), cls: 'kg-del', run: function () { vdDelete(ids); } }]);
         return items;
       }
     });
@@ -4851,21 +4866,21 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function vdQ(r) { var p = (VD.chain || Promise.resolve()).catch(function () {}).then(function () { return vdSave(r); }); VD.chain = p; return p; }   // the phone card's saves, one after another
   var VD_ST = { '': '—', available: 'Available', waiting: 'Waiting', quote: 'Quote received', booked: 'Booked', unavailable: 'Not available' };
   var VD_STC = { available: 'ok', booked: 'ok', quote: 'q', waiting: 'wait', unavailable: 'no' };
-  function vdStatus(r) { var k = r && r.status; return k && VD_ST[k] ? [VD_STC[k], VD_ST[k]] : null; }   // [colour, label] from the Status the planner chose
+  function vdStatus(r) { var k = r && r.status; return k && VD_ST[k] ? [VD_STC[k], VK(VD_ST[k])] : null; }   // [colour, label] from the Status the planner chose
   function vdCards() {
-    var cats = [], n = {}; VD.rows.forEach(function (r) { var c = r.category || 'Other'; if (!n[c]) { n[c] = 0; cats.push(c); } n[c]++; });
+    var cats = [], n = {}; VD.rows.forEach(function (r) { var c = r.category || VK('Other'); if (!n[c]) { n[c] = 0; cats.push(c); } n[c]++; });
     if (VD.cat && !n[VD.cat]) VD.cat = '';
-    var inCat = VD.rows.filter(function (r) { return !VD.cat || (r.category || 'Other') === VD.cat; });
+    var inCat = VD.rows.filter(function (r) { return !VD.cat || (r.category || VK('Other')) === VD.cat; });
     var isNo = function (r) { var st = vdStatus(r); return st && st[0] === 'no'; };
     var hiddenN = inCat.filter(isNo).length, shown = VD.showNo ? inCat : inCat.filter(function (r) { return !isNo(r); });
     var chip = function (k, label, num) { return '<button type="button" data-vcat="' + esc(k) + '" class="' + (VD.cat === k ? 'on' : '') + '">' + esc(label) + '<small>' + num + '</small></button>'; };
-    $('vd-cards').innerHTML = (VD.rows.length ? '<div class="vd-chips">' + chip('', 'All', VD.rows.length) + cats.map(function (c) { return chip(c, c, n[c]); }).join('') + '</div>' : '') +
+    $('vd-cards').innerHTML = (VD.rows.length ? '<div class="vd-chips">' + chip('', VK('All'), VD.rows.length) + cats.map(function (c) { return chip(c, c, n[c]); }).join('') + '</div>' : '') +
       (shown.length ? '<div class="vd-list">' + shown.map(function (r) {
         var st = vdStatus(r);
         return '<button type="button" class="vd-row" data-vid="' + esc(r.id) + '"><b>' + esc(r.vendor || '—') + '</b><span class="vd-pr">' + esc(r.price) + '</span><span class="vd-sub">' +
           (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span>' : '') + vdFb(r.feedback) + (VD.cat ? '' : '<span>' + esc(r.category) + '</span>') + (r.client_note ? '<span>· note</span>' : '') + '</span></button>';
-      }).join('') + '</div>' : '<p class="vd-note">' + (VD.rows.length ? 'No vendors to show here.' : 'No vendors yet.') + '</p>') +
-      (hiddenN ? '<button type="button" class="vd-more" data-vno="1">' + (VD.showNo ? 'Hide the ' + hiddenN + ' not available' : 'Show ' + hiddenN + ' not available') + '</button>' : '');
+      }).join('') + '</div>' : '<p class="vd-note">' + (VD.rows.length ? VK('No vendors to show here.') : VK('No vendors yet.')) + '</p>') +
+      (hiddenN ? '<button type="button" class="vd-more" data-vno="1">' + (VD.showNo ? VK('Hide not available') : VK('Show not available')) + ' (' + hiddenN + ')' + '</button>' : '');
   }
   function vdSheet(id) {
     var old = $('vd-sheet'); if (old) { old.remove(); $('vd-scrim').remove(); }
@@ -4878,10 +4893,10 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     sh.innerHTML = '<div class="grab"></div><div class="sh-h"><b>' + esc(r.vendor) + '</b><button type="button" class="sh-x vd-x" aria-label="Close">✕</button></div><div class="sh-b">' +
       '<div><div class="sec">' + esc(r.category) + '</div>' + (r.price ? '<div class="vd-price">' + esc(r.price) + '</div>' : '') + '</div>' +
       (r.availability ? '<div class="vd-avail">' + (st ? '<span class="vd-st vd-st-' + st[0] + '">' + st[1] + '</span> ' : '') + esc(r.availability) + '</div>' : '') +
-      ((d || ig) ? '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a><a href="tel:' + esc(d) + '">Call</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + (/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' : '') +
-      (VD.admin ? '<div class="vd-edit"><div class="sec">Update (only you)</div><label>Status</label><div class="vd-sts">' + ['available', 'waiting', 'quote', 'booked', 'unavailable'].map(function (k) { return '<button type="button" data-st="' + k + '" class="' + VD_STC[k] + (r.status === k ? ' on' : '') + '">' + VD_ST[k] + '</button>'; }).join('') + '</div><label for="vd-e-availability">Availability note</label><textarea id="vd-e-availability" data-e="availability" placeholder="Details, e.g. tasting on 5 Jan, quote sent by WhatsApp">' + esc(r.availability) + '</textarea><label for="vd-e-price">Price range</label><input id="vd-e-price" data-e="price" value="' + esc(r.price) + '"></div>' : '') +
-      '<div><div class="sec">Feedback</div><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + k + '</button>'; }).join('') + '</div></div>' +
-      '<div><div class="sec">Client note</div><textarea id="vd-note" placeholder="Your thoughts about this vendor">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div></div></div>';
+      ((d || ig) ? '<div class="vd-acts">' + (d ? '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">' + VK('WhatsApp') + '</a><a href="tel:' + esc(d) + '">' + VK('Call') + '</a>' : '') + (ig ? '<a href="' + esc(ig) + '" target="_blank" rel="noopener">' + VK(/facebook\.com/i.test(ig) ? 'Facebook' : 'Instagram') + '</a>' : '') + '</div>' : '') +
+      (VD.admin ? '<div class="vd-edit"><div class="sec">' + VK('Update (only you)') + '</div><label>' + VK('Status') + '</label><div class="vd-sts">' + ['available', 'waiting', 'quote', 'booked', 'unavailable'].map(function (k) { return '<button type="button" data-st="' + k + '" class="' + VD_STC[k] + (r.status === k ? ' on' : '') + '">' + VK(VD_ST[k]) + '</button>'; }).join('') + '</div><label for="vd-e-availability">' + VK('Availability note') + '</label><textarea id="vd-e-availability" data-e="availability" placeholder="' + esc(VK('Details, e.g. tasting on 5 Jan, quote sent by WhatsApp')) + '">' + esc(r.availability) + '</textarea><label for="vd-e-price">' + VK('Price range') + '</label><input id="vd-e-price" data-e="price" value="' + esc(r.price) + '"></div>' : '') +
+      '<div><div class="sec">' + VK('Feedback') + '</div><div class="vd-fbs">' + ['Yes', 'Maybe', 'No'].map(function (k) { return '<button type="button" class="' + k + (r.feedback === k ? ' on' : '') + '" data-fb="' + k + '">' + VK(k) + '</button>'; }).join('') + '</div></div>' +
+      '<div><div class="sec">' + VK('Client note') + '</div><textarea id="vd-note" placeholder="' + esc(VK('Your thoughts about this vendor')) + '">' + esc(r.client_note) + '</textarea><div class="vd-saved" id="vd-saved"></div></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(sh);
     var close = function () { vdSaveNote(r); [].forEach.call(sh.querySelectorAll('[data-e]'), function (el) { vdSaveField(r, el); }); vdSheet(null); vdCards(); };
     scrim.addEventListener('click', close); sh.querySelector('.vd-x').addEventListener('click', close);
@@ -4889,7 +4904,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     sh.querySelector('.vd-fbs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-fb]'); if (!b) return; var before = r.feedback; r.feedback = r.feedback === b.dataset.fb ? '' : b.dataset.fb;
       [].forEach.call(this.children, function (x) { x.classList.toggle('on', x.dataset.fb === r.feedback); });
-      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.feedback = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
+      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = VK('Saved'); }).catch(function (er) { r.feedback = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
     });
     $('vd-note').addEventListener('change', function () { vdSaveNote(r); });
     [].forEach.call(sh.querySelectorAll('[data-e]'), function (el) { el.addEventListener('change', function () { vdSaveField(r, el); }); });
@@ -4897,22 +4912,22 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (sts) sts.addEventListener('click', function (e) {
       var b = e.target.closest('[data-st]'); if (!b) return; var before = r.status; r.status = r.status === b.dataset.st ? '' : b.dataset.st;
       [].forEach.call(sts.children, function (x) { x.classList.toggle('on', x.dataset.st === r.status); });
-      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r.status = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
+      vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = VK('Saved'); }).catch(function (er) { r.status = before; $('vd-err').textContent = vdMsg(er); vdSheet(null); vdReload(); });
     });
   }
   function vdSaveField(r, el) {   // the planner's Availability / Price fields in the phone card
     var k = el.dataset.e, v = el.value.trim(); if (v === (r[k] || '')) return;
     var before = r[k]; r[k] = v;
-    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; }).catch(function (er) { r[k] = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
+    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = VK('Saved'); }).catch(function (er) { r[k] = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
   }
   function vdSaveNote(r) {
     var el = $('vd-note'); if (!el || el.value === (r.client_note || '')) return;
     var before = r.client_note; r.client_note = el.value;
-    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = 'Saved'; vdCards(); }).catch(function (er) { r.client_note = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
+    vdQ(r).then(function () { var s2 = $('vd-saved'); if (s2) s2.textContent = VK('Saved'); vdCards(); }).catch(function (er) { r.client_note = before; $('vd-err').textContent = vdMsg(er); vdReload(); });
   }
   function vdDraw() {
     if (!$('vd-grid')) return;
-    $('vd-count').textContent = VD.rows.length + (VD.rows.length === 1 ? ' vendor' : ' vendors');
+    $('vd-count').textContent = VD.rows.length + ' ' + VK(VD.rows.length === 1 ? 'vendor' : 'vendors');
     if (VD.mq && VD.mq.matches) { if (!VD.open) vdCards(); return; }
     var g = vdGrid(); if (g) { $('vd-grid').replaceChildren(); g.draw(VD.rows.slice()); }
   }
@@ -4920,9 +4935,9 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var box = $('vendors');
     if (!box.dataset.b) {
       box.dataset.b = 1;
-      box.innerHTML = '<div class="vd-top"><h1>Vendors</h1><span class="vd-count" id="vd-count"></span><span class="grow"></span>' +
-        (VD.admin ? '<span class="vd-desk"><button type="button" class="vd-btn" id="vd-pastebtn">Paste from Excel</button> <button type="button" class="vd-btn dark" id="vd-addbtn">+ Add vendor</button></span>' : '') + '</div>' +
-        '<p class="vd-note">' + (VD.admin ? 'Recommended vendors for this event. The couple sees this list and fills in Feedback and Client note.' : 'The vendors we recommend for you. Tell us what you think in Feedback and Client note.') + '</p>' +
+      box.innerHTML = '<div class="vd-top"><h1>' + esc(VK('Vendors')) + '</h1><span class="vd-count" id="vd-count"></span><span class="grow"></span>' +
+        (VD.admin ? '<span class="vd-desk"><button type="button" class="vd-btn" id="vd-pastebtn">' + esc(VK('Paste from Excel')) + '</button> <button type="button" class="vd-btn dark" id="vd-addbtn">' + esc(VK('+ Add vendor')) + '</button></span>' : '') + '</div>' +
+        '<p class="vd-note">' + esc(VD.admin ? VK('Recommended vendors for this event. The couple sees this list and fills in Feedback and Client note.') : VK('The vendors we recommend for you. Tell us what you think in Feedback and Client note.')) + '</p>' +
         '<p class="vd-err" id="vd-err" role="alert"></p>' +
         (VD.admin ? '<div class="vd-paste" id="vd-paste" hidden><p>Copy the rows in Excel or Google Sheets (with the heading row if you like) and paste them here. Columns: Category · Vendor · Phone · Instagram · Price range · Availability · Feedback · Client note.</p><textarea id="vd-pastebox" spellcheck="false"></textarea><p id="vd-pasteinfo"></p><button type="button" class="vd-btn dark" id="vd-pastego">Add these vendors</button> <button type="button" class="vd-btn" id="vd-pastecancel">Cancel</button></div>' : '') +
         '<div class="vd-grid" id="vd-grid"></div><div class="vd-cards" id="vd-cards"></div>';
@@ -8386,6 +8401,9 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       // No KaiLocale.static() here: the page may already show the couple's own content, which must never be translated.
       // Budget (new): rebuild in the budget's language (its tables take their headings and menus when they are made)
       if (B2.g.svc) { B2.g = {}; $('budget2').innerHTML = ''; }
+      // Vendors: rebuild in its language (28/12/2026)
+      var sv = $('s-vendors'), svt = sv && sv.lastChild; if (svt && svt.nodeType === 3) svt.nodeValue = kl('Vendors', 'vendors');
+      if ($('vendors').dataset.b) { VD.g = null; $('vendors').dataset.b = ''; $('vendors').innerHTML = ''; if (SECT === 'vendors') vdRender(); }
       if (!$('app').hidden) { render(); if (SECT === 'budget') bgRender(); else if (SECT === 'budget2') b2Render(); else if (SECT === 'sched') schedRender(); else if (SECT === 'brief') briefRender(); }
     }).catch(function () {});
   }
