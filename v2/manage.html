@@ -4799,6 +4799,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     VD.tried = true;
     vdApi('list').then(function (d) {
       VD.on = true; VD.admin = !!d.admin; VD.rows = d.vendors || []; $('s-vendors').hidden = false; $('sect').hidden = false;
+      var lt = $('s-vendors').lastChild; if (lt && lt.nodeType === 3 && window.kl) lt.nodeValue = kl('Vendors', 'vendors');
       if (location.hash === '#vendors' && SECT === 'guests') showSect('vendors'); else if (SECT === 'vendors') vdRender();
     }).catch(function () { VD.on = false; $('s-vendors').hidden = true; });
   }
