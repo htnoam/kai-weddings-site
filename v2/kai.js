@@ -148,7 +148,7 @@
       if (r.error) { var x = new Error('Couldn’t reach the server. Check your connection.'); throw x; }
       var res = r.data || {};
       if (!res.ok) {
-        var e = new Error(res.error || 'Something went wrong.'); e.server = true; e.auth = !!res.auth;
+        var e = new Error(res.error || 'Something went wrong.'); e.server = true; e.auth = !!res.auth; e.reload = !!res.reload;
         if (res.auth && action !== 'ping') showLogin(res.error === 'Please sign in.' ? '' : res.error + ' Signed in as ' + ((session && session.user && session.user.email) || '') + '.');
         throw e;
       }

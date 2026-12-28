@@ -2308,8 +2308,11 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       var se = new Error('Still loading the latest list. Try again in a second.'); se.server = true;
       toast(se.message, null, null, true); return Promise.reject(se);
     }
-    return KAI.api(action, Object.assign({ e: EVENT, sid: SID }, data || {}));
+    return KAI.api(action, Object.assign({ e: EVENT, sid: SID }, data || {})).catch(function (e) { if (e.reload) load(true); throw e; });   // 28/12/2026: numbers moved – reload
   }
+  // 28/12/2026: guest numbers are the place in the list and can move; edits say whose number they meant (the server checks)
+  function nameOf(g) { return g ? (g.first + ' ' + g.last) : ''; }
+  function wasOf(nos) { var w = {}; nos.forEach(function (n) { var g = byNo(n); if (g) w[n] = nameOf(g); }); return w; }
   function saving(state, msg) {
     var el = $('save'); el.hidden = false;
     if (state === 'busy') { S.pending++; el.className = 'save busy'; el.textContent = kl("Saving…","guests"); }
@@ -2358,6 +2361,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   }
   function show(res, keepView) {
       if (window.KaiLocale) KaiLocale.section(SECT);
+      // 28/12/2026: when numbers now point at other people (renumbered), the cell undo history no longer fits
+      if (S.guests.length && typeof G !== 'undefined' && res.guests.some(function (n) { var o = byNo(n.no); return o && o.first !== n.first && o.last !== n.last; })) { G.undo = []; G.redo = []; }
       S.guests = res.guests; S.who = res.who; S.admin = res.admin; S.views = res.views || [];
       S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad(); tabsLoad();
       if (S.admin && $('langbtn').hidden) {   // 28/12/2026: the interface language of this event (Guests always English)
@@ -2837,7 +2842,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       if (Object.keys(fields).some(function (k) { return pdNormal(k, guest[k]) !== pdNormal(k, draft.base[k]) && pdNormal(k, guest[k]) !== fields[k]; }))
         throw new Error('These details were changed by someone else. Your edits remain here. Exit without saving to load the latest details.');
       var alreadySaved = Object.keys(fields).every(function (k) { return pdNormal(k, guest[k]) === fields[k]; });
-      var res = alreadySaved ? { guest: guest } : await api('update', { no: no, fields: fields });
+      var res = alreadySaved ? { guest: guest } : await api('update', { no: no, fields: fields, was: nameOf(guest) });
       Object.assign(byNo(no), guest, res.guest);
       PD = null; S.savedAt = Date.now(); saving('ok');
       $('panel').dataset.no = ''; render();
@@ -3056,7 +3061,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (errs.length) { toast(errs[0], null, null, true); S.open === no && ($('panel').dataset.no = ''); render(); return; }
     var before = Object.assign({}, g); Object.assign(g, changed); render();
     saving('busy');
-    api('update', { no: no, fields: changed }).then(function (res) { Object.assign(g, res.guest); saving('ok'); S.savedAt = Date.now(); if (S.open === no) { $('panel').dataset.no = ''; } render(); })
+    api('update', { no: no, fields: changed, was: nameOf(before) }).then(function (res) { Object.assign(g, res.guest); saving('ok'); S.savedAt = Date.now(); if (S.open === no) { $('panel').dataset.no = ''; } render(); })
       .catch(function (e) { Object.assign(g, before); saving('err'); toast(e.server ? e.message : 'Couldn’t save. Check your connection and try again.', null, null, true); $('panel').dataset.no = ''; render(); });
   }
   function bulk(nos, fields) {
@@ -3076,18 +3081,30 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     if (!window.confirm(question + '\n\n' + names.join('\n') + '\n\nYou can restore ' + (nos.length === 1 ? 'this guest' : 'these guests') + ' from Deleted guests.')) return;
     if (phoneDraft && phoneDraft.saving) return;
     if (phoneDraft) PD = null;
+    // 28/12/2026: delete closes the gap in the numbers; Undo puts each guest back under the guest that was above it
+    var was = wasOf(nos), above = {}, live = S.guests.filter(function (x) { return !x.deleted; }).map(function (x) { return x.no; }).sort(function (a, b) { return a - b; });
+    nos.slice().sort(function (a, b) { return a - b; }).forEach(function (n) { var p = live.indexOf(n); above[n] = p > 0 ? live[p - 1] : 0; });
+    var name = nos.length === 1 ? byNo(nos[0]).first + ' ' + byNo(nos[0]).last : nos.length + ' guests';
     nos.forEach(function (n) { byNo(n).deleted = true; delete S.checked[n]; });
     if (nos.indexOf(S.open) > -1) S.open = null;
     render(); saving('busy');
-    api('delete', { nos: nos }).then(function () {
+    api('delete', { nos: nos, was: was }).then(function (res) {
       saving('ok');
-      var name = nos.length === 1 ? byNo(nos[0]).first + ' ' + byNo(nos[0]).last : nos.length + ' guests';
-      toast('Deleted ' + name, 'Undo', function () { restore(nos); });
+      var mp = res && res.renumbered && res.map;
+      if (mp) load(true);
+      toast('Deleted ' + name, 'Undo', function () {
+        if (!mp) { restore(nos); return; }
+        var back = nos.slice().sort(function (a, b) { return a - b; }), after = {}, w = {};
+        back.forEach(function (n) { after[mp[n]] = above[n] ? mp[above[n]] : 0; w[mp[n]] = was[n]; });
+        saving('busy');
+        api('restore', { nos: back.map(function (n) { return mp[n]; }), after: after, was: w }).then(function () { saving('ok'); toast('Restored ' + name); load(true); })
+          .catch(function (e) { saving('err'); toast(e.server ? e.message : 'Couldn’t restore. Try again.', null, null, true); });
+      });
     }).catch(function (e) { nos.forEach(function (n) { byNo(n).deleted = false; }); if (phoneDraft) { PD = phoneDraft; S.open = openBeforeDelete; } saving('err'); toast(e.server ? e.message : 'Couldn’t delete. Try again.', null, null, true); render(); });
   }
   function restore(nos) {
     nos.forEach(function (n) { byNo(n).deleted = false; }); render(); saving('busy');
-    api('restore', { nos: nos }).then(function () { saving('ok'); toast('Restored ' + (nos.length === 1 ? byNo(nos[0]).first + ' ' + byNo(nos[0]).last : nos.length + ' guests')); })
+    api('restore', { nos: nos, was: wasOf(nos) }).then(function (res) { saving('ok'); if (res && res.renumbered) load(true); toast('Restored ' + (nos.length === 1 ? byNo(nos[0]).first + ' ' + byNo(nos[0]).last : nos.length + ' guests')); })
       .catch(function (e) { nos.forEach(function (n) { byNo(n).deleted = true; }); saving('err'); toast(e.server ? e.message : 'Couldn’t restore. Try again.', null, null, true); render(); });
   }
 
@@ -3476,7 +3493,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     nos.forEach(function (no) { var g = byNo(no); before[no] = Object.assign({}, g); Object.assign(g, byRow[no]); if (S.open === no) $('panel').dataset.no = ''; });
     render(); saving('busy');
     runLimited(nos.map(function (no) { return function () {
-      return api('update', { no: no, fields: byRow[no] }).then(function (res) { Object.assign(byNo(no), res.guest); }, function (e) { Object.assign(byNo(no), before[no]); throw e; });
+      return api('update', { no: no, fields: byRow[no], was: nameOf(before[no]) }).then(function (res) { Object.assign(byNo(no), res.guest); }, function (e) { Object.assign(byNo(no), before[no]); throw e; });
     }; }), 6).then(function (fails) {
       saving(fails.length ? 'err' : 'ok');
       if (fails.length) toast(fails[0].server ? fails[0].message : 'Couldn’t save ' + fails.length + (fails.length === 1 ? ' guest' : ' guests') + '. Check your connection and try again.', null, null, true);
@@ -3731,8 +3748,10 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       '<div class="mh">Change age group</div><div class="seg">' + AGES.map(function (s) { return '<button type="button" data-m="age" data-v="' + s + '" class="' + (!many && g.age === s ? 'cur' : '') + '">' + s + '</button>'; }).join('') + '</div>' +
       '<hr><button type="button" class="mi" role="menuitem" data-m="group">Assign to group…</button>' +
       (many ? '' : ("<button type=\"button\" class=\"mi\" role=\"menuitem\" data-m=\"family\">"+""+kl("Add family member","guests")+""+"</button>") +
+        '<button type="button" class="mi" role="menuitem" data-m="below">Add guest below</button>' +
         (g.phone ? ("<button type=\"button\" class=\"mi\" role=\"menuitem\" data-m=\"wa\">"+""+kl("WhatsApp","guests")+""+"</button><button type=\"button\" class=\"mi\" role=\"menuitem\" data-m=\"copy\">Copy phone</button>") : '')) +
       (grid ? '<button type="button" class="mi" role="menuitem" data-m="add">Add guest' + kb('Ctrl+Shift++') + '</button>' : '') +
+      (S.admin && !S.trash ? '<button type="button" class="mi" role="menuitem" data-m="move">' + (many ? 'Move ' + nos.length + ' guests…' : 'Move to another place…') + '</button>' : '') +
       '<hr><button type="button" class="mi del" role="menuitem" data-m="delete">' + (many ? 'Delete ' + nos.length + ' guests' : 'Delete') + (grid ? kb('Ctrl+−') : '') + '</button>';
     m.hidden = false; $('scrim').hidden = false;
     if (!sheet || window.innerWidth >= 760) {
@@ -3781,6 +3800,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     else if (a === 'status' || a === 'age') { var f = {}; f[a] = b.dataset.v; if (nos.length > 1) bulk(nos, f); else update(g.no, f); }
     else if (a === 'group') pickGroup(nos);
     else if (a === 'family') openAdd(g);
+    else if (a === 'below') openAdd(null, g);
+    else if (a === 'move') moveGuests(nos);
     else if (a === 'wa') window.open(waLink(g.phone), '_blank', 'noopener');
     else if (a === 'copy') copy(g.phone);
     else if (a === 'delete') del(nos);
@@ -3804,6 +3825,25 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       ("<label class=\"f\">"+""+kl("Guest Group","guests")+""+"<input id=\"pick-in\" list=\"groups\" value=\"") + esc(cur) + '" placeholder="e.g. Cohen Family"></label>',
       function () { var v = $('pick-in').value.trim(); if (nos.length > 1) bulk(nos, { group: v }); else update(nos[0], { group: v }); });
   }
+  // 28/12/2026: Noam moves guests to another place in the list (under the chosen guest); the numbers follow, 1, 2, 3…
+  function moveGuests(nos) {
+    nos = nos.filter(function (n) { var g = byNo(n); return g && !g.deleted; }).sort(function (a, b) { return a - b; });
+    if (!nos.length) return;
+    var opts = '<option value="0">At the top of the list</option>' + S.guests.filter(function (x) { return !x.deleted && nos.indexOf(x.no) < 0; })
+      .sort(function (a, b) { return a.no - b.no; }).map(function (x) { return '<option value="' + x.no + '">Under #' + x.no + ' ' + esc(nameOf(x)) + '</option>'; }).join('');
+    pick(nos.length === 1 ? 'Move ' + nameOf(byNo(nos[0])) + ' (#' + nos[0] + ')' : 'Move ' + nos.length + ' guests',
+      '<label class="f">Put ' + (nos.length === 1 ? 'this guest' : 'them') + '<select id="pick-in">' + opts + '</select></label>' +
+      '<p class="hint" style="margin:8px 0 0">The numbers update by themselves and stay in order.</p>',
+      function () {
+        var after = Number($('pick-in').value) || 0, aw = {};
+        if (after) aw[after] = nameOf(byNo(after));
+        saving('busy');
+        api('move', { nos: nos, after: after, was: Object.assign(wasOf(nos), aw) }).then(function () { saving('ok'); toast(nos.length === 1 ? 'Moved' : 'Moved ' + nos.length + ' guests'); load(true); })
+          .catch(function (e) { saving('err'); toast(e.server ? e.message : 'Couldn’t move. Try again.', null, null, true); });
+      });
+    var sel = $('pick-in'), prev = byNo(nos[0]) && S.guests.filter(function (x) { return !x.deleted && x.no < nos[0] && nos.indexOf(x.no) < 0; }).sort(function (a, b) { return b.no - a.no; })[0];
+    if (sel && prev) sel.value = String(prev.no);
+  }
   $('pickform').addEventListener('submit', function (e) { e.preventDefault(); if (pickApply && pickApply() === false) return; $('dlg2').hidden = true; });
   $('pick-cancel').addEventListener('click', function () { $('dlg2').hidden = true; });
 
@@ -3823,9 +3863,11 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   });
 
   // ---------- add guest ----------
-  function openAdd(from) {
+  // 28/12/2026: `below` = "Add guest below" that guest. A family member (same phone) goes under the family by itself.
+  function openAdd(from, below) {
     if (S.stale) { toast('Still loading the latest list. Try again in a second.', null, null, true); return; }
-    $('dlg-title').textContent = from ? 'Add family member' : 'Add Guest';
+    S.addAfter = below ? below.no : null;
+    $('dlg-title').textContent = from ? 'Add family member' : below ? 'Add guest below ' + nameOf(below) + ' (#' + below.no + ')' : 'Add Guest';
     ['a-first', 'a-last', 'a-notes'].forEach(function (id) { $(id).value = ''; });
     $('a-phone').value = from ? prettyPhone(from.phone) : '';
     $('a-group').value = from ? from.group : '';
@@ -3840,8 +3882,11 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     f.phone = normPhone(f.phone);
     ['a-save', 'a-another'].forEach(function (id) { $(id).disabled = true; });
     saving('busy');
-    api('add', { guest: f }).then(function (res) {
-      S.guests.push(res.guest); saving('ok'); toast('Added ' + res.guest.first + ' ' + res.guest.last + ' as Guest No. ' + res.guest.no);
+    var req = { guest: f }; if (S.addAfter && byNo(S.addAfter)) req.after = S.addAfter;
+    api('add', req).then(function (res) {
+      if (res.renumbered) load(true); else S.guests.push(res.guest);
+      if (S.addAfter) S.addAfter = res.guest.no;   // "Save and add another" continues under the one just added
+      saving('ok'); toast('Added ' + res.guest.first + ' ' + res.guest.last + ' as Guest No. ' + res.guest.no);
       if (another) { $('a-first').value = ''; $('a-notes').value = ''; $('a-err').hidden = true; $('a-first').focus(); $('dlg-title').textContent = kl("Add family member","guests"); }
       else $('dlg').hidden = true;
       render();
