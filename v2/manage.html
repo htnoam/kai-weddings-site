@@ -1822,7 +1822,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span><a class="drivelink" id="drivelink" hidden target="_blank" rel="noopener" title="The couple’s Google Drive folder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Drive</a><button type="button" class="drivelink" id="langbtn" hidden title="Interface language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Language · שפה</button></div>
+    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span><a class="drivelink" id="drivelink" hidden target="_blank" rel="noopener" title="The couple’s Google Drive folder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Drive</a><button type="button" class="drivelink" id="langbtn" hidden title="Interface language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Tabs & language</button></div>
     <nav class="sect" id="sect" aria-label="Sections" hidden>
       <b class="sect-h" id="sect-h"></b>
       <button type="button" id="s-guests" class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>Guests</button>
@@ -2359,7 +2359,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function show(res, keepView) {
       if (window.KaiLocale) KaiLocale.section(SECT);
       S.guests = res.guests; S.who = res.who; S.admin = res.admin; S.views = res.views || [];
-      S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad();
+      S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad(); tabsLoad();
       if (S.admin && $('langbtn').hidden) {   // 28/12/2026: the interface language of this event (Guests always English)
         $('langbtn').hidden = false;
         $('langbtn').onclick = function () {
@@ -4787,6 +4787,30 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     else if (SECT === 'sched' && SC.mode === 'view') schedRender();
   }
 
+  // ----- Tabs, 28/12/2026: which tabs this event shows (settings.Tabs). Hiding only; nothing is deleted.
+  // The old Budget is hidden on computers unless Noam switches it back on (phones keep using its phone view).
+  var TABS = { loaded: false, t: {} };
+  var TAB_BTN = { sched: 's-sched', sched2: 's-sched2', brief: 's-brief', budget: 's-budget', budget2: 's-budget2', tasks: 's-tasks', vendors: 's-vendors', ebook: 's-ebook' };
+  function tabsPhone() { return window.matchMedia && window.matchMedia('(max-width:759px)').matches; }
+  function tabOff(k) { if (k === 'budget' && TABS.t.budget === undefined) return TABS.t.budget2 !== false; return TABS.t[k] === false; }
+  function tabsApply() {
+    Object.keys(TAB_BTN).forEach(function (k) {
+      var b = $(TAB_BTN[k]); if (!b || b.hidden) return;
+      if (k === 'budget' && tabsPhone()) return;   // phones: the budget's phone view
+      if (tabOff(k)) b.hidden = true;
+    });
+    var b2 = $('s-budget2'), t2 = b2 && b2.lastChild;   // when it is the only budget, it is just "Budget"
+    if (t2 && t2.nodeType === 3) t2.nodeValue = tabOff('budget') ? kl('Budget', 'budget') : kl('Budget (new)', 'budget');
+    if (SECT !== 'guests' && TAB_BTN[SECT] && $(TAB_BTN[SECT]) && $(TAB_BTN[SECT]).hidden && !(SECT === 'budget' && tabsPhone())) showSect(SECT === 'budget' && !$('s-budget2').hidden ? 'budget2' : 'guests');
+  }
+  function tabsLoad() {
+    if (TABS.loaded) return; TABS.loaded = true;
+    KAI.ready().then(function () { return KAI.sb.rpc('kai_event_tabs', { p_slug: EVENT }); }).then(function (r) {
+      if (r && r.data && r.data.ok) { TABS.t = r.data.tabs || {}; tabsApply(); }
+    }).catch(function () {});
+    // tabs that other parts switch on later stay hidden when they are off
+    new MutationObserver(function () { tabsApply(); }).observe($('sect'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
   // ----- Vendors, 17/12/2026: the event's recommended vendors (server table event_vendors, switched on per event with settings.Vendors = 'on').
   // Desktop: the shared table (KaiTable). Phone: cards. The planner edits everything; the couple fills Feedback and Client note (the server enforces it).
   var VD = { tried: false, on: false, rows: [], admin: false, g: null, cat: '', showNo: false, open: null, mq: window.matchMedia ? window.matchMedia('(max-width:759px)') : null };
@@ -5243,6 +5267,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   // Three sections: guests (the list), sched (schedule), brief (questions). The last two hide the guest list's own bars.
   var SECT = 'guests';
   function showSect(name) {
+    if (name === 'budget' && tabOff('budget') && !$('s-budget2').hidden && !tabsPhone()) name = 'budget2';   // 28/12/2026
     if (name !== 'guests' && PD && (pdDirty() || PD.saving)) { pdLeave(function () { PD = null; S.open = null; render(); showSect(name); }); return; }
     if (name !== 'guests' && PD) { PD = null; S.open = null; render(); }
     if (SECT === 'tasks' && name !== 'tasks' && window.KaiTasks && !KaiTasks.canLeave(function () { showSect(name); })) return;
@@ -5345,7 +5370,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   }
   function bgLoad(b, sheet) {
     BG.on = !!b && typeof b === 'object'; $('s-budget').hidden = !BG.on; BG.sheet = sheet || '';
-    $('s-budget2').hidden = !(BG.on && S.admin && b.source === 'sheet');   // 14/12/2026: Budget (new) – Noam only, a preview next to the regular Budget
+    $('s-budget2').hidden = !(BG.on && b.source === 'sheet');   // 14/12/2026: Budget (new) · 28/12/2026: for everyone (the old Budget is hidden on computers by the Tabs setting)
+    tabsApply();
     setTimeout(function () { if (SECT === 'budget2') b2Render(); }, 0);
     if (!BG.on) { if (SECT === 'budget') showSect('guests'); return; }
     if (BG.dirty || BG.saving || $('budget').contains(document.activeElement) && /INPUT|SELECT|TEXTAREA|IFRAME/.test(document.activeElement.tagName)) return;   // don't wipe what Noam is typing
@@ -5737,13 +5763,14 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     $('b2-cols').addEventListener('click', function (e) { e.stopPropagation(); B2.g[B2.tab].columnsMenu($('b2-cols')); });
     $('b2-svc').addEventListener('click', function (e) { var td = e.target.closest('td[data-k=paid]'); if (td && td.querySelector('.b2-link')) b2Open(td.parentNode.dataset.id); });
   }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-b2pay]')) payOpen('line', { line: '' }); });   // 28/12/2026: + Payment in Budget (new)
   function b2Head() {   // the totals, the two-currencies note and the tab counts – from the latest data
     var K = function (t) { return kl(t, 'budget'); }, url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(BG.sheet) + '/edit';
     $('budget2').dir = bvHe() ? 'rtl' : 'ltr';
     var T = { e: b2Sum(B2.rows, '', function (r) { return r.total; }), ep: b2Sum(B2.rows, '', function (r) { return r.paid; }), i: b2Sum(B2.rows, '₪', function (r) { return r.total; }), ip: b2Sum(B2.rows, '₪', function (r) { return r.paid; }) };
     var two = function (e, i) { return '<b>' + (T.e || !T.i ? bgMoney(e, '') : bgMoney(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + bgMoney(i, '₪') + '</b>' : ''); };
-    var h = '<div class="b2-top"><h1>' + esc(K('Budget')) + ' <span class="b2-new">' + esc(K('new')) + '</span></h1><span class="b2-sub">' + esc(K('Preview – view only. The same data as Budget; amounts and payments are still changed there or in the Google Sheet.')) + '</span><span class="grow"></span>' +
-      (BG.sheet ? '<a class="bv-gs" href="' + url + '" target="_blank" rel="noopener">' + esc(K('Edit in Google Sheets ↗')) + '</a>' : '') + '</div>';
+    var h = '<div class="b2-top"><h1>' + esc(K('Budget')) + (tabOff('budget') ? '</h1>' : ' <span class="b2-new">' + esc(K('new')) + '</span></h1><span class="b2-sub">' + esc(K('Preview – view only. The same data as Budget; amounts and payments are still changed there or in the Google Sheet.')) + '</span>') + '<span class="grow"></span>' +
+      (S.admin ? '<button type="button" class="bv-pay" data-b2pay="">' + esc(K('+ Payment')) + '</button> ' : '') + (BG.sheet && S.admin ? '<a class="bv-gs" href="' + url + '" target="_blank" rel="noopener">' + esc(K('Edit in Google Sheets ↗')) + '</a>' : '') + '</div>';
     // 28/12/2026: the very same summary strip as the old Budget tab (ring, labels, “+”, services and vendors)
     var P = T.e ? (T.e ? Math.round(100 * T.ep / T.e) : 0) : (T.i ? Math.round(100 * T.ip / T.i) : 0), nV = B2.vend.filter(function (v) { return v.name && v.name !== 'Not booked yet'; }).length;
     var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab, 'budget') + '</span><b>' + (T.e ? bgMoney(e, '') : bgMoney(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + bgMoney(i, '₪') + '</b>' : '') + '</div>'; };
@@ -5775,7 +5802,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
       '<div class="b2-pl">' + (ps.length ? ps.map(function (p) { return '<div><span>' + esc(p.date || '—') + '<small>' + esc([p.method, p.by].filter(Boolean).join(' · ')) + '</small></span><span><b>' + bgMoney(p.amount, p.cur) + '</b>' + (p.receipt ? '<a href="' + esc(p.receipt) + '" target="_blank" rel="noopener">' + esc(K('Receipt ↗')) + '</a>' : p.hasReceipt ? '<small>' + esc(K('Receipt ✓')) + '</small>' : '') + '</span></div>'; }).join('')
         : '<p class="b2-mut">' + esc(K('No payments recorded in the app for this service.')) + '</p>') + '</div>' +
       (r.paid && Math.abs(ps.reduce(function (a, p) { return a + p.amount; }, 0) - r.paid) > 0.5 ? '<p class="b2-mut">' + esc(K('Part of the paid amount comes straight from the Google Sheet.')) + '</p>' : '') +
-      '<p class="b2-mut">' + esc(K('To record a payment, use + Payment in Budget.')) + '</p>';
+      (S.admin ? '<p class="b2-mut">' + esc(K('To record a payment, use + Payment at the top.')) + '</p>' : '');
     d.hidden = false; d.querySelector('.b2-x').addEventListener('click', function () { d.hidden = true; });
   }
   document.addEventListener('keydown', function (e) { var d = $('b2-drawer'); if (e.key === 'Escape' && d && !d.hidden) d.hidden = true; });

@@ -425,5 +425,6 @@ KaiLocale.setDictionary({
  "This vendor was changed from another device. The list was refreshed; please try again.": "הספק הזה השתנה ממכשיר אחר. הרשימה רועננה, נסו שוב.",
  "Couldn’t save. Check the connection and try again.": "לא ניתן לשמור. בדקו את החיבור ונסו שוב.",
  "Recommended vendors for this event. The couple sees this list and fills in Feedback and Client note.": "הספקים המומלצים לאירוע. הזוג רואה את הרשימה וממלא משוב והערות.",
- "The vendors we recommend for you. Tell us what you think in Feedback and Client note.": "הספקים שאנחנו ממליצים לכם עליהם. ספרו לנו מה דעתכם במשוב ובהערה."
+ "The vendors we recommend for you. Tell us what you think in Feedback and Client note.": "הספקים שאנחנו ממליצים לכם עליהם. ספרו לנו מה דעתכם במשוב ובהערה.",
+ "To record a payment, use + Payment at the top.": "כדי לרשום תשלום, לוחצים על + תשלום למעלה."
 });
