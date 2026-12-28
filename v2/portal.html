@@ -516,8 +516,9 @@ input.num::placeholder{color:#9A9AA1;text-transform:none}
   // ---------- family ----------
   function renderFamily() {
     var t = T[L], fam = P.family;
-    var last = fam[0] ? fam[0].last : '', sameLast = fam.every(function (g) { return g.last.toLowerCase() === last.toLowerCase(); });
-    $('hello').textContent = fam.length > 1 && sameLast ? t.helloFam + last + (t.helloFamEnd || '') : t.hello + (fam[0] ? fam[0].first : '');   // 06/12/2026: English reads “Hi, Levi family” (it said “Hi, Levi”)
+    // 28/12/2026: everyone on this phone by first name (“Hi, Shahar & Roy”, “Hi, Tali, Haim & Noa”), so each guest sees they're included
+    var names = fam.map(function (g) { return g.first; }).filter(Boolean), and = L === 'he' ? ' ו-' : ' & ';
+    $('hello').textContent = t.hello + (names.length > 1 ? names.slice(0, -1).join(', ') + and + names[names.length - 1] : (names[0] || ''));
     $('who-phone').textContent = pretty(PHONE);
     // Stay and info appear once there's something in them (they can be turned on early).
     var hasStay = fam.some(function (g) { return g.room || g.table || g.checkIn || g.checkOut; });
