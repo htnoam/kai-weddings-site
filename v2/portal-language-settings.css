@@ -1,3 +1,44 @@
-.kl-settings{border:1px solid #E5E5EA;border-radius:16px;background:#F2F2F7;color:#1C1C1E;width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;box-sizing:border-box}
-.kl-settings::backdrop{background:#0005}.kl-settings form{display:flex;flex-direction:column;max-height:calc(100dvh - 34px)}.kl-settings header{display:flex;align-items:center;gap:12px;background:#fff;padding:16px;border-bottom:1px solid #E5E5EA}.kl-settings h2{margin:4px 0 0;font-size:25px;font-weight:700;line-height:1.2}.kl-settings small,.kl-settings p{color:#636366;font-size:14px}.kl-settings .kl-close{width:44px;height:44px;border:0;background:none;color:#007AFF;font-size:30px}.kl-body{padding:16px;overflow:auto}.kl-body>p:first-child{margin-top:0}.kl-body section{background:#fff;border-radius:12px;padding:12px 14px}.kl-body section>label{display:block;font-weight:600;margin-bottom:8px}.kl-body select{font:inherit;min-height:44px;border:1px solid #E5E5EA;background:#F8F8FA;border-radius:8px;padding:7px 10px;max-width:100%;color:#1C1C1E}.kl-body>section>select{width:100%;margin-bottom:5px}.kl-body small{display:block}.kl-body h3{font-size:15px;color:#636366;margin:22px 0 8px}.kl-row{display:flex!important;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #E5E5EA;padding:9px 0;margin:0!important;font-weight:400!important}.kl-row:last-child{border:0}.kl-row>span:last-child{max-width:65%}.kl-row select{width:100%;font-size:14px}.kl-row small{min-height:0;margin-top:3px}.kl-row small:empty{display:none}.kl-settings footer{padding:12px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid #E5E5EA;background:#fff}.kl-settings footer .primary{background:#007AFF;border:0;color:#fff;width:100%;min-height:46px;border-radius:10px;font:600 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}.kl-settings .kl-error{color:#B42318;margin:0 0 8px}.kl-settings .kl-error:empty{display:none}
-@media(max-width:759px){.kl-settings{width:100%;height:100dvh;max-height:100dvh;max-width:none;border:0;border-radius:0}.kl-settings form{height:100%;max-height:100%}.kl-body{flex:1;min-height:0}.kl-settings header{padding-top:max(16px,env(safe-area-inset-top))}}
+/* Event settings window (tabs + interface language). 28/12/2026: the compact iPhone-style look Noam chose. */
+.kl-settings{border:0;border-radius:16px;background:#F2F2F7;color:#1C1C1E;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;font:15px/1.4 Assistant,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;box-sizing:border-box;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden}
+.kl-settings *{box-sizing:border-box}
+.kl-settings::backdrop{background:rgba(0,0,0,.35)}
+.kl-settings form{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);margin:0}
+.kl-settings header{background:#fff;padding:12px 14px 10px;border-bottom:1px solid #E5E5EA}
+.kl-hrow{display:flex;align-items:center;gap:10px}
+.kl-hrow>div{flex:1}
+.kl-hrow small{display:block;color:#6C6C70;font-size:12px}
+.kl-hrow h2{margin:1px 0 0;font-size:18px;line-height:1.2;font-weight:700}
+.kl-close{width:30px;height:30px;border-radius:15px;border:0;background:#F2F2F7;color:#6C6C70;font-size:15px;cursor:pointer;flex:none}
+.kl-seg{display:flex;background:#E9E9EE;border-radius:8px;padding:2px;margin-top:10px}
+.kl-seg button{flex:1;border:0;background:transparent;border-radius:6px;padding:5px 0;font:600 14px Assistant,sans-serif;color:#6C6C70;cursor:pointer}
+.kl-seg button.on{background:#fff;color:#1C1C1E;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kl-body{padding:10px 12px 4px;overflow:auto;flex:1;min-height:0}
+.kl-cap{font-size:12px;color:#6C6C70;margin:2px 4px 6px}
+.kl-card{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.kl-row{display:flex;align-items:center;gap:10px;padding:7px 12px;min-height:44px;border-top:1px solid #E5E5EA;margin:0;font-weight:400}
+.kl-row:first-child{border-top:0}
+.kl-ic{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:#fff;flex:none}
+.kl-ic svg{width:14px;height:14px}
+.kl-nm{flex:1;min-width:0}
+.kl-nm b{display:block;font-weight:600;font-size:15px}
+.kl-nm span{font-size:12px;color:#6C6C70}
+.kl-row.off .kl-nm b{color:#8E8E93}
+.kl-sw{position:relative;width:42px;height:25px;flex:none}
+.kl-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;width:100%;height:100%}
+.kl-sw i{position:absolute;inset:0;border-radius:13px;background:#E9E9EB;transition:background .2s}
+.kl-sw i::after{content:"";position:absolute;top:2px;right:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:right .2s}
+.kl-sw input:checked+i{background:#34C759}
+.kl-sw input:checked+i::after{right:19px}
+.kl-sw input:focus-visible+i{outline:2px solid #007AFF;outline-offset:2px}
+.kl-lock{font-size:12px;color:#6C6C70;font-weight:600}
+.kl-pick{display:flex;background:#E9E9EE;border-radius:8px;padding:2px;flex:none}
+.kl-pick button{border:0;background:transparent;border-radius:6px;padding:4px 9px;font:600 12.5px Assistant,sans-serif;color:#6C6C70;cursor:pointer}
+.kl-pick button.on{background:#fff;color:#1C1C1E;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.kl-big .kl-pick button{padding:5px 14px;font-size:14px}
+.kl-settings footer{padding:10px 12px 12px;background:#fff;border-top:1px solid #E5E5EA}
+.kl-save{width:100%;min-height:40px;border:0;border-radius:9px;background:#2F3E55;color:#fff;font:700 15px Assistant,sans-serif;cursor:pointer}
+.kl-save:disabled{opacity:.45;cursor:default}
+.kl-error{color:#B42318;margin:0 0 8px;font-size:13px}
+.kl-error:empty{display:none}
+@media (prefers-reduced-motion:reduce){.kl-sw i,.kl-sw i::after{transition:none}}
+@media(max-width:759px){.kl-settings{width:100%;height:100dvh;max-height:100dvh;max-width:none;border-radius:0}.kl-settings form{height:100%;max-height:100%}.kl-settings header{padding-top:max(12px,env(safe-area-inset-top))}.kl-settings footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
