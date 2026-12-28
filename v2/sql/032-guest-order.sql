@@ -10,8 +10,6 @@
 --     else (the list was renumbered a moment ago), nothing is changed and the screen reloads.
 --   * "Possible duplicate of #N" notes now name the guest instead (numbers move).
 
-revoke all on function public.kai_order_apply(uuid, int[]), public.kai_place_family(uuid, int[]), public.kai_place_after(uuid, int[], int), public.kai_place_new(uuid) from public, anon, authenticated;  -- (run after the functions below exist)
-
 -- Renumber the event so the non-deleted guests follow `ord` (then the trash). Does nothing when that is already the order.
 create or replace function public.kai_order_apply(ev uuid, ord int[]) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
@@ -88,6 +86,8 @@ begin
   select array_agg(x::int) into nos from unnest(string_to_array(s, ',')) x where x ~ '^[0-9]+$';
   return public.kai_place_family(ev, nos);
 end $$;
+
+revoke all on function public.kai_order_apply(uuid, int[]), public.kai_place_family(uuid, int[]), public.kai_place_after(uuid, int[], int), public.kai_place_new(uuid) from public, anon, authenticated;
 
 -- Existing notes: "Possible duplicate of #N" → the guest's name (numbers move from now on).
 update public.guests g set notes = regexp_replace(g.notes, 'Possible duplicate of #' || d."no" || '(?![0-9])', 'Possible duplicate of ' || d."first" || ' ' || d."last")
@@ -249,4 +249,12 @@ begin$q$);
     return jsonb_build_object('ok', true, 'renumbered', mp is not null, 'map', mp, 'guests', public.kai_guests(ev));
   end if;$q$);
   execute d;
+end $m$;
+
+-- kai_renumber ran only from SQL before; through the API a DELETE needs a WHERE clause:
+do $m$
+declare d text := pg_get_functiondef('public.kai_renumber'::regproc);
+begin
+  if position('  delete from kai_map;' in d) = 0 then raise exception 'kai_renumber: no match'; end if;
+  execute replace(d, '  delete from kai_map;', '  delete from kai_map where true;   -- 28/12/2026: API calls refuse a DELETE without WHERE');
 end $m$;
