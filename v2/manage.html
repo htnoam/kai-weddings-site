@@ -94,6 +94,10 @@ button:disabled { cursor: default; opacity: .55; }
 .brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .couple { font: 600 28px/1 var(--serif); color: var(--ink); }
 .when { font-size: 14px; color: var(--soft); }
+.drivelink { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--line, #e2ded5); border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--text, #2F3E55); text-decoration: none; background: #fff; white-space: nowrap; }
+.drivelink:hover { border-color: #B8955A; }
+.drivelink svg { width: 15px; height: 15px; }
+.drivelink[hidden] { display: none; }
 .me { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
 .save { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .save.ok { color: var(--ok); } .save.busy { color: var(--soft); } .save.err { color: var(--bad); }
@@ -1813,7 +1817,7 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span></div>
+    <div class="brand"><button type="button" class="menubtn" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="sect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="toadmin" id="toadmin" hidden aria-label="All events" title="All events">‹ Events</a><span class="couple" id="couple">Guest List</span><span class="when" id="when"></span><a class="drivelink" id="drivelink" hidden target="_blank" rel="noopener" title="The couple’s Google Drive folder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>Drive</a></div>
     <nav class="sect" id="sect" aria-label="Sections" hidden>
       <b class="sect-h" id="sect-h"></b>
       <button type="button" id="s-guests" class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>Guests</button>
@@ -2350,7 +2354,8 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
   function show(res, keepView) {
       if (window.KaiLocale) KaiLocale.section(SECT);
       S.guests = res.guests; S.who = res.who; S.admin = res.admin; S.views = res.views || [];
-      S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad(); if (S.admin && location.hash === '#event-book' && SECT === 'guests') setTimeout(function () { showSect('ebook'); }, 0); else if (SECT === 'ebook') setTimeout(ebRender, 0);
+      S.wedding = res.wedding || {}; $('s-ebook').hidden = !S.admin; if (!VD.tried) vdLoad();
+      if (S.admin && !$('drivelink').dataset.b) { $('drivelink').dataset.b = 1; KAI.sb.rpc('kai_event_folder', { p_slug: EVENT }).then(function (r) { var f = r && r.data && r.data.ok && r.data.folder; if (f) { $('drivelink').href = 'https://drive.google.com/drive/folders/' + encodeURIComponent(f); $('drivelink').hidden = false; } }).catch(function () {}); } if (S.admin && location.hash === '#event-book' && SECT === 'guests') setTimeout(function () { showSect('ebook'); }, 0); else if (SECT === 'ebook') setTimeout(ebRender, 0);
       // Noam: a way back to all the events (the home-screen app opens the guest list in the same window).
       if (S.admin) { $('toadmin').href = location.pathname.indexOf('/v2/') === 0 ? '/v2/admin' : '/admin'; $('toadmin').hidden = false; }
       S.reminders = res.reminders || {}; S.reminderText = res.reminderText || ''; S.lang = res.lang || 'he';

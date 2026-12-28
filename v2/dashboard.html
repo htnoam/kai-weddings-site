@@ -656,7 +656,11 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
       Promise.resolve(PTR_REFRESH()).catch(function () {}).then(function () { busy = false; tip.classList.remove('go'); tip.style.opacity = 0; });
     }, { passive: true });
   })();
+  // 28/12/2026: each event's Google Drive folder (settings "Drive Folder"), for "Open Drive folder" in the ⋯ menu
+  var FOLD = {};
+  function loadFolders() { KAI.ready().then(function () { return KAI.sb.rpc('kai_event_folders'); }).then(function (r) { if (r && r.data && r.data.ok) FOLD = r.data.folders || {}; }).catch(function () {}); }
   function load() {
+    loadFolders();
     var saved = null; try { saved = JSON.parse(localStorage.getItem('kai-v2-events') || 'null'); } catch (x) {}
     if (saved && saved.events && !EVENTS.length) { EVENTS = saved.events; render(); }
     else if (!EVENTS.length) { $('gate').hidden = false; $('gate').textContent = 'Loading events…'; }
@@ -754,7 +758,7 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
     if (MENU === b.dataset.menu && !$('menu').hidden) { closeMenu(); return; }
     var ev = EVENTS.filter(function (x) { return x.slug === b.dataset.menu; })[0]; if (!ev) return;
     MENU = ev.slug; var m = $('menu');
-    m.innerHTML = (ev.rsvpOff ? '' : '<button type="button" data-act="editrsvp">Edit RSVP form</button>') + '<button type="button" data-act="welcome">' + (ev.welcome && ev.welcome.sent ? 'Send the welcome email again' : 'Send the welcome email') + '</button>' + (ev.rsvpOff ? '' : '<button type="button" data-act="rsvpoff">Turn off the RSVP form</button>') + '<button type="button" data-act="end">' + (ev.status === 'Ended' ? 'Move back to active events' : 'Mark as ended') + '</button>' +
+    m.innerHTML = (FOLD[ev.slug] ? '<button type="button" data-act="drive">Open Drive folder</button>' : '') + (ev.rsvpOff ? '' : '<button type="button" data-act="editrsvp">Edit RSVP form</button>') + '<button type="button" data-act="welcome">' + (ev.welcome && ev.welcome.sent ? 'Send the welcome email again' : 'Send the welcome email') + '</button>' + (ev.rsvpOff ? '' : '<button type="button" data-act="rsvpoff">Turn off the RSVP form</button>') + '<button type="button" data-act="end">' + (ev.status === 'Ended' ? 'Move back to active events' : 'Mark as ended') + '</button>' +
       '<button type="button" class="del" data-act="del">Delete event…</button>';
     m.hidden = false;
     var r = b.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
@@ -765,6 +769,7 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
   $('menu').addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var ev = EVENTS.filter(function (x) { return x.slug === MENU; })[0]; closeMenu(); if (!ev) return;
+    if (b.dataset.act === 'drive') { window.open('https://drive.google.com/drive/folders/' + encodeURIComponent(FOLD[ev.slug]), '_blank', 'noopener'); return; }
     if (b.dataset.act === 'del') { openDelete(ev); return; }
     if (b.dataset.act === 'rsvpoff') { rsvpForm(ev, false); return; }
     if (b.dataset.act === 'welcome') { openWelcome(ev); return; }
@@ -988,7 +993,11 @@ tr.ended td { color: var(--soft); background: var(--soft-surface); }
       // 27/12/2026: the event's Drive folder (KAI EVENTS › <couple>, with Payments and Contracts) and its budget sheet from the KAI template,
       // connected so the Budget tab shows. Done by the Hub through budget-hub; if it fails the event is still created.
       return KAI.ready().then(function () { return KAI.sb.functions.invoke('budget-hub', { body: { action: 'eventFolder', slug: res.event.slug, couple: res.event.couple || f.couple } }); })
-        .then(function (r) { res.folder = !!(r && r.data && r.data.ok); return res; }, function () { res.folder = false; return res; });
+        .then(function (r) {
+          res.folder = !!(r && r.data && r.data.ok);
+          if (res.folder && r.data.folder) { FOLD[res.event.slug] = r.data.folder; return KAI.sb.rpc('kai_event_folder', { p_slug: res.event.slug, p_folder: r.data.folder }).then(function () { return res; }, function () { return res; }); }
+          return res;
+        }, function () { res.folder = false; return res; });
     }).then(function (res) {
       if (!$('n-wel').checked) return res;
       var w = welcomeMail({ couple: res.event.couple || f.couple, date: f.date, venue: f.venue, country: f.country, slug: res.event.slug }, $('n-wlang').value);
