@@ -715,6 +715,7 @@ td.miss { background: #FFF6DE; box-shadow: inset 0 0 0 1px #F0D48A; }
 .b2-top h1 { margin: 0; font-size: 26px; }
 .b2-new { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #FFF1D6; color: #8A5A12; border-radius: 6px; padding: 2px 8px; vertical-align: middle; }
 .b2-sub { color: var(--muted); font-size: 13.5px; }
+#budget2 .bv-strip { color: #1D2433; font-variant-numeric: tabular-nums; margin-bottom: 12px; }   /* 28/12/2026: the old tab's strip, inside Budget (new) */
 .b2-strip { display: grid; grid-template-columns: repeat(3, 1fr) 140px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; }
 .b2-strip > div { padding: 12px 18px; border-left: 1px solid #EFEBE4; }
 .b2-strip > div:first-child { border-left: 0; }
@@ -5727,7 +5728,12 @@ body.in-sched #app, body.in-sched #stats, body.in-sched #sumline, body.in-sched 
     var two = function (e, i) { return '<b>' + (T.e || !T.i ? bgMoney(e, '') : bgMoney(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + bgMoney(i, '₪') + '</b>' : ''); };
     var h = '<div class="b2-top"><h1>' + esc(K('Budget')) + ' <span class="b2-new">' + esc(K('new')) + '</span></h1><span class="b2-sub">' + esc(K('Preview – view only. The same data as Budget; amounts and payments are still changed there or in the Google Sheet.')) + '</span><span class="grow"></span>' +
       (BG.sheet ? '<a class="bv-gs" href="' + url + '" target="_blank" rel="noopener">' + esc(K('Edit in Google Sheets ↗')) + '</a>' : '') + '</div>';
-    h += '<div class="b2-strip"><div><span>' + esc(K('Total')) + '</span>' + two(T.e, T.i) + '</div><div class="ok"><span>' + esc(K('Paid')) + '</span>' + two(T.ep, T.ip) + '</div><div class="acc"><span>' + esc(K('Left to pay')) + '</span>' + two(T.e - T.ep, T.i - T.ip) + '</div><div><span>' + esc(K('Services')) + '</span><b>' + B2.rows.length + '</b></div></div>';
+    // 28/12/2026: the very same summary strip as the old Budget tab (ring, labels, “+”, services and vendors)
+    var P = T.e ? (T.e ? Math.round(100 * T.ep / T.e) : 0) : (T.i ? Math.round(100 * T.ip / T.i) : 0), nV = B2.vend.filter(function (v) { return v.name && v.name !== 'Not booked yet'; }).length;
+    var kpi = function (lab, e, i, cls) { return '<div class="bv-k' + (cls ? ' ' + cls : '') + '"><span class="bv-lab">' + kl(lab, 'budget') + '</span><b>' + (T.e ? bgMoney(e, '') : bgMoney(i, '₪')) + '</b>' + (T.e && T.i ? '<b><em class="bv-plus">+</em>' + bgMoney(i, '₪') + '</b>' : '') + '</div>'; };
+    h += '<div class="bv-strip"><div class="bv-k bv-kr"><div class="bv-rw">' + bvRing(P, 64, 7, '#EEF1F6', T.e ? '#4F6BED' : '#14A38B') + '<b>' + P + '%</b></div><div><span class="bv-lab">' + kl('Paid so far', 'budget') + '</span><small>' + kl(T.e ? 'of the euro budget' : 'of the budget', 'budget') + '</small></div></div>' +
+      kpi('Total', T.e, T.i) + kpi('Paid', T.ep, T.ip, 'ok') + kpi('Left to pay', T.e - T.ep, T.i - T.ip, 'acc') +
+      '<div class="bv-k"><span class="bv-lab">' + kl('Services', 'budget') + '</span><b>' + B2.rows.length + '</b><small>' + nV + ' ' + kl(nV === 1 ? 'vendor' : 'vendors', 'budget') + '</small></div></div>';
     if (T.e && T.i) h += '<p class="bv-both"><b>' + esc(K('Two currencies, both to be paid.')) + '</b> ' + esc(K('Some services are priced in euros and some in shekels.')) + ' ' + esc(K('Left to pay:')) + ' <b>' + bgMoney(T.e - T.ep, '') + ' ' + esc(K('and also')) + ' ' + bgMoney(T.i - T.ip, '₪') + '</b>. ' + esc(K('They are added together, not one or the other, and never converted.')) + '</p>';
     $('b2-head').innerHTML = h;
     $('b2-tabs').innerHTML = [['svc', 'Services', B2.rows.length], ['pay', 'Payments', B2.pays.length], ['ven', 'Vendors', B2.vend.filter(function (v) { return v.name; }).length]].map(function (x) {
